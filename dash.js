@@ -430,18 +430,19 @@ function vMastery() {
 function vNotes() {
   const items = [];
   for (const k of KEYS) {
-    for (const [id, n] of Object.entries(S(k).lnote || {}).sort((a, b) => (a[1]?.u || "") < (b[1]?.u || "") ? 1 : -1)) if (String(n?.t || "").trim()) items.push({k, src: "My note · Lesson " + id + " · " + ltitle(k, id), body: n.t, go: lslug(id)});
     for (const [id, txt] of Object.entries(S(k).notes || {})) if (String(txt).trim()) items.push({k, src: "Exercise · Lesson " + id + " · " + ltitle(k, id), body: txt, go: lslug(id)});
     for (const [L, m] of Object.entries(S(k).miles || {})) if (m?.note?.trim()) items.push({k, src: "Milestone " + L, body: m.note, go: "capstones"});
   }
-  const own = D.notes.slice().sort((a, b) => a.u < b.u ? 1 : -1);
+  // notes typed with a lesson's Note button sit with your own notes (Erik, 2026-12-05); they're edited in the lesson
+  const lnotes = KEYS.flatMap(k => Object.entries(S(k).lnote || {}).filter(([, n]) => String(n?.t || "").trim()).map(([id, n]) => ({lesson: id, k, t: `Lesson ${id} · ${ltitle(k, id)}`, b: n.t, u: n.u || ""})));
+  const own = D.notes.concat(lnotes).sort((a, b) => a.u < b.u ? 1 : -1);
   const q = noteQ.toLowerCase(), hit = s => !q || String(s).toLowerCase().includes(q);
   const en = editNote ? D.notes.find(n => n.id === editNote) : null;
   return `<h1>Notes</h1><p class="lede">Your own notes, plus every note you've typed inside a lesson or milestone in any course. Search them all at once.</p>
   <input id="noteQ" placeholder="Search notes" value="${esc(noteQ)}" aria-label="Search notes">
   <form class="card paper" id="noteForm"><h2 class="h3" style="margin-top:0">${en ? "Edit note" : "New note"}</h2><div class="grid2"><label class="fields">Title<input id="nT" maxlength="120" value="${esc(en?.t || "")}"></label><label class="fields">Course<select id="nK"><option value="">General</option>${M.map(c => `<option value="${c.key}" ${en?.k === c.key ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label></div>
   <label class="fields" style="margin-top:10px">Note<textarea id="nB">${esc(en?.b || "")}</textarea></label><div class="row" style="margin-top:10px"><button class="pri">${en ? "Save changes" : "Add note"}</button>${en ? `<button type="button" id="nCancel">Cancel</button>` : ""}</div></form>
-  <h2>Your notes</h2>${own.filter(n => hit(n.t + " " + n.b)).map(n => `<div class="card"${n.k ? " " + col(n.k) : ""}><div class="row" style="justify-content:space-between"><b>${esc(n.t || "Untitled")}</b><span class="note">${n.k ? `<span class="chip" ${col(n.k)}>${esc(CM[n.k].short)}</span> · ` : ""}${fmt(n.u.slice(0, 10))}</span></div><p style="white-space:pre-wrap;margin:8px 0">${esc(n.b)}</p><div class="row"><button class="sm" data-nedit="${esc(n.id)}">Edit</button><button class="sm" data-ndel="${esc(n.id)}">Delete</button></div></div>`).join("") || `<p class="note">${q ? "No matches." : "None yet."}</p>`}
+  <h2>Your notes</h2>${own.filter(n => hit(n.t + " " + n.b)).map(n => `<div class="card"${n.k ? " " + col(n.k) : ""}><div class="row" style="justify-content:space-between"><b>${esc(n.t || "Untitled")}</b><span class="note">${n.k ? `<span class="chip" ${col(n.k)}>${esc(CM[n.k].short)}</span> · ` : ""}${n.u ? fmt(n.u.slice(0, 10)) : ""}</span></div><p style="white-space:pre-wrap;margin:8px 0">${esc(n.b)}</p><div class="row">${n.lesson ? `<button class="sm" data-go="${n.k}|${lslug(n.lesson)}">Open lesson to edit</button>` : `<button class="sm" data-nedit="${esc(n.id)}">Edit</button><button class="sm" data-ndel="${esc(n.id)}">Delete</button>`}</div></div>`).join("") || `<p class="note">${q ? "No matches." : "None yet."}</p>`}
   <h2>From your courses</h2>${items.filter(n => hit(n.src + " " + n.body)).map(n => `<div class="card"><div class="row" style="justify-content:space-between"><span class="chip" ${col(n.k)}>${esc(CM[n.k].short)} · ${esc(n.src)}</span><button class="sm" data-go="${n.k}|${n.go}">Open</button></div><p style="white-space:pre-wrap;margin:8px 0 0">${esc(n.body)}</p></div>`).join("") || `<p class="note">${q ? "No matches." : "Notes you type in lessons show up here."}</p>`}`;
 }
 
@@ -535,13 +536,20 @@ function vScore() {
 function incList() {
   const out = [];
   for (const k of KEYS) { const s = S(k);
-    for (const o of order(k)) { const id = o.id; if (!full(k, id) || isDone(k, id)) continue;
+    for (const o of order(k)) { const id = o.id; if (!full(k, id)) continue;
       const qd = Object.keys(s.qd?.["quiz-" + id] || {}).length, nq = CT[k].lessons[id].quiz?.length || 0, q = s.quiz?.[id];
       const pr = Object.values(s.prac?.[id] || {}).filter(r => r && r.v !== undefined).length, wr = Object.values(s.wr?.[id] || {}).filter(v => String(v).trim()).length;
       const ex = (s.notes?.[id] || "").trim().length > 0, mins = Math.round((s.time?.[id] || 0) / 60), seen = s.seen?.[id];
-      if (!(seen || mins || qd || q || pr || wr || ex || Object.keys(s.pd?.[id] || {}).length)) continue;
+      if (!(isDone(k, id) || seen || mins || qd || q || pr || wr || ex || Object.keys(s.pd?.[id] || {}).length)) continue;
+      // unanswered: practice items not checked or written, an empty exercise, or a checkpoint not taken (Erik: a passed lesson still counts as incomplete)
+      const items = CT[k].lessons[id].practice || [], prTot = items.length, wrTot = items.filter(it => it.t === "write").length, auto = prTot - wrTot;
+      const prDone = items.filter((it, i) => it.t !== "write" && s.prac?.[id]?.[i]?.v !== undefined).length;
+      const hasEx = !!CT[k].lessons[id].exercise, left = (auto - prDone) + (wrTot - wr) + (hasEx && !ex ? 1 : 0) + (q ? 0 : nq);
+      if (!left) continue;
       const bits = [];
-      if (q) bits.push(`checkpoint ${q.score} of ${q.total}, below 75%`); else if (qd) bits.push(`checkpoint ${qd} of ${nq} answered`);
+      if (isDone(k, id)) bits.push("checkpoint passed");
+      bits.push(`${left} question${left > 1 ? "s" : ""} unanswered`);
+      if (q && !isDone(k, id)) bits.push(`checkpoint ${q.score} of ${q.total}, below 75%`); else if (!q) if (qd) bits.push(`checkpoint ${qd} of ${nq} answered`);
       if (pr) bits.push(`${pr} practice item${pr > 1 ? "s" : ""} done`); if (wr) bits.push(`${wr} written answer${wr > 1 ? "s" : ""} saved`);
       if (ex) bits.push(s.sub?.[id] ? "exercise submitted" : "exercise drafted, not submitted"); if (mins) bits.push(`${mins} min spent`);
       out.push({k, id, bits, last: seen || ""});
@@ -550,7 +558,7 @@ function incList() {
 }
 function vIncomplete() {
   const L = incList();
-  return `<h1>Incomplete</h1><p class="lede">Lessons you've started but not finished, newest first. Everything you typed or picked is saved, so you pick up exactly where you stopped. A lesson is finished when you pass its checkpoint.</p>
+  return `<h1>Incomplete</h1><p class="lede">Lessons you've started with any question still unanswered, newest first: practice items, written answers, the exercise, or the checkpoint. A lesson stays here until every question has an answer, even after you pass it. Everything you typed or picked is saved.</p>
   <div class="list">${L.map(x => `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(x.id)} ${esc(ltitle(x.k, x.id))}</b><div class="note">${esc(CM[x.k].short)}${x.bits.length ? " · " + esc(x.bits.join(", ")) : " · opened"}${x.last ? " · started " + fmt(x.last) : ""}</div></div><button class="sm pri" data-go="${x.k}|${lslug(x.id)}">Continue</button></div>`).join("") || `<div class="empty">Nothing half-done. Lessons you open but don't finish show up here.</div>`}</div>`;
 }
 
