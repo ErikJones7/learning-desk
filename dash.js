@@ -592,7 +592,11 @@ function fbItem(k, id) {
   const Lv = (CT[k]?.levels || []).find(L => L.id === id);
   if (Lv) return {k, id, cap: true, title: `Level ${Lv.n} capstone: ${Lv.title}`, task: Lv.capstone + (Lv.checks?.length ? " Level checks: " + Lv.checks.join("; ") + "." : ""), skill: Lv.sub || "", work: D.capWork?.[k + ":" + id] || ""};
   const L = CT[k]?.lessons[id]; if (!L) return null;
-  return {k, id, title: `${id} ${L.title}`, task: L.exercise?.prompt || "", skill: L.skill || "", work: S(k).notes?.[id] || ""};
+  // written practice answers (practice.js, courses/<k>.wr[id]) are graded with the lesson's exercise
+  const wr = S(k).wr?.[id] || {}, wq = (L.practice || []).map((p, i) => [p, i]).filter(([p, i]) => p.t === "write" && (wr[i] || "").trim());
+  const strip = h => String(h).replace(/<[^>]+>/g, "");
+  const extra = wq.length ? "\n\n--- Written checks ---\n" + wq.map(([p, i]) => `Q${i + 1}: ${strip(p.q)}\nStrong answer covers: ${p.look.map(strip).join("; ")}\nErik: ${wr[i].trim()}`).join("\n\n") : "";
+  return {k, id, title: `${id} ${L.title}`, task: strip(L.exercise?.prompt || ""), skill: L.skill || "", work: (S(k).notes?.[id] || "") + extra};
 }
 function fbPrompt(it) {
   const r = RUB(it.k);

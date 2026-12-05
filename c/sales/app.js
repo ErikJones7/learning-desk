@@ -189,13 +189,14 @@ function vLesson(id) {
     <div class="card lime"><p>This lesson's full content (core idea, worked example, drills, checkpoint, sources) is built once you finish Level 1, so it can use your real positioning, offer, and numbers. Ask for it in the course thread any time if you want it sooner.</p></div>${nav}`;
   }
   const L = C.lessons[id], rv = reviewQs(id), qz = S.quiz[id], skim = skimSet().has(id);
-  return `<p class="kicker">Level ${o.L.n}: ${o.L.title} · ${L.ai?'<span class="pill ai">AI track</span>':"Lesson "+id} · about ${L.mins} min ${skim?'· <span class="pill">Skim: your diagnostic shows you know this</span>':""}</p>
+  return `<p class="kicker">Level ${o.L.n}: ${o.L.title} · ${L.ai?'<span class="pill ai">AI track</span>':"Lesson "+id} · about ${L.mins} min${L.split?` <span class="note">(read ${L.split[0]} · practice ${L.split[1]} · exercise ${L.split[2]}${L.rw?" · plus real-world work":""})</span>`:""}<span class="ltime" data-lt="${id}"></span> ${skim?'· <span class="pill">Skim: your diagnostic shows you know this</span>':""}</p>
   <h1>${L.title}</h1>
   <div class="card lime"><b>Skill you'll perform:</b> ${L.skill}</div>
   ${rv.length ? `<div class="sec"><h2>Warm-up review</h2><p class="note">Spaced review from earlier lessons. Questions rotate daily.</p>${quizHTML(rv.map(r=>r.q), "rev-"+id)}</div>` : ""}
   <div class="sec"><h2>Core idea</h2>${L.core}</div>
   <div class="sec"><h2>Worked example</h2>${L.example}</div>
   ${L.drill?`<div class="sec"><h2>Practice drills</h2>${L.drill}</div>`:""}
+  <div class="sec" id="practice" data-l="${id}"></div>
   <div class="sec"><h2>Exercise: apply it to your business</h2><p>${L.exercise.prompt}</p>
    ${L.exercise.tool?`<p><a href="#t-${L.exercise.tool}"><button>Open the ${toolName(L.exercise.tool)}</button></a></p>`:""}
    <textarea id="note" data-note="${id}" placeholder="Your work goes here. It saves as you type.">${esc(S.notes[id]||"")}</textarea>
@@ -650,5 +651,6 @@ $("#tutorForm").addEventListener("submit", async e => {
   catch (err) { el.textContent = err?.code === "rate_limited" ? "Too many questions at once. Wait a minute and try again." : "The tutor couldn't answer just now."; chat.pop(); }
 });
 
+window.__app = {get S() { return S; }, save}; // for practice.js (practice items, time log)
 route();
 }

@@ -1,0 +1,118 @@
+/* practice.js: mixed-type "Check your understanding" items for every course app.
+   Shared file: edit it in dashboard/, build.py copies it into each course folder. Loaded after app.js,
+   so it can use the app's global S (state) and save(). Fills <div id="practice" data-l="ID"> in a lesson.
+   Item types (content.js lessons[id].practice):
+     {t:"num", q, a, tol (absolute, default 0.5% of a), unit:"$"|"%"|"", why, hint?}
+     {t:"order", q, items:[in correct order], why}
+     {t:"spot", q, steps:[...], a:index of the wrong step, why}
+     {t:"write", kind:"scenario"|"explain"|"case"|"teach"|"mistake", q, look:[key points the grader checks], starter?}
+   Saves: S.prac[id][i] = {v, ok, n (tries)}; written answers S.wr[id][i] = text (graded with the lesson's submission). */
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KIND = {scenario: "Scenario", explain: "Explain it", case: "Mini case", teach: "Teach it back", mistake: "Spot the mistake"};
+const TYPE = {num: "Calculate", order: "Put in order", spot: "Spot the mistake"};
+const st = () => window.__app?.S || null;
+const persist = () => { try { window.__app?.save(); } catch (e) {} };
+const P = id => { const s = st(); s.prac ||= {}; return s.prac[id] ||= {}; };
+const W = id => { const s = st(); s.wr ||= {}; return s.wr[id] ||= {}; };
+const parseNum = v => { const n = parseFloat(String(v).replace(/[$,%\s]/g, "")); return Number.isFinite(n) ? n : null; };
+const fmtA = it => it.unit === "$" ? "$" + Number(it.a).toLocaleString("en-US", {maximumFractionDigits: 2}) : it.unit === "%" ? it.a + "%" : Number(it.a).toLocaleString("en-US", {maximumFractionDigits: 2}) + (it.unit ? " " + it.unit : "");
+// stable shuffle per lesson+item so the order puzzle isn't the answer
+const shuffled = (arr, seed) => { const a = arr.map((x, i) => i); let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  if (a.every((x, i) => x === i)) a.push(a.shift()); return a; };
+
+function itemHTML(id, it, i) {
+  const r = P(id)[i] || {}, tag = it.t === "write" ? KIND[it.kind] || "Written" : TYPE[it.t];
+  const head = `<p class="kicker">${i + 1}. ${tag}${it.t === "write" ? " · graded by Claude" : ""}</p><p class="pq">${it.q}</p>`;
+  const fb = (ok, extra = "") => r.v === undefined ? "" : `<div class="why pfb ${ok ? "ok" : "no"}" role="status"><b>${ok ? "Right." : "Not yet."}</b> ${extra}</div>`;
+  if (it.t === "num") {
+    return `<div class="pi" data-pi="${i}">${head}<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${it.unit === "$" ? "<span>$</span>" : ""}<input class="pnum" inputmode="decimal" aria-label="Your answer" style="max-width:180px" value="${esc(r.v ?? "")}">${it.unit === "%" ? "<span>%</span>" : it.unit && it.unit !== "$" ? `<span>${esc(it.unit)}</span>` : ""}<button data-pcheck>Check</button>${it.hint ? `<button data-phint class="sm">Hint</button>` : ""}</div>
+     ${it.hint ? `<p class="note phint" hidden>${it.hint}</p>` : ""}
+     ${r.v === undefined ? "" : r.ok ? fb(true, `${fmtA(it)}. ${it.why}`) : fb(false, r.n >= 2 ? `The answer is ${fmtA(it)}. ${it.why}` : "Check your steps and try again." + (it.hint ? " Tap Hint if you're stuck." : ""))}</div>`;
+  }
+  if (it.t === "order") {
+    const ord = r.cur || shuffled(it.items, id + ":" + i);
+    return `<div class="pi" data-pi="${i}">${head}<ol class="pord">${ord.map((k, pos) => `<li data-k="${k}"><span>${it.items[k]}</span><span class="pmv"><button class="sm" data-pup="${pos}" aria-label="Move up" ${pos === 0 ? "disabled" : ""}>↑</button><button class="sm" data-pdn="${pos}" aria-label="Move down" ${pos === ord.length - 1 ? "disabled" : ""}>↓</button></span></li>`).join("")}</ol>
+     <button data-pcheck>Check order</button>${r.v === undefined ? "" : fb(r.ok, r.ok ? it.why : r.n >= 2 ? "Correct order: " + it.items.map((x, k) => `${k + 1}) ${x.replace(/<[^>]+>/g, "")}`).join(" ") + ". " + it.why : "Some steps are out of place. Try again.")}</div>`;
+  }
+  if (it.t === "spot") {
+    return `<div class="pi" data-pi="${i}">${head}<div class="psteps">${it.steps.map((s, k) => `<button class="opt ${r.v !== undefined && k === it.a && (r.ok || r.n >= 2) ? "right" : ""} ${r.v === k && k !== it.a ? "wrong" : ""}" data-pspot="${k}"><b>Step ${k + 1}.</b> ${s}</button>`).join("")}</div>
+     ${r.v === undefined ? "" : fb(r.ok, r.ok || r.n >= 2 ? `Step ${it.a + 1} is wrong. ${it.why}` : "That step holds up. Look again.")}</div>`;
+  }
+  // written
+  const txt = W(id)[i] || "";
+  return `<div class="pi" data-pi="${i}">${head}${it.starter ? `<p class="note">Start with: <i>${it.starter}</i></p>` : ""}
+   <textarea data-pwr="${i}" style="min-height:96px" placeholder="Your answer. It saves as you type and goes to Claude when you submit the lesson below.">${esc(txt)}</textarea>
+   <details class="plook"><summary>What a strong answer covers</summary><ul>${(it.look || []).map(x => `<li>${x}</li>`).join("")}</ul></details></div>`;
+}
+
+function fill(slot) {
+  const id = slot.dataset.l, L = window.COURSE?.lessons?.[id], items = L?.practice;
+  if (!items?.length || !st()) { slot.hidden = true; slot.dataset.done = "1"; return; }
+  const p = P(id), auto = items.map((it, i) => [it, i]).filter(([it]) => it.t !== "write");
+  const right = auto.filter(([, i]) => p[i]?.ok).length, wr = items.filter(it => it.t === "write").length;
+  slot.innerHTML = `<h2>Check your understanding</h2>
+   <p class="note">${auto.length} auto-checked${wr ? ` and ${wr} written (Claude grades these when you submit the lesson below)` : ""}. Type answers, don't pick them: this is the part that makes it stick.${auto.length ? ` <b>${right} of ${auto.length} right so far.</b>` : ""}</p>
+   ${items.map((it, i) => itemHTML(id, it, i)).join("")}`;
+  slot.dataset.done = "1";
+}
+function refill(slot, focusSel) { const y = window.scrollY; slot.dataset.done = ""; fill(slot); window.scrollTo(0, y); if (focusSel) $(focusSel, slot)?.focus(); }
+
+document.addEventListener("click", e => {
+  const slot = e.target.closest("#practice"); if (!slot) return;
+  const box = e.target.closest(".pi"); if (!box) return;
+  const id = slot.dataset.l, i = +box.dataset.pi, it = COURSE.lessons[id].practice[i], p = P(id), r = p[i] ||= {};
+  const b = e.target.closest("button"); if (!b) return;
+  e.stopPropagation();
+  if (b.hasAttribute("data-phint")) { const h = $(".phint", box); if (h) h.hidden = !h.hidden; return; }
+  if (it.t === "order" && (b.dataset.pup || b.dataset.pdn)) {
+    const ord = r.cur || shuffled(it.items, id + ":" + i), pos = +(b.dataset.pup ?? b.dataset.pdn), to = b.dataset.pup ? pos - 1 : pos + 1;
+    [ord[pos], ord[to]] = [ord[to], ord[pos]]; r.cur = ord; persist(); refill(slot, `[data-pi="${i}"] [data-${b.dataset.pup ? "pup" : "pdn"}="${to}"]`); return;
+  }
+  if (b.hasAttribute("data-pcheck")) {
+    if (it.t === "num") { const v = parseNum($(".pnum", box).value); if (v === null) return;
+      const tol = it.tol ?? Math.max(Math.abs(it.a) * 0.005, 0.01); r.v = v; r.ok = Math.abs(v - it.a) <= tol; }
+    if (it.t === "order") { const ord = r.cur || shuffled(it.items, id + ":" + i); r.v = ord.join(","); r.ok = ord.every((k, pos) => k === pos); }
+    r.n = (r.n || 0) + 1; if (r.ok && r.first === undefined) r.first = r.n; persist(); refill(slot, `[data-pi="${i}"] .pfb`); return;
+  }
+  if (b.dataset.pspot !== undefined) { if (r.ok || r.n >= 2) return; r.v = +b.dataset.pspot; r.ok = r.v === it.a; r.n = (r.n || 0) + 1; if (r.ok && r.first === undefined) r.first = r.n; persist(); refill(slot, `[data-pi="${i}"] .pfb`); }
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList?.contains("pnum")) { e.preventDefault(); e.target.closest(".pi").querySelector("[data-pcheck]").click(); } });
+document.addEventListener("input", e => {
+  const t = e.target; if (!t.dataset?.pwr) return;
+  const slot = t.closest("#practice"); W(slot.dataset.l)[t.dataset.pwr] = t.value; persist();
+}, true);
+
+const css = document.createElement("style");
+css.textContent = `#practice .pi{border:1px solid var(--line,#ccd);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card,#fff)}
+#practice .pq{margin:0 0 10px}
+#practice .pfb{margin-top:10px;padding:10px 12px;border-radius:8px}
+#practice .pfb.ok{background:var(--lime,#e6f5c8)}
+#practice .pfb.no{border:1px solid var(--coral,#ff6f59)}
+#practice .pord{padding-left:22px;margin:6px 0 10px}
+#practice .pord li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line,#ccd);border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--bg,#fff)}
+#practice .pmv{display:flex;gap:4px;flex:none}
+#practice .pmv button{min-width:44px;padding:6px}
+#practice .psteps .opt{display:block;width:100%;text-align:left;margin:6px 0}
+#practice .plook{margin-top:8px;font-size:15px}
+#practice .plook summary{cursor:pointer;color:var(--g2,#00463c);font-weight:600}`;
+document.head.appendChild(css);
+
+/* Active time per lesson (Erik approved 2026-12-05): counts 15-second ticks while a lesson is open, the tab is visible,
+   and there was input in the last 2 minutes. Saved as S.time[id] (seconds). Shown in <span class="ltime" data-lt="ID">. */
+let lastAct = Date.now(), ticks = 0;
+["pointerdown", "keydown", "scroll", "pointermove", "input", "touchstart"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, {passive: true, capture: true}));
+const curLesson = () => document.querySelector("[data-lt]")?.dataset.lt;
+const showTime = () => document.querySelectorAll("[data-lt]").forEach(el => { const s = st()?.time?.[el.dataset.lt] || 0; const t = s >= 60 ? ` · you've spent ${Math.round(s / 60)} min` : ""; if (el.textContent !== t) el.textContent = t; });
+setInterval(() => {
+  const id = curLesson(), s = st(); if (!id || !s || document.visibilityState !== "visible" || Date.now() - lastAct > 120000) return;
+  s.time ||= {}; s.time[id] = (s.time[id] || 0) + 15; showTime(); if (++ticks % 4 === 0) persist();
+}, 15000);
+addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") persist(); });
+
+const scan = () => { document.querySelectorAll("#practice:not([data-done='1'])").forEach(fill); document.querySelectorAll("[data-lt]:empty").forEach(showTime); };
+new MutationObserver(scan).observe(document.body, {childList: true, subtree: true});
+scan();
+})();

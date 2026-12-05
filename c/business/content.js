@@ -24,7 +24,7 @@ levels: [
 ],
 
 lessons: {
-"1.1": {title:"How businesses make money", mins:35,
+"1.1": {title:"How businesses make money", mins:40, split:[7,16,15], exMins:15,
  skill:"Calculate revenue, gross margin, contribution margin, and net profit for any simple business.",
  core:`<p>Every business is one machine: money comes in from customers, some goes straight back out to deliver what they bought, and what's left pays for everything else. Profit is what survives all of it.</p>
 <table class="t"><tr><th>Line</th><th>What it is</th></tr>
@@ -76,9 +76,17 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
   {q:"You haven't started your business and don't know what to charge. Best first step?", o:["Leave the price blank until you have customers","Look up what 3 similar businesses charge and start in the middle","Pick the highest price you can imagine","Wait until you finish the course"], a:1, why:"A borrowed price with a reason is a checkable guess. Interviews in 1.4 then confirm or correct it."},
   {q:"An item sells for $50 and costs $20 to deliver. What is the gross margin as a percent?", o:["30%","40%","60%","$30"], a:2, why:"$50 − $20 = $30, and $30 ÷ $50 = 0.60 = 60%."}
  ],
+ practice:[
+  {"t":"num","q":"A retainer is $1,200 a month and delivering it costs $300 a month. What is the gross margin as a percent?","a":75,"unit":"%","hint":"Dollars left ÷ price, then × 100.","why":"$1,200 − $300 = $900, and $900 ÷ $1,200 = 0.75 = 75%."},
+  {"t":"num","q":"Each client contributes $450 a month. Fixed costs are $2,700 a month. How many clients do you need to break even?","a":6,"unit":"clients","why":"$2,700 ÷ $450 = 6 clients."},
+  {"t":"order","q":"Put the profit steps in order, from the top of the income statement to the bottom.","items":["Revenue: price × units sold","Subtract cost of goods sold to get gross profit","Subtract other variable costs (card fees, commissions) to get contribution margin","Subtract fixed costs to get operating profit","Subtract interest and taxes to get net profit"],"why":"Costs come off in order of how closely they track each sale: per-sale costs first, fixed costs next, interest and taxes last."},
+  {"t":"spot","q":"Someone works out break-even for a $600-a-month service with $150 delivery cost, 3% card fees, and $2,000 of fixed costs. Which step is wrong?","steps":["Gross profit = $600 − $150 = $450","Card fee = 3% of $600 = $18","Contribution = $450 − $18 = $432","Break-even = $2,000 ÷ $600 = 3.3, so 4 clients"],"a":3,"why":"Break-even divides fixed costs by the contribution per sale ($432), not the price. $2,000 ÷ $432 = 4.6, so 5 clients."},
+  {"t":"write","kind":"explain","q":"In your own words, what's the difference between gross margin and contribution margin? Why does break-even use contribution?","starter":"Gross margin only subtracts..., but contribution also subtracts...","look":["Gross margin subtracts only the cost to make or deliver the sale","Contribution also subtracts other per-sale costs like card fees or commissions","Contribution is what's really left from each sale to pay fixed costs, so it's what break-even divides by"]},
+  {"t":"write","kind":"scenario","q":"A friend says: \"My candle shop sold $5,000 last month, so I made $5,000.\" What two questions would you ask them, and why?","look":["Revenue isn't profit","Asks what each candle cost to make and ship (cost of goods sold)","Asks about fixed costs like rent, software, or booth fees","Explains that profit is what's left after all of these"]}
+ ],
  sources:[["SBA business guide: plan your business","https://www.sba.gov/business-guide"]]},
 
-"1.2": {title:"Why businesses fail (and how not to)", mins:40,
+"1.2": {title:"Why businesses fail (and how not to)", mins:35, split:[6,14,15], exMins:15,
  skill:"Explain why most new businesses fail and spot those risks in your own idea.",
  core:`<p>Start with the honest numbers. The US Bureau of Labor Statistics tracks every new business location. Of those opened in March 2013, about <b>80% survived year one</b>, about <b>51% survived five years</b>, and <b>34.7% were still open after ten</b>.</p>
 <div class="bars" data-bars='[["Year 1",79.6],["Year 5",50.6],["Year 10",34.7]]'></div>
@@ -118,9 +126,16 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
   {q:"Which of these is a cheap test, not just a fix?", o:["Be more professional","Work harder on marketing","Ask 10 owners by Friday; pass if 3+ name the problem","Get better at sales"], a:2, why:"It has an action, a number, a deadline, and a pass line, so you'll know if it worked."},
   {q:"Your risk is 'not many people wanted my service.' Which type is it, and what checks it?", o:["Competition; lower your price","Fit; talk to owners and see if they name the problem or pay for a pilot","Cash; borrow money","Other; build a nicer website"], a:1, why:"Fit is about wanting it enough to pay. Only customer evidence checks it."}
  ],
+ practice:[
+  {"t":"num","q":"Using the BLS figure (50.6% still open after 5 years), out of 1,000 new businesses, about how many are still open after 5 years?","a":506,"tol":6,"unit":"businesses","why":"1,000 × 0.506 = 506."},
+  {"t":"order","q":"Put the steps of a pre-mortem in order.","items":["Imagine it's two years from now and the business has failed","List every reason it could have failed","Tag each reason: fit, unit economics, cash, competition, or other","Keep the 5 most likely or most damaging","Write a cheap test with a pass line for each","Run the cheapest test first"],"why":"Imagine first, then list, sort, narrow, and turn each risk into a test you can actually run."},
+  {"t":"spot","q":"Here's part of a pre-mortem. Which risk has the wrong tag?","steps":["Owners liked the idea but wouldn't pay for it. Tag: fit","Each client took 25 hours a month, so I earned under $20 an hour. Tag: unit economics","Two clients paid 60 days late and rent was due. Tag: competition","A cheaper agency opened in town and took my leads. Tag: competition"],"a":2,"why":"Late payments leaving you short for rent is a cash risk, not competition. The fix is billing in advance with a card on file."},
+  {"t":"write","kind":"mistake","q":"This fix can't be checked: \"Get better at marketing.\" Rewrite it as a cheap test with an action, a number, a deadline, and a pass line.","starter":"I will ... by ... It passes if ...","look":["A specific action (e.g. send 30 outreach messages)","A deadline","A number and a pass line decided in advance","Small enough to do in a week or two"]},
+  {"t":"write","kind":"explain","q":"Why is \"ran out of money\" usually not the real reason a business failed? Give an example of what might have caused it.","look":["Cash running out is the last step, not the cause","Names an earlier cause: weak fit, money-losing sales, or slow-paying customers","Gives a concrete example"]}
+ ],
  sources:[["BLS: 34.7% of establishments born in 2013 still operating in 2023","https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"],["BLS Business Employment Dynamics: establishment age and survival","https://www.bls.gov/bdm/bdmage.htm"],["CB Insights: top reasons startups fail","https://www.cbinsights.com/blog/startup-failure-reasons-top/"]]},
 
-"1.3": {title:"Finding and choosing an idea", mins:45,
+"1.3": {title:"Finding and choosing an idea", mins:45, split:[4,14,25], exMins:25,
  skill:"Generate ideas and choose one with a scoring filter.",
  core:`<p>Good ideas come from three places: <b>problems you've seen</b> (something annoying, slow, or expensive), <b>skills you have</b> (or can learn in weeks), and <b>gaps</b> (a service the big city has that your town doesn't). The goal isn't an original idea. It's a proven need you can serve better, closer, or more specifically.</p>
 <p><b>An idea is a customer, a problem, and an offer.</b> "Marketing," "Amazon FBA," or "affiliate marketing" are business models or channels, not ideas yet, because they don't say who pays or for what. Turn each one into a sentence: <i>"I help [who] with [problem] by [offer]."</i></p>
@@ -161,9 +176,16 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
   {q:"Which of these is a business idea, not just a model or channel?", o:["Amazon FBA","Affiliate marketing","I help Maine dentists fill cancelled appointments with an automatic waitlist text","E-commerce"], a:2, why:"It names who pays, their problem, and the offer. The others could be anything."},
   {q:"You can't decide if an idea's Pain is a 3 or a 4. What should you do?", o:["Skip scoring; it's arbitrary","Pick 4 to be optimistic","Pick 3, and note what you'd need to hear in interviews to raise it","Average all your scores"], a:2, why:"Scores are checkable guesses. The doubt becomes an interview question."}
  ],
+ practice:[
+  {"t":"num","q":"An idea scores Pain 4, Ability to pay 3, Edge 2, Startup cost 5, Speed 4. What is its total?","a":18,"unit":"points","why":"4 + 3 + 2 + 5 + 4 = 18 out of 25."},
+  {"t":"order","q":"Put the idea-choosing steps in order.","items":["Write each idea as \"I help [who] with [problem] by [offer]\"","Score each on the five filters using the anchors","Write a reason for each idea's highest and lowest score","Pick your top 3","Turn any doubtful score into an interview question"],"why":"Sharpen, score, justify, narrow, then take the doubts into interviews."},
+  {"t":"spot","q":"Idea: \"I help Maine dentists fill cancelled appointments with an automatic waitlist text.\" Which score breaks the anchors?","steps":["Pain 4: each cancellation is lost money, every week","Ability to pay 4: dental offices already pay for software","Startup cost 1: texting software costs about $50 a month","Speed 3: a first pilot in 1 to 3 months"],"a":2,"why":"Startup cost under $500 scores a 5, not a 1. A 1 is for ideas that cost over $20,000 to start."},
+  {"t":"write","kind":"teach","q":"Turn \"Amazon FBA\" (or any model from your own list) into a real idea sentence. Then score it on one filter and give your reason.","starter":"I help ... with ... by ...","look":["Names a specific customer","Names a problem they have","Names the offer","Gives a 1 to 5 score that matches the anchors, with a reason"]},
+  {"t":"write","kind":"explain","q":"Why does an idea with no competitors at all worry experienced owners?","look":["Competitors are evidence that people already pay for this","No competitors can mean no market","Says to check carefully before assuming a win"]}
+ ],
  sources:[["SBA Office of Advocacy: Maine 2025 small business profile","https://advocacy.sba.gov/wp-content/uploads/2025/06/Maine_2025-State-Profile.pdf"]]},
 
-"1.4": {title:"Customer discovery interviews", mins:60,
+"1.4": {title:"Customer discovery interviews", mins:30, split:[3,13,15], exMins:15, rw:true,
  skill:"Run customer interviews that avoid leading questions.",
  core:`<p>People are polite. Ask "Would you buy this?" and most say yes, then never buy. Good interviews ask about <b>what people already did</b>, not what they might do.</p>
 <p><b>Rules</b></p>
@@ -172,7 +194,18 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <li>Follow the money and time: "What have you tried? What did it cost?"</li>
 <li>Compliments are noise. Commitments (time, money, an intro) are signal.</li>
 <li>Talk less than 30% of the time. Write down exact words they use.</li></ul>
-<p>Rob Fitzpatrick's book <i>The Mom Test</i> is the classic on this. The Interview script tool builds a script for your customer, and the Unit economics tool later uses what you learn about budgets.</p>`,
+<p>Rob Fitzpatrick's book <i>The Mom Test</i> is the classic on this. The Interview script tool builds a script for your customer, and the Unit economics tool later uses what you learn about budgets.</p>
+<h3>Words you'll hear</h3>
+<p>A <b>leading question</b> pushes someone toward the answer you want ("Wouldn't it be great if..."). A <b>hypothetical</b> asks about an imagined future ("Would you buy..."). People answer both politely and inaccurately. <b>Signal</b> is information you can trust because it cost the person something; <b>noise</b> is everything else, like compliments.</p>
+<h3>Who to talk to, and how to get the meeting</h3>
+<p>Talk to people who match your customer exactly: for the marketing service, owners of small Maine businesses in the niche you're testing. Friends and family don't count unless they are that customer, because they'll be kind instead of honest. Find them on Google Maps, in local Facebook groups, at the chamber of commerce, or by walking in when it's quiet. A simple ask works: <i>"I'm researching how local contractors get new jobs. I'm not selling anything. Could I ask you a few questions for 15 minutes?"</i></p>
+<h3>How one interview runs (about 15 to 20 minutes)</h3>
+<ol><li><b>Set up (1 min):</b> thank them, say why you're asking, and that there are no wrong answers.</li>
+<li><b>Their world (5 min):</b> how the business works and where new customers come from.</li>
+<li><b>The last time (5 min):</b> "Tell me about the last time you..." Get the story: what happened, what they did, what it cost.</li>
+<li><b>Money and time (3 min):</b> "What have you tried? What did you pay? What happened?"</li>
+<li><b>Wrap up (2 min):</b> "Who else should I talk to?" If there's real pain, ask for a small commitment: a follow-up call, an intro, or a pilot.</li></ol>
+<p><b>Right after:</b> within an hour, log their exact words, any money or hours they named, and any commitment. Memory turns quotes into what you hoped they said.</p>`,
  example:`<p><b>Bad:</b> "Would you pay $800 a month for someone to handle your marketing?" (Hypothetical, leading, invites a polite yes.)</p>
 <p><b>Good:</b> "How did your last 5 customers find you?" ... "What have you spent on marketing this year?" ... "What happened with that?" ... "What's the most annoying part of getting new jobs?"</p>
 <p>A roofer says: "I paid an agency $1,200 a month last year, got nothing, and I miss half my calls because I'm on a roof." That's a pain (missed calls), a budget ($1,200), and a failed alternative. Your offer just changed: missed-call text-back and follow-up, not social posts.</p>`,
@@ -182,14 +215,29 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
   {q:"An owner says 'Great idea, I'd totally use that.' This is:", o:["Strong validation","A compliment, so weak evidence","A signed contract","Proof of a market"], a:1, why:"Only commitments count."},
   {q:"Strongest signal from an interview:", o:["They smiled a lot","They asked to pay for a pilot or introduced you to someone","They liked your logo","They said it's a good idea"], a:1, why:"Commitment costs them something."}
  ],
+ practice:[
+  {"t":"order","q":"Put the parts of a customer interview in order.","items":["Thank them and say why you're asking","Ask how their business works and where customers come from","Ask about the last time the problem happened","Ask what they've tried and what it cost","Ask who else you should talk to, or for a small commitment"],"why":"Warm up, learn their world, get a real story, follow the money, then ask for a next step."},
+  {"t":"spot","q":"Which of these interview questions breaks the rules?","steps":["Tell me about the last time you missed a job lead.","What did you do about it?","What did that cost you?","Wouldn't an automatic text-back be great for you?"],"a":3,"why":"It's leading and pitches your idea, so you'll get a polite yes that means nothing."},
+  {"t":"num","q":"Your rule is to talk less than 30% of the time. In a 20-minute interview, what's the most you should talk, in minutes?","a":6,"unit":"minutes","why":"20 × 0.30 = 6 minutes. They talk for at least 14."},
+  {"t":"write","kind":"mistake","q":"Rewrite this as a question about the past: \"Would you pay $500 a month for a service that answers your missed calls?\"","look":["Asks about a real past event, not an imagined future","Doesn't mention your idea or price","Likely to reveal cost, time, or what they already tried"]},
+  {"t":"write","kind":"scenario","q":"An owner says: \"Sounds great, I'd totally use that, send me some info.\" What does that tell you, and what would you say next?","look":["It's a compliment, so it's weak evidence","Asks for a commitment: a pilot, a deposit, a follow-up time, or an intro","Or goes back to their past behavior to test if the pain is real"]}
+ ],
  sources:[["Rob Fitzpatrick, The Mom Test (book)","https://www.momtestbook.com/"]]},
 
-"1.5": {title:"Market size and competition", mins:45,
+"1.5": {title:"Market size and competition", mins:40, split:[5,9,25], exMins:25,
  skill:"Size a market from the bottom up and map competitors.",
  core:`<p>Investors talk about TAM, SAM, and SOM. For an owner, only one question matters: <b>how many customers can I realistically reach, and what are they worth?</b> Build it bottom up:</p>
 <p class="formula">Reachable customers × expected win rate × annual revenue per customer = realistic year-one revenue</p>
 <p>Top-down ("the US marketing market is $400 billion, I'll get 0.001%") feels exciting and tells you nothing.</p>
-<p><b>Competitor map.</b> List 5 real alternatives, including "do nothing" and "do it themselves." For each note price, who they serve, and their weakness, then place them on two axes such as price (low to high) and specialization (general to niche). Find the empty corner where your customer is underserved.</p>`,
+<p><b>Competitor map.</b> List 5 real alternatives, including "do nothing" and "do it themselves." For each note price, who they serve, and their weakness, then place them on two axes such as price (low to high) and specialization (general to niche). Find the empty corner where your customer is underserved.</p>
+<h3>The terms, with one example</h3>
+<p>Investors split a market three ways. Using contractors and marketing as the example:</p>
+<ul><li><b>TAM</b> (total addressable market): everyone who could ever buy this kind of thing. Every US contractor paying for marketing.</li>
+<li><b>SAM</b> (serviceable available market): the part you could actually serve. Contractors within driving distance in southern Maine.</li>
+<li><b>SOM</b> (serviceable obtainable market): the part you can realistically win soon. The ones you'll contact this year × the share who'll sign.</li></ul>
+<p>Only SOM pays your bills, which is why owners build it <b>bottom up</b>, from real counts. That share who'll sign is your <b>win rate</b>: clients won ÷ prospects contacted. With no history, test the answer at 1%, 2%, and 5%. If the business only works at 5%, it's fragile.</p>
+<p><b>Where to get the counts:</b> a Google Maps search for the business type plus a town gives a quick list you can count. The Census Bureau's County Business Patterns lists how many businesses of each type are in each county. Your own outreach list is the best count of all, because it's people you can actually reach.</p>
+<p><b>Reading a competitor map.</b> Draw two lines that matter to buyers, like price (low to high) and specialization (general to one niche). Put each competitor where it sits. An empty area where customers still have a need is your opening. An empty area with no need is just empty.</p>`,
  example:`<p>Contractors (roofing, plumbing, HVAC, electrical) within 45 minutes of Portland: say a Google Maps search finds 600. You can contact all 600. If 2% sign at $800 a month, that's 12 clients, or <b>$115,200 a year</b>. That's a real business for one person, before even leaving southern Maine.</p>
 <p>Competitors: national agencies ($1,500+, generic), freelancers on Upwork (cheap, unreliable), all-in-one software (DIY, owners don't have time), a local web designer (sites only), and doing nothing. Empty corner: done-for-you, contractor-only, mid-price.</p>
 ${VIZ.flow({title:"Bottom-up sizing, step by step", steps:[{t:"600 contractors", d:"Google Maps, within 45 min of Portland", k:"trig"},{t:"× 2% win rate", d:"= 12 clients"},{t:"× $800 a month", d:"= $9,600 a month"},{t:"× 12 months", d:"= $115,200 a year"}]})}
@@ -201,9 +249,15 @@ ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is
   {q:"Bottom-up sizing starts from:", o:["Total industry revenue","Customers you can actually reach","Your revenue goal","Competitors' revenue"], a:1, why:"Reachable customers anchor it in reality."},
   {q:"Which belongs on a competitor list?", o:["Only direct copies of you","Any alternative, including doing nothing","Only big companies","Only local firms"], a:1, why:"Customers compare you to every option."}
  ],
+ practice:[
+  {"t":"num","q":"You can reach 400 contractors, expect a 3% win rate, and charge $800 a month ($9,600 a year). What's realistic year-one revenue?","a":115200,"unit":"$","hint":"Clients = reachable × win rate. Then × yearly revenue per client.","why":"400 × 0.03 = 12 clients, and 12 × $9,600 = $115,200."},
+  {"t":"num","q":"You need 6 clients and can contact 300 businesses. What win rate do you need, as a percent?","a":2,"unit":"%","why":"6 ÷ 300 = 0.02 = 2%."},
+  {"t":"spot","q":"Which step makes this market estimate unrealistic?","steps":["Google Maps shows 500 plumbers within an hour's drive","I can contact all 500 over three months","Half of them will sign, since everyone needs marketing","Revenue = clients × $9,600 a year"],"a":2,"why":"A 50% win rate is a wish. New services usually win a few percent of cold contacts. Test 1%, 2%, and 5% instead."},
+  {"t":"write","kind":"case","q":"List 4 alternatives a Maine roofer uses instead of hiring a marketing service, including \"do nothing.\" Give one weakness for each.","look":["Includes doing nothing or doing it themselves","Includes at least one paid alternative (agency, freelancer, software)","Each has a specific weakness a buyer would feel"]}
+ ],
  sources:[["SBA business guide: market research and competitive analysis","https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"]]},
 
-"1.6": {title:"Unit economics", mins:50,
+"1.6": {title:"Unit economics", mins:35, split:[4,11,20], exMins:20,
  skill:"Model unit economics for one sale and one customer.",
  core:`<p>Unit economics answers: <b>do I make money on each customer, after counting what it cost to win them?</b> Your diagnostic answer on lifetime value was right: you shouldn't spend more to win a customer than they return.</p>
 <ul><li><b>CAC</b> (customer acquisition cost) = marketing and sales spend ÷ new customers won</li>
@@ -211,7 +265,15 @@ ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is
 <li><b>Lifetime</b> (months) ≈ 1 ÷ monthly churn rate (5% churn ≈ 20 months)</li>
 <li><b>LTV</b> (lifetime value) = monthly contribution × lifetime months</li>
 <li><b>LTV:CAC</b>: a common rule of thumb is 3:1 or better</li>
-<li><b>Payback</b> = CAC ÷ monthly contribution. Under 12 months is healthy for small firms; shorter is safer for cash.</li></ul>`,
+<li><b>Payback</b> = CAC ÷ monthly contribution. Under 12 months is healthy for small firms; shorter is safer for cash.</li></ul>
+<h3>Each piece, in plain words</h3>
+<ul><li><b>Churn</b> is the share of customers who cancel each month. 8 of 100 clients leaving in a month is 8% churn.</li>
+<li><b>Why lifetime ≈ 1 ÷ churn:</b> if 10% leave every month, the average client stays about 10 months. Lower churn, longer lifetime.</li>
+<li><b>CAC</b> counts everything you spent to win customers, including your own outreach hours at a fair rate. Leaving your time out makes CAC look free when it isn't.</li>
+<li><b>LTV uses contribution, not price.</b> An $800 client who costs $224 to serve gives you $576 a month, not $800. Using the price makes every number look better than it is.</li>
+<li><b>Payback</b> is how many months of a client's contribution it takes to earn back what you spent to win them. Until then, that client has cost you cash.</li>
+<li><b>LTV:CAC</b> compares what a client is worth to what they cost to win. 3:1 means each $1 spent winning clients returns $3 of contribution over their lifetime.</li></ul>
+<p><b>Which input to doubt first:</b> churn. A new business has no history, and a small change moves LTV a lot: 5% churn gives a 20-month lifetime, 10% gives 10. Test it by asking owners how long they stayed with past vendors.</p>`,
  example:`<p>Marketing service: $800 a month, $224 to serve (COGS + fees), so $576 contribution. You spend $300 on ads and 20 hours of outreach (valued at $25 an hour, $500) to win 2 clients: CAC = $400. Churn 8% a month means about 12.5 months average lifetime.</p>
 <p>LTV = $576 × 12.5 = <b>$7,200</b>. LTV:CAC = 18:1. Payback = 0.7 months. Excellent, <i>if</i> the churn and hours assumptions hold. That's what the first clients will test.</p>
 ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"LTV is 18 times CAC. The common floor is 3 times.", fmt:"$", lab:"Measure",
@@ -222,9 +284,16 @@ ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"L
   {q:"CAC is $600 and monthly contribution is $150. Payback is:", o:["2 months","4 months","6 months","10 months"], a:1, why:"$600 ÷ $150 = 4 months."},
   {q:"LTV:CAC of 1:1 means:", o:["Very healthy","You roughly break even on each customer before overhead, so trouble","Infinite profit","Nothing"], a:1, why:"Overhead still has to be paid."}
  ],
+ practice:[
+  {"t":"num","q":"Monthly churn is 4%. About how many months does the average client stay?","a":25,"unit":"months","why":"1 ÷ 0.04 = 25 months."},
+  {"t":"num","q":"Monthly contribution is $500 and the average client stays 20 months. What is LTV?","a":10000,"unit":"$","why":"$500 × 20 = $10,000."},
+  {"t":"num","q":"CAC is $900 and monthly contribution is $300. How many months until payback?","a":3,"unit":"months","why":"$900 ÷ $300 = 3 months."},
+  {"t":"spot","q":"Which step in this LTV math is wrong?","steps":["Price is $800 a month; cost to serve is $250","Churn is 10%, so lifetime is about 10 months","LTV = $800 × 10 = $8,000","CAC is $1,000, so LTV:CAC is 8:1"],"a":2,"why":"LTV uses contribution ($800 − $250 = $550), not price. LTV = $5,500, and LTV:CAC is 5.5:1."},
+  {"t":"write","kind":"explain","q":"Why should your own outreach hours count in CAC, even if you don't pay yourself yet?","look":["Your time has a real cost: it could earn money elsewhere","Leaving it out makes winning clients look cheaper than it is","Once you hire help for sales, that cost becomes real cash"]}
+ ],
  sources:[["SBA: calculate your startup costs and finances","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"]]},
 
-"1.7": {title:"Validation tests", mins:50,
+"1.7": {title:"Validation tests", mins:25, split:[3,9,15], exMins:15, rw:true,
  skill:"Design and run a validation test with pass criteria set in advance.",
  core:`<p>A validation test asks real people to take a real action that costs them something. Set the bar <b>before</b> you start, or you'll talk yourself into any result.</p>
 <ol><li><b>Hypothesis:</b> "[Customer] will pay [price] for [offer]."</li>
@@ -232,7 +301,11 @@ ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"L
 <li><b>Pass threshold:</b> e.g. "2 paid pilots from 50 contacts."</li>
 <li><b>Deadline:</b> 2 to 4 weeks.</li>
 <li><b>Decision:</b> pass means go; close means change one thing and retest; far off means stop or pivot.</li></ol>
-<p>Cheapest strong tests for service businesses: a paid pilot (discounted first month), or a deposit to reserve a start date.</p>`,
+<p>Cheapest strong tests for service businesses: a paid pilot (discounted first month), or a deposit to reserve a start date.</p>
+<h3>The words, and how strong each test is</h3>
+<p>A <b>hypothesis</b> is a sentence you can prove wrong: who will pay what for which offer. A <b>pass threshold</b> (or pass line) is the result you decide in advance counts as yes. A <b>pivot</b> means changing a core part of the idea, like the customer or the offer, and testing again.</p>
+<p>Evidence gets stronger the more it costs the person: saying it's a good idea (weakest), joining a list, booking a call, paying a deposit, paying for a pilot (strongest). Aim for tests at the strong end.</p>
+<p><b>Setting the pass line from your numbers.</b> Work back from break-even. If you need 4 clients and expect about half of paying pilots to stay on, you want about 8 pilots over time. For a first two-week test of 50 contacts, 3 paid pilots (6%) is a fair bar. If you get 1 or 2, change <b>one</b> thing (the niche, the price, or the offer) and retest, so you know what made the difference.</p>`,
  example:`<p><b>Hypothesis:</b> Southern Maine contractors will pay $300 for a 30-day missed-call follow-up pilot.<br><b>Test:</b> 50 calls, emails, and visits from a Google Maps list.<br><b>Pass:</b> 3 paid pilots by Dec 31. <b>Change:</b> 1 to 2. <b>Stop:</b> 0.<br><b>Result (sample):</b> 2 pilots, 6 "call me in spring." Decision: change. Retest in January with HVAC only, since heating calls peak then.</p>
 ${VIZ.zones({title:"The decision was set before the test ran", sub:"Paid pilots out of 50 contacts. The result lands in the Change zone.", max:6,
  zones:[{to:1, t:"Stop", r:"0 pilots", tone:"bad"},{to:3, t:"Change", r:"1 to 2 pilots", tone:"wait"},{to:6, t:"Pass", r:"3 or more pilots", tone:"good"}],
@@ -242,9 +315,15 @@ ${VIZ.zones({title:"The decision was set before the test ran", sub:"Paid pilots 
   {q:"When should you set the pass threshold?", o:["After seeing results","Before the test starts","Never","When an investor asks"], a:1, why:"Otherwise you'll move the goalposts."},
   {q:"Strongest validation:", o:["500 social media likes","50 email signups","3 paid pilots","Friends saying they'd buy"], a:2, why:"Money changed hands."}
  ],
+ practice:[
+  {"t":"order","q":"Order this evidence from weakest to strongest.","items":["They say it's a great idea","They join your email list","They book a call with you","They pay a deposit to reserve a start date","They pay for a pilot month"],"why":"The more it costs them in time or money, the more you can trust it."},
+  {"t":"num","q":"You'll contact 60 owners, and your pass line is 5% buying a paid pilot. How many pilots do you need to pass?","a":3,"unit":"pilots","why":"60 × 0.05 = 3."},
+  {"t":"spot","q":"Which step breaks the rules of a validation test?","steps":["Hypothesis: Portland dentists will pay $400 a month for waitlist texts","Test: offer a $200 paid pilot to 40 offices; pass line is 3 pilots by Jan 31","After two weeks there's 1 pilot, so I decide 1 was a fine bar and call it a pass","I record the numbers and the decision"],"a":2,"why":"Moving the pass line after you see the result is how people talk themselves into anything. 1 of 3 is a \"change\" result: change one thing and retest."},
+  {"t":"write","kind":"scenario","q":"Write a hypothesis, a pass line, and your change and stop lines for one idea from 1.3.","starter":"[Customer] will pay [price] for [offer]. Pass: ... Change: ... Stop: ...","look":["Names a specific customer, price, and offer","Pass line is a number with a deadline","Change and stop lines are set before the test","The test asks for money or a real commitment"]}
+ ],
  sources:[["SBA business guide: plan your business","https://www.sba.gov/business-guide"]]},
 
-"1.8": {title:"Managing yourself as a solo owner", mins:45,
+"1.8": {title:"Managing yourself as a solo owner", mins:35, split:[3,10,20], exMins:20,
  skill:"Plan your week, protect time for the work that grows the business, and spot burnout early.",
  core:`<p>In a one-person business, <b>your hours are the inventory</b>. Every hour goes to one of four buckets, and the mix decides whether the business grows:</p>
 <table class="t"><tr><th>Bucket</th><th>What it is</th><th>Early-stage guide</th></tr>
@@ -278,9 +357,15 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
   {q:"Which is one of the WHO's three signs of burn-out?", o:["Working on weekends once","Feeling cynical or distant about your work","Having a busy month","Taking a vacation"], a:1, why:"The three are exhaustion, mental distance or cynicism, and reduced effectiveness."},
   {q:"A good weekly review ends with:", o:["A longer to-do list","Next week's 3 priorities","Checking social media","Nothing in particular"], a:1, why:"It turns what you learned into next week's focus."}
  ],
+ practice:[
+  {"t":"num","q":"You work 15 hours a week on the business. Early on, about a third should go to sales. How many hours is that?","a":5,"unit":"hours","why":"15 ÷ 3 = 5 hours."},
+  {"t":"order","q":"Put the Friday weekly review in order.","items":["Check your numbers for the week","Note what moved forward","Note what's stuck and why","Pick next week's 3 priorities","Block time on the calendar for them"],"why":"Look at facts first, then decide, then protect the time."},
+  {"t":"spot","q":"Which line in this plan breaks a burnout guardrail?","steps":["Working hours: 6 to 8 pm on weekdays","Sunday is fully off","Two 90-minute sales blocks every week","When I've been exhausted for two weeks, I'll sleep less to fit in more client work"],"a":3,"why":"The guardrail is to cut scope before you cut sleep. Less sleep makes the other two burnout signs worse."},
+  {"t":"write","kind":"scenario","q":"You have 3 clients, and you've skipped both sales blocks for two weeks because delivery ran over. What do you change this week, and why?","look":["Spots that sales is being squeezed, which stops growth","Protects sales time, e.g. moves it earlier or makes it shorter but fixed","Looks at why delivery ran over: batching, an SOP, AI drafting, or scope","Sets a check for next week's review"]}
+ ],
  sources:[["World Health Organization: burn-out an occupational phenomenon (ICD-11)","https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"]]},
 
-"2.8": {title:"Client contracts and legal protection", mins:60,
+"2.8": {title:"Client contracts and legal protection", mins:45, split:[3,12,30], exMins:30,
  skill:"Write a service agreement, follow the marketing laws your service touches, and protect your personal assets.",
  core:`<p><b>This lesson is education, not legal advice.</b> Have your agreement template reviewed once by a Maine small-business attorney; SCORE mentors can point you to one.</p>
 <p><b>Two layers of protection.</b> Your LLC (lesson 2.1) separates business debts from personal assets, but only if you keep them separate: a business bank account, contracts in the LLC's name, and no paying personal bills from it. Your <b>contract</b> protects each client relationship.</p>
@@ -312,9 +397,15 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
   {q:"A limitation of liability clause:", o:["Guarantees results","Caps how much you can owe if something goes wrong","Sets your price","Lets the client cancel any time"], a:1, why:"It limits your exposure to a set amount."},
   {q:"Before sending marketing texts to a business's customers you need:", o:["Nothing","Their prior written consent, plus honoring opt-outs","Only a phone number","A Facebook page"], a:1, why:"TCPA rules require consent for marketing texts."}
  ],
+ practice:[
+  {"t":"spot","q":"Which part of this review policy breaks the FTC rule?","steps":["Ask every customer for a review after the job","Send the review link only to customers who rated us 5 stars","Never write reviews for the client, by person or by AI","Staff who post reviews must say they work there"],"a":1,"why":"Asking only happy customers is a form of review suppression. Ask everyone."},
+  {"t":"num","q":"Your contract caps your liability at fees paid in the last 3 months. A client pays $900 a month. What's the most you could owe?","a":2700,"unit":"$","why":"3 × $900 = $2,700."},
+  {"t":"write","kind":"scenario","q":"A client wants to text a promotion to 300 past customers. What do you need before you send it?","look":["Prior written consent from each person for marketing texts","A working opt-out, and STOP replies honored","Notes that a reply to someone who just called is different from a promotion","Checks the contract and client warranties cover it"]},
+  {"t":"write","kind":"explain","q":"Your LLC protects your personal assets. Name two things that could weaken that protection.","look":["Mixing personal and business money (paying personal bills from the business account)","Signing contracts in your own name instead of the LLC's","Missing required filings like Maine's annual report"]}
+ ],
  sources:[["FTC: final rule banning fake reviews and testimonials (Aug 2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["McGuireWoods: the FCC's new TCPA opt-out rules (Oct 2026)","https://www.mcguirewoods.com/client-resources/alerts/2026/10/the-fccs-new-tcpa-rules-give-businesses-opt-out-control/"],["Maine Secretary of State: annual reports due June (fee and penalty)","https://www11.maine.gov/sos/news/2024/AnnualReportsDueMondayJune3.html"],["SBA: choose a business structure","https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"]]},
 
-"3.9": {title:"Hiring and leading contractors", mins:55,
+"3.9": {title:"Hiring and leading contractors", mins:35, split:[4,10,20], exMins:20,
  skill:"Decide when to hire help, classify and pay contractors correctly, and lead them to consistent quality.",
  core:`<p><b>When to hire.</b> Hire when you're at capacity and an hour of help costs less than what your freed hour earns. If a designer costs $30 an hour and an hour of your sales time wins work worth $100 or more, every delivery hour you hand off makes you money.</p>
 <p><b>Contractor or employee?</b> The label you choose doesn't decide it; the relationship does. The IRS looks at three things:</p>
@@ -341,9 +432,15 @@ ${VIZ.waterfall({title:"Does the designer pay for themselves?", sub:"Per month a
   {q:"In 2026, you must file a 1099-NEC for a contractor when you pay them at least:", o:["$100","$600","$2,000","$10,000"], a:2, why:"The threshold rose to $2,000 for payments made in 2026."},
   {q:"Best way to test a contractor before committing:", o:["A long interview","A small paid trial on real work","Ask for free samples","Hire for a year up front"], a:1, why:"Real work at their real rate shows quality and reliability."}
  ],
+ practice:[
+  {"t":"num","q":"A designer charges $35 an hour and takes 5 hours per client a month. You have 6 clients. What's the monthly cost?","a":1050,"unit":"$","why":"$35 × 5 × 6 = $1,050."},
+  {"t":"spot","q":"Which fact points toward this person being an employee, not a contractor?","steps":["They invoice you monthly","They use their own software and computer","They also work for other clients","You set their hours, 9 to 5, and require your exact process"],"a":3,"why":"Controlling when and how the work is done is behavioral control, which points to an employee."},
+  {"t":"order","q":"Put the hiring steps in order.","items":["Write a 3 to 5 outcome scorecard","Find candidates through referrals or job boards","Run a small paid trial on real work","Ask one past client about them","Start them on one client, then expand"],"why":"Define success first, test with real work, check, and start small."},
+  {"t":"write","kind":"scenario","q":"Your contractor's posts have been off-brand twice. Write what you'd say to them.","look":["Specific feedback with an example (what's off and why)","Points to the standard: SOP, brand guide, or examples","A clear next step and a date to check again","Respectful and direct"]}
+ ],
  sources:[["IRS: independent contractor (self-employed) or employee?","https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee"],["IRS Topic 762: independent contractor vs employee","https://www.irs.gov/taxtopics/tc762"],["IRS: am I required to file a Form 1099?","https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return"]]},
 
-"AI1": {title:"Where and how to use agentic AI", mins:60, ai:true,
+"AI1": {title:"Where and how to use agentic AI", mins:35, split:[5,10,20], exMins:20, ai:true,
  skill:"Map your business's tasks, choose the ones AI agents should help with, and set safe limits.",
  core:`<p><b>Chatbot vs agent.</b> A chatbot answers when you ask. An <b>agent</b> works toward a goal over several steps and uses tools: it reads your inbox, updates a spreadsheet or CRM, drafts and sends follow-ups, and reports back. That's powerful, and it's why limits matter.</p>
 <p><b>Where small businesses use it.</b> Intuit's 2026 survey of more than 34,000 owners found 77% of US small businesses use AI regularly (up from 48% in mid-2024), mostly in <b>marketing, admin, and customer service</b>. The top barriers were privacy, fear of errors, and not knowing what AI can do. Salesforce's 2026 agentic AI report found 63% of organizations hit agent errors from stale or wrong data, and advises starting with one bounded use case.</p>
@@ -368,6 +465,12 @@ ${VIZ.flow({title:"The autonomy ladder", sub:"Risk and trust rise left to right.
   {q:"Best first agent project:", o:["Full autonomous bookkeeping","One bounded, repetitive, low-risk task with a human approving output","Letting it negotiate prices","Replacing all customer service at once"], a:1, why:"Start narrow, prove it, then expand."},
   {q:"Which should an agent never do alone?", o:["Draft a social post","Summarize notes","Send a payment to a vendor","Sort emails"], a:2, why:"Money movement always needs a human."},
   {q:"The most common cause of agent errors in the Salesforce report:", o:["Slow internet","Stale, missing, or wrong data","Too many users","Bad fonts"], a:1, why:"63% hit data-quality errors."}
+ ],
+ practice:[
+  {"t":"order","q":"Put the rungs of the autonomy ladder in order, from least to most independent.","items":["Ask: you chat, you act","Draft: the agent prepares, you approve every item","Act with approval: it acts after your one-click OK","Act and report: it acts, you review a daily log","Autonomous: only for low-risk, reversible, high-volume tasks"],"why":"Climb one rung at a time, after a few clean weeks on the rung below."},
+  {"t":"num","q":"AI saves you 6 hours a week per client, and each client used to take 10 hours a week. If you have 40 hours a week for delivery, how many clients can you serve with AI?","a":10,"unit":"clients","why":"Each client now takes 10 − 6 = 4 hours. 40 ÷ 4 = 10 clients, up from 4."},
+  {"t":"spot","q":"Which agent plan breaks a guardrail?","steps":["Agent drafts weekly posts; I approve them on Monday","Agent texts back missed calls with an approved script; I check the log daily","Agent pays contractor invoices automatically when they arrive","Agent summarizes interview notes with quotes; I read every summary"],"a":2,"why":"No agent moves money on its own. Paying invoices needs a person."},
+  {"t":"write","kind":"teach","q":"Explain the difference between a chatbot and an agent to a business owner who's never used either, in 3 sentences or fewer.","look":["A chatbot answers when you ask","An agent works toward a goal over several steps and uses tools (email, spreadsheets, texts)","Mentions why that needs limits or a human check"]}
  ],
  sources:[["Intuit QuickBooks 2026 AI Impact Report","https://www.intuit.com/blog/global-stories/ai-impact-report/"],["Salesforce: State of Agentic AI takeaways for small business (Oct 2026)","https://www.salesforce.com/blog/small-business/takeaways-from-the-state-of-agentic-ai-report-for-smb/"]]}
 },

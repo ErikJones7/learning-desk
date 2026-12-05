@@ -25,7 +25,7 @@ levels: [
 ],
 
 lessons: {
-"1.1": {title:"Your money map: net worth and cash flow", mins:35,
+"1.1": {title:"Your money map: net worth and cash flow", mins:40, split:[4,10,25], exMins:25, rw:true,
  skill:"Build a personal balance sheet and a monthly cash flow summary from real statement balances.",
  core:`<p>A pro starts every new client with two numbers, because everything else hangs off them.</p>
 <table class="t"><tr><th>Number</th><th>Question it answers</th><th>Formula</th></tr>
@@ -37,7 +37,13 @@ lessons: {
 <li>Value a car at what it would sell for today (a pricing guide's private-party value), not what you paid.</li>
 <li>Count your share of the business at its bank balance plus anything it's owed, minus what it owes. Don't count "what it could be worth" yet.</li>
 <li>List every debt, even the 0% ones and money owed to family.</li></ul>
-<p>A negative net worth at the start is common and is not a verdict. The <b>trend</b> is what matters: a pro updates this on the same day every month and watches the line.</p>`,
+<p>A negative net worth at the start is common and is not a verdict. The <b>trend</b> is what matters: a pro updates this on the same day every month and watches the line.</p>
+<h3>The words, with everyday examples</h3>
+<ul><li><b>Assets</b> are what you own that's worth money: checking and savings, a car, a retirement account, cash the business holds.</li>
+<li><b>Liabilities</b> are what you owe: card balances, a car loan, student loans, money a relative lent you.</li>
+<li><b>Liquid</b> means you can spend it today without selling anything. Checking and savings are liquid; a car or a 401(k) isn't.</li>
+<li><b>Cash flow</b> is direction, not size: $4,000 in and $4,200 out is −$200 a month, even with a good income.</li></ul>
+<p>Net worth can be negative while cash flow is positive. That's the normal starting point for someone paying down debt: the monthly direction is right, and the snapshot improves month by month.</p>`,
  example:`<p><b>Worked example (sample person, numbers are illustrative).</b> Someone starting a small marketing service lists:</p>
 <table class="t"><tr><th>Assets</th><th></th><th>Liabilities</th><th></th></tr>
 <tr><td>Personal checking</td><td>$1,800</td><td>Card A (24.99%)</td><td>$3,200</td></tr>
@@ -56,9 +62,15 @@ ${VIZ.waterfall({title:"From what you own to net worth", sub:"Start with total a
   {q:"Your net worth statement is to you what which business statement is to a company?", o:["Income statement","Balance sheet","Cash flow statement","Tax return"], a:1, why:"Both list what you own and owe at a point in time."},
   {q:"What makes a net worth number trustworthy?", o:["Rounding to the nearest $1,000","Using balances from actual statements on a fixed day","Including expected future income","Using the highest value for each asset"], a:1, why:"Raw statements on the same day each month make the trend real."}
  ],
+ practice:[
+  {"t":"num","q":"Assets are $14,500 and liabilities are $19,000. What is net worth?","a":-4500,"unit":"$","hint":"Assets minus liabilities. It can be negative: type a minus sign.","why":"$14,500 − $19,000 = −$4,500."},
+  {"t":"num","q":"Money in is $3,800 a month; money out is $4,050. What's monthly cash flow?","a":-250,"unit":"$","why":"$3,800 − $4,050 = −$250 a month, so savings shrink or debt grows."},
+  {"t":"spot","q":"Which line of this net worth list breaks a pro's rule?","steps":["Checking: $1,400, from last month's statement","Car: $9,000, its private-party value today","Business: $6,000, what I think it'll be worth next year","Loan from my brother: $1,500"],"a":2,"why":"Count the business at its bank balance plus what it's owed, minus what it owes. Not what it might be worth someday."},
+  {"t":"write","kind":"explain","q":"Explain the difference between net worth and cash flow, and why you track both.","look":["Net worth is a snapshot of where you stand: own minus owe","Cash flow is the monthly direction: in minus out","Positive cash flow is what improves net worth over time","The trend matters more than the starting number"]}
+ ],
  sources:[["CFPB Your Money, Your Goals toolkit (net worth and cash flow tools)","https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/"]]},
 
-"1.2": {title:"Read your raw statements: the 90-day spending audit", mins:45,
+"1.2": {title:"Read your raw statements: the 90-day spending audit", mins:45, split:[2,12,30], exMins:30, rw:true,
  skill:"Turn 90 days of bank and card statements into category totals and find your three biggest leaks.",
  core:`<p>Budgets built from memory miss 20 to 30% of spending in practice, mostly small card purchases and annual bills. Pros skip the guessing and go to the <b>raw material</b>: the last 90 days of every bank and card statement.</p>
 <p><b>The audit, step by step</b></p>
@@ -79,9 +91,16 @@ ${VIZ.waterfall({title:"From what you own to net worth", sub:"Start with total a
   {q:"Which is safe to type into a course tool or AI chat?", o:["Your bank login","Full account numbers","Category totals like 'Groceries $420'","Card number and expiration"], a:2, why:"Totals are enough to learn and plan. Never share credentials or account numbers."},
   {q:"A $129 software charge for your business shows on your personal card. Best fix?", o:["Ignore it","Count it as personal entertainment","Move future charges to the business account and record this one as a business expense","Cancel the card"], a:2, why:"Keeping business costs in business accounts makes books clean and deductions provable."}
  ],
+ practice:[
+  {"t":"order","q":"Put the spending audit steps in order.","items":["Download 3 months of statements as CSV","Combine them in one spreadsheet","Delete transfers and card payments so nothing counts twice","Tag each line with a category","Total each category and average the 3 months","Mark each category need, want, or save/debt"],"why":"Gather, clean, tag, total, then judge."},
+  {"t":"num","q":"Eating out was $240, $310, and $290 over three months. What's the monthly average?","a":280,"unit":"$","why":"($240 + $310 + $290) ÷ 3 = $280."},
+  {"t":"num","q":"You find $55 a month in unused subscriptions. What's that per year?","a":660,"unit":"$","why":"$55 × 12 = $660."},
+  {"t":"spot","q":"Which step of this audit will make the totals wrong?","steps":["Exported 90 days from checking and both cards","Tagged a $129 design app as business","Counted both the card purchases and the $600 card payment from checking","Averaged each category over 3 months"],"a":2,"why":"The card payment pays for purchases already counted on the card statement, so it double counts $600. Delete payments and transfers."},
+  {"t":"write","kind":"scenario","q":"A friend offers to help by having you paste your bank statements into an AI chat. What do you say, and what's the safe way to get help?","look":["Never paste statements, account numbers, or logins into a chat","Share only category totals","Or export a CSV and delete account numbers first (lesson AI1)"]}
+ ],
  sources:[["CFPB Your Money, Your Goals: tracking spending","https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/"],["FTC: how to recognize and avoid phishing scams","https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"]]},
 
-"1.3": {title:"Build a zero-based budget (even with uneven income)", mins:45,
+"1.3": {title:"Build a zero-based budget (even with uneven income)", mins:40, split:[3,14,25], exMins:25,
  skill:"Write a monthly zero-based budget from your audit, sized to a conservative baseline income.",
  core:`<p>A <b>zero-based budget</b> gives every dollar of expected income a job before the month starts: income − planned spending − planned saving − planned debt payments = <b>$0</b>. Zero doesn't mean zero in the bank; it means nothing is unassigned.</p>
 <p><b>Why pros prefer it over the 50/30/20 rule:</b> 50/30/20 (needs, wants, saving) is a useful check, but it's a ratio, not a plan. Zero-based forces a decision for every dollar, which is where behavior changes.</p>
@@ -109,9 +128,16 @@ ${VIZ.stack({title:"This budget vs the 50/30/20 guide", sub:"Same $4,000 a month
   {q:"What goes first when a big month brings extra business income?", o:["A vacation","The tax set-aside","New equipment","Investing in stocks"], a:1, why:"Part of every business dollar already belongs to the IRS and Maine Revenue Services."},
   {q:"Month-end plan vs actual shows groceries $90 over. A pro would:", o:["Abandon the budget","Adjust next month's plan or cut another line to cover it","Use the credit card","Ignore it"], a:1, why:"Budgets improve by small monthly corrections."}
  ],
+ practice:[
+  {"t":"num","q":"Your last 6 months of income: $3,400, $4,900, $3,900, $2,950, $5,600, $4,100. What baseline income should you budget on?","a":2950,"unit":"$","why":"The lowest month, $2,950. Extra in better months goes to tax, then emergency fund, then debt."},
+  {"t":"num","q":"Income is $4,000 and you've assigned $3,830 so far. How much is left to assign?","a":170,"unit":"$","why":"$4,000 − $3,830 = $170. Give it a job until this reads $0."},
+  {"t":"order","q":"Put the order of assignment for a zero-based budget in order.","items":["Essentials: housing, utilities, food, transport, insurance, minimum payments","Cushion: emergency fund and sinking funds","Extra payments on the most expensive debt","Wants, with a set amount","A small buffer for the unexpected"],"why":"Protect what you must pay, build safety, cut expensive debt, then spend on wants."},
+  {"t":"write","kind":"explain","q":"Why does a zero-based budget change behavior more than the 50/30/20 rule?","look":["50/30/20 is a ratio to check against, not a plan","Zero-based makes you decide a job for every dollar before the month","Decisions made ahead beat willpower in the moment"]},
+  {"t":"write","kind":"scenario","q":"At month end, eating out is $120 over plan for the third month in a row. What do you do?","look":["Adjust next month's plan to reality or cut another line to cover it","Doesn't drop the goal or give up on the budget","Looks for the cause (habit, schedule, social plans)"]}
+ ],
  sources:[["CFPB Your Money, Your Goals: spending plan tools","https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/"]]},
 
-"1.4": {title:"Emergency fund and sinking funds", mins:35,
+"1.4": {title:"Emergency fund and sinking funds", mins:35, split:[3,10,20], exMins:20,
  skill:"Size an emergency fund from essential expenses and set monthly sinking-fund amounts for every irregular bill.",
  core:`<p>An <b>emergency fund</b> is for the unexpected: job or client loss, a medical bill, a car that won't start. A <b>sinking fund</b> is for the expected but irregular: car registration and excise tax, tires, holidays, annual software, winter heating. Most "emergencies" are really unfunded sinking funds.</p>
 <p><b>How much?</b> The CFPB says the right size "depends on your situation" and suggests starting from the unexpected costs you've actually had. A common planner rule of thumb is 3 to 6 months of <b>essential</b> expenses. With uneven self-employment income, aim for the top of that range. Build it in stages:</p>
@@ -134,9 +160,15 @@ ${VIZ.line({title:"Emergency fund growth at $250 a month", sub:"Starting from $1
   {q:"Best place for an emergency fund:", o:["An index fund","Insured high-yield savings account","Crypto","Cash in your car"], a:1, why:"Safe, liquid, insured, and separate from daily spending."},
   {q:"A $600 bill is due in 8 months. Monthly sinking fund amount:", o:["$50","$75","$100","$600"], a:1, why:"$600 ÷ 8 = $75."}
  ],
+ practice:[
+  {"t":"num","q":"Essential expenses are $2,800 a month and your income is uneven. What's a full (6-month) emergency fund target?","a":16800,"unit":"$","why":"$2,800 × 6 = $16,800."},
+  {"t":"num","q":"A $540 bill is due in 9 months. What should go into its sinking fund each month?","a":60,"unit":"$","why":"$540 ÷ 9 = $60."},
+  {"t":"spot","q":"Which choice about the emergency fund is a mistake?","steps":["Starter goal: one month of essentials","Kept in an FDIC-insured high-yield savings account","At a different bank from checking, so it's a little out of sight","Invested in a stock index fund to grow faster"],"a":3,"why":"Emergencies and market drops often come together. Keep it safe and easy to reach."},
+  {"t":"write","kind":"case","q":"Sort these into emergency fund or sinking fund, with a reason: car excise tax, a client cancels, snow tires, a dental emergency, holiday gifts.","look":["Sinking: excise tax, snow tires, holiday gifts (known, just irregular)","Emergency: losing a client, dental emergency (unexpected)","Notes that most \"emergencies\" are really unfunded sinking funds"]}
+ ],
  sources:[["CFPB: An essential guide to building an emergency fund","https://www.consumerfinance.gov/start-small-save-up/start-saving/an-essential-guide-to-building-an-emergency-fund/"],["FDIC: understanding deposit insurance","https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"]]},
 
-"1.5": {title:"Accounts, automation, and separating business money", mins:40,
+"1.5": {title:"Accounts, automation, and separating business money", mins:35, split:[4,10,20], exMins:20,
  skill:"Design an account map that separates personal and business money and automates saving, bills, taxes, and owner pay.",
  core:`<p>Pros don't rely on willpower; they rely on plumbing. The goal is an account setup where the right thing happens automatically.</p>
 <table class="t"><tr><th>Account</th><th>Job</th></tr>
@@ -162,9 +194,15 @@ ${VIZ.tree({sub:"Step 2, on the 2nd and 16th: personal checking splits.", q:"Per
   {q:"The best time to move money to savings is:", o:["End of the month, if anything's left","Automatically, on payday","Once a year","When you remember"], a:1, why:"Pay yourself first, automatically."},
   {q:"Where should the tax set-aside live?", o:["Personal checking","A separate business tax savings account","Your emergency fund","Invested in stocks"], a:1, why:"Out of sight, earmarked, and safe until the due date."}
  ],
+ practice:[
+  {"t":"order","q":"A client pays $800. Put what happens next in order.","items":["The $800 lands in business checking","25% moves to business tax savings","Owner pay moves to personal checking on the 1st or 15th","Transfers go to emergency and sinking funds the next day","Bills autopay from personal checking"],"why":"Income lands in the business, tax comes off first, then you pay yourself, then savings, then bills."},
+  {"t":"num","q":"You set aside 25% of business deposits for tax. Deposits this month total $3,200. How much goes to tax savings?","a":800,"unit":"$","why":"$3,200 × 0.25 = $800."},
+  {"t":"spot","q":"Which setup weakens your records and an LLC's protection?","steps":["All client payments land in business checking","Business software is paid from the business card","Groceries are paid from business checking when personal is low","Owner pay moves to personal checking twice a month"],"a":2,"why":"Paying personal costs from the business mixes the money. Pay yourself owner pay first, then spend from personal."},
+  {"t":"write","kind":"teach","q":"Explain to someone starting a side business why a separate business account matters, in 3 sentences or fewer.","look":["The IRS requires records that support business expenses","Separation makes bookkeeping fast and deductions provable","It helps keep an LLC's liability protection intact"]}
+ ],
  sources:[["IRS Publication 583: Starting a Business and Keeping Records","https://www.irs.gov/publications/p583"],["IRS: Recordkeeping for small businesses","https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping"],["FDIC: understanding deposit insurance","https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"]]},
 
-"1.6": {title:"Debt and credit: what borrowing really costs", mins:50,
+"1.6": {title:"Debt and credit: what borrowing really costs", mins:45, split:[5,12,30], exMins:30, rw:true,
  skill:"List every debt with its true APR and choose a payoff order (avalanche or snowball) with a dated payoff plan.",
  core:`<p><b>APR</b> is the yearly cost of borrowing. Credit card interest is charged monthly: balance × APR ÷ 12. At the Federal Reserve's latest reading (Q3 2026), cards that charged interest averaged <b>22.36% APR</b>. Few investments reliably earn that, so paying a card down is a guaranteed 22% return.</p>
 <p><b>Two payoff methods</b> (always pay every minimum first; extra money goes to one target):</p>
@@ -174,7 +212,10 @@ ${VIZ.tree({sub:"Step 2, on the 2nd and 16th: personal checking splits.", q:"Per
 <p><b>Credit reports and scores.</b> You can pull free reports from Equifax, Experian, and TransUnion <b>every week</b> at AnnualCreditReport.com, the only official site. FICO scores weigh: payment history 35%, amounts owed 30%, length of history 15%, new credit 10%, credit mix 10%.</p>
 ${VIZ.stack({title:"What goes into a FICO score", sub:"The first two parts, paying on time and keeping balances low, are two thirds of it.", fmt:"%", pct:true,
  rows:[{label:"", parts:[["Payment history",35],["Amounts owed",30],["Length of history",15],["New credit",10],["Credit mix",10]]}]})}<p> So the two biggest levers are: never pay late (autopay the minimum) and keep card balances low relative to limits (utilization; under 30% is a common target, lower is better).</p>
-<p>Check each report for accounts you don't recognize, wrong balances, and late payments that weren't late. Dispute errors with the bureau and the company that reported them.</p>`,
+<p>Check each report for accounts you don't recognize, wrong balances, and late payments that weren't late. Dispute errors with the bureau and the company that reported them.</p>
+<h3>Two ideas in plain words</h3>
+<p><b>How card interest grows.</b> Each month the card company multiplies your balance by the APR ÷ 12 and adds it on. Next month, you're charged interest on that interest too. That's why minimum payments alone can take years: most of the minimum goes to interest, not the balance.</p>
+<p><b>Utilization</b> is how much of your card limits you're using: total balances ÷ total limits. A $1,500 balance on a $5,000 limit is 30%. Paying the balance down before the statement closes lowers the number the bureaus see.</p>`,
  example:`<p><b>Worked example (illustrative).</b> Debts: Card A $3,200 at 24.99% (min $96), Card B $900 at 19.99% (min $35), car $8,500 at 7.49% (min $265), student loan $12,000 at 5.5% (min $130). Card A's interest alone this month: $3,200 × 24.99% ÷ 12 = <b>$66.64</b>.</p>
 <p>With $200 extra a month, open the Debt payoff tool to compare: avalanche targets Card A first, snowball targets Card B first. Here both cards are small and close in rate, so the difference is modest, and the plan is debt-free on cards within about 15 months either way. The bigger win is the extra $200 itself: all four debts are gone in 39 months instead of 121 on minimums alone, saving about $4,250 in interest.</p>
 ${VIZ.line({title:"Total debt: minimums only vs $200 extra (avalanche)", sub:"From the Debt payoff tool's simulation of these four debts.", h:240,
@@ -188,9 +229,16 @@ ${VIZ.line({title:"Total debt: minimums only vs $200 extra (avalanche)", sub:"Fr
   {q:"The biggest factor in a FICO score is:", o:["Credit mix","Payment history","Number of cards","Income"], a:1, why:"Payment history is 35%; income isn't in the score at all."},
   {q:"The official site for free weekly credit reports is:", o:["Any credit-score app","AnnualCreditReport.com","Your bank's website","freecreditreport.com"], a:1, why:"The FTC names AnnualCreditReport.com as the only authorized source."}
  ],
+ practice:[
+  {"t":"num","q":"A $1,800 card balance has a 22% APR. About how much interest does it cost this month?","a":33,"tol":0.5,"unit":"$","hint":"Balance × APR ÷ 12. Use 0.22 for 22%.","why":"$1,800 × 0.22 ÷ 12 = $33."},
+  {"t":"num","q":"Your cards have $2,100 in balances and $7,000 in limits. What's your utilization, as a percent?","a":30,"unit":"%","why":"$2,100 ÷ $7,000 = 0.30 = 30%."},
+  {"t":"order","q":"Order these FICO factors from biggest weight to smallest.","items":["Payment history (35%)","Amounts owed (30%)","Length of credit history (15%)","New credit and credit mix (10% each)"],"why":"Paying on time and keeping balances low are the two biggest levers."},
+  {"t":"spot","q":"Debts: Card A $3,000 at 25%, Card B $700 at 20%, car loan $8,000 at 7%. Which statement about the avalanche method is wrong?","steps":["Pay every minimum first","Put all extra money on Card A, the highest APR","When Card A is gone, roll its payment to Card B","Avalanche targets Card B first because it's the smallest"],"a":3,"why":"Targeting the smallest balance is the snowball method. Avalanche targets the highest APR."},
+  {"t":"write","kind":"explain","q":"Why is paying off a 22% credit card a better \"investment\" than most investments?","look":["Every dollar paid saves 22% a year in interest, guaranteed","Few investments reliably earn that much","No risk: the saving is certain"]}
+ ],
  sources:[["Federal Reserve G.19 Consumer Credit (Nov 6, 2026 release): card APR 22.36% on accounts assessed interest","https://www.federalreserve.gov/releases/G19/current/default.htm"],["myFICO: what's in your credit score","https://www.myfico.com/credit-education/whats-in-your-credit-score"],["FTC: free credit reports","https://consumer.ftc.gov/articles/free-credit-reports"]]},
 
-"1.7": {title:"Taxes from day one: the self-employed set-aside", mins:50,
+"1.7": {title:"Taxes from day one: the self-employed set-aside", mins:45, split:[6,12,25], exMins:25,
  skill:"Estimate federal income, self-employment, and Maine tax on business profit and set a set-aside % and quarterly payment.",
  core:`<p>No employer withholds tax from business income, so you do it yourself. There are three layers:</p>
 <table class="t"><tr><th>Tax</th><th>2026 rule (single filer)</th></tr>
@@ -200,7 +248,12 @@ ${VIZ.line({title:"Total debt: minimums only vs $200 extra (avalanche)", sub:"Fr
 <p><b>Quarterly estimated payments.</b> If you expect to owe $1,000 or more beyond withholding, the IRS wants payments by <b>April 15, June 15, September 15, and January 15</b>. Maine uses the same dates (Form 1040ES-ME). Your next one is <b>January 15, 2027</b>, for September to December 2026 income.</p>
 ${VIZ.timeline({title:"2027 estimated tax due dates (federal and Maine)", sub:"Each payment covers the months before it.", items:[{w:"Jan 15, 2027", t:"Q4 2026", d:"Sep to Dec 2026 income", hot:1},{w:"Apr 15, 2027", t:"Q1 2027", d:"Jan to Mar"},{w:"Jun 15, 2027", t:"Q2 2027", d:"Apr and May"},{w:"Sep 15, 2027", t:"Q3 2027", d:"Jun to Aug"},{w:"Jan 18, 2028", t:"Q4 2027", d:"Sep to Dec"}]})}
 <p><b>Safe harbor:</b> you avoid the federal underpayment penalty if you pay at least 90% of this year's tax or 100% of last year's total tax (110% if last year's AGI was over $150,000). Paying last year's tax ÷ 4 each quarter is the simplest safe plan once you have a prior-year return.</p>
-<p><b>The habit:</b> move a fixed % of every business deposit to tax savings (lesson 1.5). Use the Tax set-aside planner to find your %. This is an estimate to plan with, not tax advice; confirm with a CPA or enrolled agent when your income settles. The business course lesson 2.7 covers deductions and records.</p>`,
+<p><b>The habit:</b> move a fixed % of every business deposit to tax savings (lesson 1.5). Use the Tax set-aside planner to find your %. This is an estimate to plan with, not tax advice; confirm with a CPA or enrolled agent when your income settles. The business course lesson 2.7 covers deductions and records.</p>
+<h3>How the pieces fit, in plain words</h3>
+<ul><li><b>A deduction</b> lowers the income that tax is figured on. It doesn't come off your tax bill dollar for dollar. A $1,000 deduction at a 10% rate saves $100.</li>
+<li><b>AGI</b> (adjusted gross income) is your income after a few adjustments, like half of self-employment tax. Many rules start from it.</li>
+<li><b>Brackets are marginal.</b> Moving into the 12% bracket only taxes the dollars above the line at 12%; the first dollars stay at 10%. That's why your <b>effective rate</b> (total tax ÷ income) is always lower than your top bracket.</li>
+<li><b>Self-employment tax is separate from income tax.</b> It pays your Social Security and Medicare, and it applies from the first dollar of profit (once profit is $400 or more), even if you owe no income tax.</li></ul>`,
  example:`<p><b>Worked example: $30,000 net profit, no other income, single, 2026 rules.</b></p>
 <ul><li>Self-employment tax: $30,000 × 92.35% × 15.3% = <b>$4,239</b>. Half ($2,119) is deductible, so AGI = $27,881.</li>
 <li>Federal: $27,881 − $16,100 standard deduction = $11,781. QBI deduction 20% × $11,781 = $2,356 (it's limited by taxable income here). Taxable $9,425 × 10% = <b>$942</b>.</li>
@@ -219,9 +272,16 @@ ${VIZ.line({title:"Total tax as a share of profit", sub:"Same rules, single file
   {q:"Last year's total tax was $4,800 and AGI was $40,000. A safe-harbor quarterly federal payment is:", o:["$1,200","$1,320","$480","$4,800"], a:0, why:"100% of last year's tax ÷ 4 = $1,200 (110% applies only above $150,000 AGI)."},
   {q:"Where should the tax money sit until it's due?", o:["Spent, then repaid from a refund","A separate savings account","Personal checking","Invested in stocks"], a:1, why:"Safe and untouched, so the payment is never a scramble."}
  ],
+ practice:[
+  {"t":"num","q":"Net profit is $20,000. Self-employment tax is 15.3% on 92.35% of profit. How much is it, to the nearest dollar?","a":2826,"tol":2,"unit":"$","hint":"$20,000 × 0.9235, then × 0.153.","why":"$20,000 × 0.9235 = $18,470; × 0.153 = $2,826."},
+  {"t":"num","q":"Last year's total tax was $6,000 and AGI was $45,000. What's a safe-harbor quarterly federal payment?","a":1500,"unit":"$","why":"100% of last year's tax ÷ 4 = $1,500."},
+  {"t":"order","q":"Put the four federal estimated tax due dates in order for income earned in a calendar year.","items":["April 15","June 15","September 15","January 15 of the next year"],"why":"They aren't evenly spaced: June is only two months after April."},
+  {"t":"spot","q":"Which step of this tax estimate is wrong? $30,000 profit, single, 2026.","steps":["SE tax = $30,000 × 92.35% × 15.3% = $4,239","AGI = $30,000 − half of SE tax ($2,119) = $27,881","Federal: since I'm in the 10% bracket, no self-employment tax is due","Maine: $27,881 − $15,700 − $5,300 = $6,881 × 5.8%"],"a":2,"why":"Self-employment tax is due on profit regardless of your income tax bracket. It's often the biggest piece."},
+  {"t":"write","kind":"explain","q":"A friend says \"I moved into a higher tax bracket, so now all my income is taxed more.\" Explain why that's wrong.","look":["Brackets are marginal: only dollars above the line get the higher rate","Earlier dollars stay at the lower rates","Earning more never lowers take-home from income tax alone"]}
+ ],
  sources:[["IRS: 2026 inflation adjustments (brackets, standard deduction)","https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"],["SSA: 2026 contribution and benefit base $184,500","https://www.ssa.gov/oact/COLA/cbb.html"],["IRS: self-employment tax","https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"],["IRS: estimated tax FAQs (dates, safe harbor)","https://www.irs.gov/node/19296"],["Maine Revenue Services: 2026 individual tax rate schedules","https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf"],["Maine Form 1040ES-ME (2026)","https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_fillable.pdf"],["RSM: QBI deduction made permanent","https://www.rsmus.com/insights/services/business-tax/obbba-tax-qbi-deduction"]]},
 
-"AI1": {title:"AI agents for your money: tracking and alerts", mins:40, ai:true,
+"AI1": {title:"AI agents for your money: tracking and alerts", mins:35, split:[3,12,20], exMins:20, ai:true,
  skill:"Choose which money tasks to hand to an AI agent, at what level of autonomy, with written guardrails.",
  core:`<p>Agentic AI can do the boring 80% of money management: categorizing transactions, spotting unusual charges, reminding you of due dates, and drafting your monthly review. It should never be the one deciding or moving money.</p>
 <p><b>The autonomy ladder</b>, adapted for money from the business course. Money stops at rung 4: there is no fully autonomous rung.</p>
@@ -240,6 +300,12 @@ ${VIZ.flow({title:"The money autonomy ladder", sub:"Nothing on any rung moves mo
   {q:"How should an AI tool connect to your bank, if at all?", o:["Give it your username and password","Official read-only data sharing, or an exported CSV with account numbers removed","Screenshot your login page","Email your statements to it"], a:1, why:"Never hand over credentials."},
   {q:"The agent's grocery total is $80 higher than your statement. You should:", o:["Trust the agent","Find out why before relying on it","Turn off the budget","Ignore it"], a:1, why:"Agent output gets checked against raw statements."},
   {q:"A text says your account is locked and asks you to confirm by moving funds. This is most likely:", o:["Your bank","A scam","Your AI agent","The IRS"], a:1, why:"Requests to move money or 'verify' are classic phishing."}
+ ],
+ practice:[
+  {"t":"spot","q":"Which setup breaks a money guardrail?","steps":["Agent categorizes a CSV with account numbers removed","Bank connection is read-only through the bank's official data sharing","Agent has your bank password so it can log in and pay bills","You compare the agent's totals with the statement each month"],"a":2,"why":"No AI tool ever holds your bank password, and agents never move money."},
+  {"t":"num","q":"Sorting transactions by hand takes 120 minutes a month; with the agent it's a 10-minute review. How many minutes a year do you save?","a":1320,"unit":"minutes","why":"110 minutes × 12 = 1,320 minutes, or 22 hours."},
+  {"t":"write","kind":"scenario","q":"You get a text: \"Your account is locked. Move your balance to this secure account to protect it.\" What do you do?","look":["Treat it as a scam (phishing)","Don't reply, click, or move money","Contact the bank using the number on your card or its official app"]},
+  {"t":"write","kind":"teach","q":"Write the instruction you'd give an agent for your monthly money review, including what it must not do.","look":["Gives it exported data with account numbers removed","Asks for categories, totals vs plan, new recurring charges, fees","Says it must not recommend investments or move money","You check its totals against the statement"]}
  ],
  sources:[["FTC: how to recognize and avoid phishing scams","https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"],["Business Owner Course, lesson AI1: the autonomy ladder", window.BIZ]]}
 },
