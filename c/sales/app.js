@@ -130,7 +130,7 @@ function vDiag() {
     <div class="bars">${r.by.map(a => `<div class="brow"><span>${a.area}</span><div class="btrack"><i style="width:${a.right/a.n*100}%"></i></div><span class="bval">${a.right}/${a.n}</span></div>`).join("")}</div>
     ${sk.length?`<p>You can skim: ${sk.map(id=>`<a href="#${slug(id)}">${esc(label(id))}</a>`).join(", ")}.</p>`:""}
     ${gaps.length?`<p>Focus on: ${gaps.map(a => a.area + " (" + [...a.lessons].map(l=>`<a href="#${slug(l)}">${l}</a>`).join(", ") + ")").join("; ")}.</p>`:""}
-    <button id="dreset">Retake the diagnostic</button></div>`;
+    ${(S.diagHist || []).length ? `<p class="note"><b>Past attempts:</b> ${S.diagHist.map(x => `${esc(x.d)}: ${x.right} of ${x.total}`).join(" · ")}</p>` : ""}<button id="dreset">Retake the diagnostic</button></div>`;
   }
   return `<h1>Diagnostic</h1>
   <p class="lede">15 questions across funnel math, research, positioning, offers, copy, sales, measurement, and channels. Answer honestly; a wrong answer just tells the course where to slow down. Answers save as you go.</p>
@@ -569,7 +569,7 @@ document.addEventListener("click", e => {
     sbm.textContent = "Resubmit for grading"; if (m) m.textContent = "Submitted. Claude grades it within about 2 hours; see Get feedback in your Learning Desk."; return; }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.dq !== undefined) { S.diag[b.dataset.dq] = +b.dataset.k; save(); rerender(); return; }
-  if (b.id === "dreset") { S.diag = {}; save(); route(); window.scrollTo(0, 0); return; }
+  if (b.id === "dreset") { if (diagDone()) (S.diagHist ||= []).push({d: new Date().toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}), right: diagRes().right, total: C.diagnostic.length, ans: S.diag}); S.diag = {}; save(); route(); window.scrollTo(0, 0); return; }
   const q = b.closest(".q");
   if (q && b.classList.contains("opt") && q.dataset.a !== undefined) {
     if (q.dataset.answered) return; q.dataset.answered = "1";

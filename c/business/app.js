@@ -47,7 +47,8 @@ function rail(active) {
   const nx = nextId();
   let h = `<h4>Start</h4>
   <a href="#home" class="${active==="home"?"on":""}"><span class="dot done"></span>Home and route map</a>
-  <a href="#diagnostic" class="${active==="diagnostic"?"on":""}"><span class="dot done"></span>Your diagnostic</a>
+  <a href="#diagnostic" class="${active==="diagnostic"?"on":""}"><span class="dot ${diagDone()?"done":"next"}"></span>Diagnostic${diagDone()?"":'<span class="tag">retake</span>'}</a>
+  <a href="#outline" class="${active==="outline"?"on":""}"><span class="dot done"></span>Course outline</a>
   <a href="#capstones" class="${active==="capstones"?"on":""}"><span class="dot"></span>Capstones and milestones</a>`;
   for (const L of C.levels) {
     h += `<h4>Level ${L.n}: ${L.title}</h4>`;
@@ -89,13 +90,45 @@ function vHome() {
   <p class="saved" id="saveNote">${saveNote}</p>`;
 }
 
+const diagDone = () => C.diagnostic.every((_, i) => S.diag?.[i] !== undefined);
+const diagRight = () => C.diagnostic.filter((d, i) => S.diag?.[i] === d.a).length;
+const diagHistHTML = () => {
+  const h = (S.diagHist || []).map(x => `${esc(x.d)}: ${x.right} of ${x.total}`);
+  const w = C.diagnosticWritten ? [`Dec 5, 2026 (written, in the outline doc): ${C.diagnosticWritten.filter(r => r[2] === "Correct").length} of ${C.diagnosticWritten.length} fully right`] : [];
+  const all = w.concat(h);
+  return all.length ? `<p class="note"><b>Past attempts:</b> ${all.join(" · ")}</p>` : "";
+};
 function vDiag() {
-  const cls = v => v === "Correct" ? "" : v === "Incorrect" ? "coral" : "";
-  return `<h1>Your diagnostic</h1>
-  <p class="lede">You start at Level 1. You got the profit dollars, break-even, and lifetime value right; 1.1 adds margin percents and how to estimate before you have a business. The biggest gaps are validation, legal structure, taxes, and the financial statements, and each one maps to a lesson below.</p>
-  <div class="scroll"><table class="t"><tr><th>Question</th><th>Your answer</th><th>Result</th><th>What to know</th><th>Lesson</th></tr>
-  ${C.diagnostic.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="pill ${cls(r[2])}">${r[2]}</span></td><td>${r[3]}</td><td><a href="#${slug(r[4])}">${r[4]}</a></td></tr>`).join("")}
-  </table></div>`;
+  S.diag ||= {};
+  const total = C.diagnostic.length, answered = Object.keys(S.diag).length, fin = diagDone();
+  const qs = C.diagnostic.map((d, i) => {
+    const a = S.diag[i], has = a !== undefined;
+    return `<div class="q"><p class="kicker" style="font-weight:400">${i+1} of ${total} · ${d.area}</p><p>${d.q}</p>${[...d.o, "I don't know"].map((o, k) => `<button class="opt ${has&&k===d.a?"right":""} ${has&&k===a&&a!==d.a?"wrong":""}" data-bdq="${i}" data-k="${k}" ${has?"disabled":""}>${o}</button>`).join("")}${has?`<div class="why">${d.why} <a href="#${slug(d.l)}">Lesson ${d.l}</a></div>`:""}</div>`;
+  }).join("");
+  let res = "";
+  if (fin) {
+    const by = {}; C.diagnostic.forEach((d, i) => { const x = by[d.area] ||= {area: d.area, right: 0, n: 0, ls: new Set()}; x.n++; if (S.diag[i] === d.a) x.right++; else x.ls.add(d.l); });
+    const right = diagRight(), gaps = Object.values(by).filter(x => x.right < x.n);
+    const skim = [...new Set(C.diagnostic.map(d => d.l))].filter(l => C.diagnostic.every((d, i) => d.l !== l || S.diag[i] === d.a)).filter(isFull);
+    res = `<div class="card lime"><p class="kicker">Your result</p><div class="big">${right} / ${total}</div>
+    <p><b>${right >= 8 ? "Level 1 is mostly review. Skim the lessons below, do the practice and exercises, and take the Level 1 capstone early." : "Start at Level 1, lesson 1.1, and take each lesson in order."}</b></p>
+    ${skim.length ? `<p>You can skim: ${skim.map(id => `<a href="#${slug(id)}">${id} ${esc(C.lessons[id].title)}</a>`).join(", ")}.</p>` : ""}
+    ${gaps.length ? `<p>Focus on: ${gaps.map(x => x.area + " (" + [...x.ls].map(l => `<a href="#${slug(l)}">${l}</a>`).join(", ") + ")").join("; ")}.</p>` : ""}
+    ${diagHistHTML()}<button id="bdreset">Retake the diagnostic</button></div>`;
+  }
+  return `<h1>Diagnostic</h1>
+  <p class="lede">${fin ? "Retake it any time to see what's changed. Your past scores are kept." : `About 10 minutes, ${total} questions. Answer from what you know; "I don't know" is a useful answer. ${answered ? `${answered} of ${total} answered.` : ""}`}</p>
+  ${fin ? res : diagHistHTML()}${qs}`;
+}
+
+function vOutline() {
+  return `<h1>Course outline</h1>
+  <p class="lede">Built backwards: each level lists the skills you'll perform, the assessment that proves each one, and the real-world result that proves the level. Lessons come last.</p>
+  ${C.levels.map(L => `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2><p class="note">${L.sub}</p>
+   <div class="scroll"><table class="t"><tr><th>Stop</th><th>Skill you'll perform</th><th>Assessment that proves it</th><th>Time</th></tr>
+   ${L.lessons.map(id => { const f = C.lessons[id], o = C.outlines[id], t = info(id).title; return `<tr><td><a href="#${slug(id)}">${id.startsWith("AI") ? "AI: " : id + " "}${esc(t)}</a>${f ? "" : ' <span class="note">(outline)</span>'}</td><td>${f ? f.skill : o[1]}</td><td>${f ? (f.exercise.prompt.replace(/<[^>]+>/g, "").split(". ")[0] + ".") : o[2]}</td><td>${f ? f.mins + " min" : "–"}</td></tr>`; }).join("")}
+   </table></div>
+   <p><b>Capstone:</b> ${L.capstone}</p><p class="note">Level checks: ${L.checks.join(" · ")}</p><p><b>Real-world proof:</b> ${L.proof}</p></div>`).join("")}`;
 }
 
 function vCaps() {
@@ -406,6 +439,7 @@ function route() {
   if (h.startsWith("t-")) { tw.open(h.slice(2), true); h = cur || "home"; history.replaceState(null, "", "#" + h); }
   let html = "", act = h;
   if (h === "diagnostic") html = vDiag();
+  else if (h === "outline") html = vOutline();
   else if (h === "capstones") html = vCaps();
   else if (h.startsWith("l-") && fromSlug(h)) { act = fromSlug(h); html = vLesson(act); } else { act = "home"; html = vHome(); }
   const scrollKeep = cur === h ? window.scrollY : 0;
@@ -447,6 +481,8 @@ document.addEventListener("click", e => {
     S.sub = S.sub || {}; S.sub[id] = {at: new Date().toISOString(), len: txt.length}; save();
     sbm.textContent = "Resubmit for grading"; if (m) m.textContent = "Submitted. Claude grades it within about 2 hours; see Get feedback in your Learning Desk."; return; }
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.bdq !== undefined) { (S.diag ||= {})[b.dataset.bdq] = +b.dataset.k; save(); rerender(); return; }
+  if (b.id === "bdreset") { (S.diagHist ||= []).push({d: new Date().toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}), right: diagRight(), total: C.diagnostic.length, ans: S.diag}); S.diag = {}; save(); route(); window.scrollTo(0, 0); return; }
   const q = b.closest(".q");
   if (q && b.classList.contains("opt")) {
     if (q.dataset.answered) return; q.dataset.answered = "1";

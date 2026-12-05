@@ -61,6 +61,7 @@ function rail(active) {
   let h = `<h4>Start</h4>
   <a href="#home" class="${active==="home"?"on":""}"><span class="dot done"></span>Home and route map</a>
   <a href="#diagnostic" class="${active==="diagnostic"?"on":""}"><span class="dot ${diagDone()?"done":"next"}"></span>Diagnostic</a>
+  <a href="#outline" class="${active==="outline"?"on":""}"><span class="dot done"></span>Course outline</a>
   <a href="#capstones" class="${active==="capstones"?"on":""}"><span class="dot"></span>Capstones and real-world proof</a>`;
   for (const L of C.levels) {
     h += `<h4>Level ${L.n}: ${L.title}</h4>`;
@@ -108,6 +109,16 @@ function vHome() {
   <p class="saved" id="saveNote">${saveNote}</p>`;
 }
 
+function vOutline() {
+  return `<h1>Course outline</h1>
+  <p class="lede">Built backwards: each level lists the skills you'll perform, the assessment that proves each one, and the real-world result that proves the level. Lessons come last.</p>
+  ${C.levels.map(L => `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2><p class="note">${L.sub}</p>
+   <div class="scroll"><table class="t"><tr><th>Stop</th><th>Skill you'll perform</th><th>Assessment that proves it</th></tr>
+   ${L.lessons.map(id => { const f = C.lessons[id], o = C.outlines[id]; return `<tr><td><a href="#${slug(id)}">${esc(label(id))}</a></td><td>${f ? f.skill : o[1]}</td><td>${f ? (f.exercise.prompt.replace(/<[^>]+>/g, "").split(". ")[0] + ".") : o[2]}</td></tr>`; }).join("")}
+   </table></div>
+   <p><b>Capstone:</b> ${L.capstone}</p>${L.checks ? `<p class="note">Level checks: ${L.checks.join(" · ")}</p>` : ""}<p><b>Real-world proof:</b> ${L.proof}</p></div>`).join("")}`;
+}
+
 function vDiag() {
   const D = C.diagnostic, H = C.habits, a = S.diag.ans, h = S.diag.hab, fin = diagDone();
   const answered = D.filter((_, i) => a[i] !== undefined).length;
@@ -127,7 +138,7 @@ function vDiag() {
     <div class="rlist" style="grid-template-columns:minmax(0,1fr) auto">${lv.filter(x => x[2]).map(([L, r, t]) => `<span>Level ${L.n}: ${L.title}</span><b>${r} of ${t}</b>`).join("")}</div>
     <p style="margin-top:12px"><b>Start at Level 1.</b> Every level's skills build on Level 1's real numbers, so even strong learners start here and skim. ${sk.length?`You can skim: ${sk.map(id=>`<a href="#${slug(id)}">${esc(id)}</a>`).join(", ")}.`:"No lesson is a skim yet, so take them in order."}</p>
     ${gaps.length?`<p><b>Habits to build</b> (each is part of a capstone): ${gaps.map(([t, l]) => `${esc(t)} (<a href="#${slug(l)}">${l}</a>)`).join("; ")}.</p>`:""}
-    <div class="row"><button id="dredo">Retake the diagnostic</button></div></div>`;
+    ${(S.diagHist || []).length ? `<p class="note"><b>Past attempts:</b> ${S.diagHist.map(x => `${esc(x.d)}: ${x.right} of ${x.total}`).join(" · ")}</p>` : ""}<div class="row"><button id="dredo">Retake the diagnostic</button></div></div>`;
   }
   return `<h1>Diagnostic</h1>
   <p class="lede">About 10 minutes. Answer honestly and guess if unsure; this only decides what you can skim. Questions 11 to 14 preview later levels, so missing them is expected.</p>
@@ -422,6 +433,7 @@ function route() {
   if (h.startsWith("t-")) { tw.open(h.slice(2), true); h = cur || "home"; history.replaceState(null, "", "#" + h); }
   let html = "", act = h;
   if (h === "diagnostic") html = vDiag();
+  else if (h === "outline") html = vOutline();
   else if (h === "capstones") html = vCaps();
   else if (h.startsWith("l-") && fromSlug(h)) { act = fromSlug(h); html = vLesson(act); }
   else { act = "home"; html = vHome(); }
@@ -478,7 +490,7 @@ document.addEventListener("click", e => {
   }
   if (b.id === "retake") { route(); return; }
   if (b.id === "dscore") { S.diag.done = true; S.diag.date = today(); save(); route(); window.scrollTo(0, 0); return; }
-  if (b.id === "dredo") { S.diag = {ans:{}, hab:{}}; save(); route(); return; }
+  if (b.id === "dredo") { if (diagDone()) (S.diagHist ||= []).push({d: S.diag.date || new Date().toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}), right: C.diagnostic.filter((q, i) => +S.diag.ans[i] === q.a).length, total: C.diagnostic.length, ans: S.diag.ans, hab: S.diag.hab}); S.diag = {ans:{}, hab:{}}; save(); route(); return; }
   if (b.id === "reset" || b.id === "greset") { delete S.tools[b.dataset.tool]; save(); route(); return; }
   if (b.dataset.tadd) { const id = b.dataset.tadd, R = rows(id); R.push(TBL[id].cols.map(([, ty]) => ty === "t" ? "New item" : ty === "n" ? 0 : ty.slice(2).split("|")[0])); setRows(id, R); rerender(); return; }
   if (b.dataset.tdel) { const [id, i] = b.dataset.tdel.split("|"), R = rows(id); R.splice(+i, 1); setRows(id, R); rerender(); return; }
