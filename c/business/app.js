@@ -77,7 +77,7 @@ function vHome() {
      <div class="track"><span class="fill" style="width:calc(${n>1?Math.max(0,L.lessons.reduce((m,id,i)=>S.done[id]?i:m,-1))/(n-1):0}*(100% - 16px))"></span>${stns}</div></div>`;
   }).join("");
   return `<h1>Learn to own and run a business</h1>
-  <p class="lede">You're building an AI-assisted marketing service for Maine businesses while you learn. Your diagnostic placed you at Level 1, with lesson 1.1 to skim.</p>
+  <p class="lede">You're building an AI-assisted marketing service for Maine businesses while you learn. Your diagnostic placed you at Level 1, starting with lesson 1.1.</p>
   ${nx ? `<div class="card lime next-card"><div><p class="kicker">Next stop · Level ${nL.n} · about ${C.lessons[nx]?.mins||45} min</p><h3>${nx.startsWith("AI")?"":nx+" "}${esc(ni.title)}</h3></div><a href="#${slug(nx)}"><button class="pri">Start lesson</button></a></div>` : `<div class="card lime"><h3>Every lesson is complete.</h3></div>`}
   <div class="map"><h2>Your route</h2><p>Four lines, ${order.length} stops. Click a station to open it.</p>${lines}
    <div class="legend"><span><i style="background:#e6f5c8"></i>Done</span><span><i style="background:#ff6f59"></i>Next</span><span><i style="border:3px solid rgba(230,245,200,.45)"></i>Ahead</span></div></div>
@@ -92,7 +92,7 @@ function vHome() {
 function vDiag() {
   const cls = v => v === "Correct" ? "" : v === "Incorrect" ? "coral" : "";
   return `<h1>Your diagnostic</h1>
-  <p class="lede">You start at Level 1. You got the profit math and lifetime value right, so 1.1 is a skim. The biggest gaps are validation, legal structure, taxes, and the financial statements, and each one maps to a lesson below.</p>
+  <p class="lede">You start at Level 1. You got the profit dollars, break-even, and lifetime value right; 1.1 adds margin percents and how to estimate before you have a business. The biggest gaps are validation, legal structure, taxes, and the financial statements, and each one maps to a lesson below.</p>
   <div class="scroll"><table class="t"><tr><th>Question</th><th>Your answer</th><th>Result</th><th>What to know</th><th>Lesson</th></tr>
   ${C.diagnostic.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="pill ${cls(r[2])}">${r[2]}</span></td><td>${r[3]}</td><td><a href="#${slug(r[4])}">${r[4]}</a></td></tr>`).join("")}
   </table></div>`;

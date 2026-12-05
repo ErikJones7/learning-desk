@@ -24,7 +24,7 @@ levels: [
 ],
 
 lessons: {
-"1.1": {title:"How businesses make money", mins:35, skim:true,
+"1.1": {title:"How businesses make money", mins:35,
  skill:"Calculate revenue, gross margin, contribution margin, and net profit for any simple business.",
  core:`<p>Every business is one machine: money comes in from customers, some goes straight back out to deliver what they bought, and what's left pays for everything else. Profit is what survives all of it.</p>
 <table class="t"><tr><th>Line</th><th>What it is</th></tr>
@@ -36,12 +36,24 @@ lessons: {
 <tr><td>− Fixed costs</td><td>Rent, software, insurance, your base pay: costs that don't change with sales</td></tr>
 <tr><td>= Operating profit</td><td>Then subtract interest and taxes to reach net profit</td></tr></table>
 <p><b>Four business models</b> you'll see over and over: <b>service</b> (sell time or expertise, high margin, hard to scale), <b>product</b> (sell things, inventory and shipping risk), <b>subscription or retainer</b> (recurring revenue, the most valuable kind), and <b>marketplace or arbitrage</b> (connect or resell, thin margins, volume game).</p>
-<p>Your diagnostic showed you already have the core math: you got gross margin ($24) and break-even (250 units) right. Skim this lesson and take the checkpoint.</p>`,
+<p><b>Margins as a percent.</b> Your diagnostic got the dollars right ($40 − $16 = $24) and break-even right (250 units), but left the percent blank. The percent is one more step: divide the dollars left by the price. $24 ÷ $40 = 0.60, and 0.60 × 100 = <b>60%</b>. Read it as "60 cents of every dollar is left after delivery." Percents let you compare a $40 candle with an $800 retainer on the same scale.</p>
+<h3>How to estimate when you haven't started anything</h3>
+<p>You don't need a running business to do this math. Every owner estimates first and corrects later. A guess with a reason beats a blank, because a written guess can be checked and a blank can't. Use these three moves:</p>
+<ol><li><b>Price: borrow it.</b> Look up what 3 similar businesses charge (their websites, Google, Upwork, Fiverr, or a quick call). Start in the middle of what you find.</li>
+<li><b>Cost to deliver one sale: list it.</b> Write every step of doing the work once for one customer. Put a dollar figure next to each tool, supply, or contractor hour. Note your own hours too, even if you don't pay yourself yet.</li>
+<li><b>Fixed costs: list your subscriptions.</b> Phone, website, software, insurance, plus a base pay for you. These are bills you'd pay with zero customers.</li></ol>
+<p>Then write a <b>low, likely, and high</b> for anything you're unsure of, and run the likely one. You'll replace these guesses with real answers in lesson 1.4 (interviews) and 1.6 (unit economics). That's the plan, not a failure.</p>`,
  example:`<p><b>Worked example: a local marketing service.</b> You manage social posts and Google reviews for small Maine businesses at $800 a month per client.</p>
 <ul><li>COGS per client: $150 freelance design + $50 software seats = $200. Gross profit $600, gross margin 75%.</li>
 <li>Card fees 3% ($24). Contribution margin = $576 per client per month.</li>
 <li>Fixed costs: $300 software, $100 insurance, $1,500 base pay for you = $1,900 a month.</li>
 <li>Break-even clients = $1,900 ÷ $576 = 3.3, so <b>4 clients</b>. At 8 clients, operating profit = 8 × $576 − $1,900 = <b>$2,708 a month</b>.</li></ul>
+<p><b>Where those numbers came from, starting from zero.</b> Nobody handed us $800 or $200. Here's the estimating, step by step, exactly as you'd do it:</p>
+<ol><li><b>Price.</b> Searched three local social media and reviews services. Say they charged about $500, $800, and $1,200 a month. The middle is $800, so likely = $800 (low $500, high $1,200).</li>
+<li><b>Cost per client.</b> Listed one month of work: 12 posts designed by a freelancer (about $150), a share of design and scheduling software ($50). That's $200. My own time, about 6 hours, is noted but paid from the fixed "base pay" line.</li>
+<li><b>Fixed costs.</b> Listed bills I'd pay with zero clients: software $300, insurance $100, base pay $1,500. Total $1,900.</li>
+<li><b>Run it.</b> Typed 800, 200, 3, 1,900 into the Profit & break-even tool. Break-even: 4 clients.</li>
+<li><b>Write the surprise.</b> "I only need 4 clients to cover my base pay. The real risk is whether 4 owners will pay $800, so that's what I'll ask about in interviews."</li></ol>
 <p>Compare a candle shop selling $30 candles with $12 COGS and $6 shipping: contribution $12 each, so it needs 159 candles a month to cover the same $1,900. Same fixed costs, very different effort. That's why model choice matters.</p>
 ${VIZ.waterfall({title:"Where $800 from one client goes each month", sub:"Read down: each cost comes off the price until what's left is the contribution.", fmt:"$",
  rows:[["Price", 800, "total"],["Delivery: design + software", -200],["Card fees (3%)", -24],["Contribution per client", 576, "total"]]})}
@@ -49,12 +61,20 @@ ${VIZ.line({title:"Operating profit by number of clients", sub:"Each client adds
  x:{t:"Clients", fmt:"n", ticks:[0,2,4,6,8,10]}, y:{fmt:"$"}, area:false,
  series:[{n:"Monthly operating profit", pts:[0,1,2,3,4,5,6,7,8,9,10].map(n => [n, n*576-1900])}],
  refs:[{y:0, t:"Break-even"}], marks:[{x:3.3, t:"3.3 clients"},{x:8, t:"8 clients: $2,708"}]})}`,
- exercise:{prompt:"Pick the business you're building. Estimate its price, cost to deliver one sale, and monthly fixed costs. Use the Profit & break-even tool, then write the numbers and what surprised you here.", tool:"profit"},
+ exercise:{prompt:`Use your practice business, the AI-assisted marketing service for local Maine businesses (or any idea you'd rather test). It doesn't exist yet, so <b>estimates are the whole point</b>: follow the three moves above, then run your numbers in the Profit & break-even tool. Copy these lines and fill in the blanks:<br>
+<i>My price is $___ a month per client, because ___ (where the number came from).<br>
+Cost to deliver one client for a month: $___ (list the items).<br>
+Fixed costs a month: $___ (list the bills).<br>
+Contribution per client: $___. Break-even: ___ clients.<br>
+What surprised me: ___. The number I'm least sure of is ___, and I'll check it by ___.</i><br>
+<b>A strong answer has:</b> all three numbers with a reason for each, the tool's break-even result, one surprise, and the one number you'll check first.`, tool:"profit"},
  quiz:[
   {q:"A service sells for $500 with $150 in delivery costs. What is the gross margin?", o:["30%","70%","$500","35%"], a:1, why:"($500 − $150) ÷ $500 = 70%."},
   {q:"Which cost is fixed?", o:["Shipping per order","Card processing fees","Monthly business insurance","Materials per unit"], a:2, why:"Insurance is paid whether you sell 0 or 1,000 units."},
   {q:"Contribution margin is $40 a unit and fixed costs are $2,000 a month. Break-even is:", o:["40 units","50 units","80 units","2,040 units"], a:1, why:"$2,000 ÷ $40 = 50 units."},
-  {q:"Why is recurring (subscription or retainer) revenue valued highly?", o:["It has no costs","It is predictable, so you can plan and borrow against it","It is tax-free","Customers can't cancel"], a:1, why:"Predictability lowers risk, which raises value."}
+  {q:"Why is recurring (subscription or retainer) revenue valued highly?", o:["It has no costs","It is predictable, so you can plan and borrow against it","It is tax-free","Customers can't cancel"], a:1, why:"Predictability lowers risk, which raises value."},
+  {q:"You haven't started your business and don't know what to charge. Best first step?", o:["Leave the price blank until you have customers","Look up what 3 similar businesses charge and start in the middle","Pick the highest price you can imagine","Wait until you finish the course"], a:1, why:"A borrowed price with a reason is a checkable guess. Interviews in 1.4 then confirm or correct it."},
+  {q:"An item sells for $50 and costs $20 to deliver. What is the gross margin as a percent?", o:["30%","40%","60%","$30"], a:2, why:"$50 − $20 = $30, and $30 ÷ $50 = 0.60 = 60%."}
  ],
  sources:[["SBA business guide: plan your business","https://www.sba.gov/business-guide"]]},
 
@@ -65,42 +85,81 @@ ${VIZ.line({title:"Operating profit by number of clients", sub:"Each client adds
 <p>Why do they close? CB Insights studied 431 venture-backed shutdowns since 2023 (fast-growth startups, not typical Main Street firms, but the patterns rhyme):</p>
 <div class="bars" data-bars='[["Ran out of capital",70],["Poor product-market fit",43],["Bad timing or market",29],["Unsustainable unit economics",19]]'></div>
 <p>"Ran out of money" is usually the <i>last</i> cause, not the first. The root cause is almost always one of three things: <b>nobody wanted it enough</b> (fit), <b>each sale lost money</b> (unit economics), or <b>cash ran out before profit arrived</b> (cash planning). Levels 1 and 3 of this course exist to kill those three.</p>
-<p><b>The pre-mortem.</b> Imagine it's two years from now and your business has failed. Write down why. This flips optimism into risk-spotting, and each risk becomes something you test cheaply now.</p>`,
+<p><b>The pre-mortem.</b> Imagine it's two years from now and your business has failed. Write down why. This flips optimism into risk-spotting, and each risk becomes something you test cheaply now.</p>
+<h3>The five risk types, in plain words</h3>
+<table class="t"><tr><th>Type</th><th>What it really means</th><th>It is not</th></tr>
+<tr><td>Fit</td><td>Not enough customers want this badly enough to pay for it</td><td>Looking unprofessional. A polished business nobody needs still fails on fit.</td></tr>
+<tr><td>Unit economics</td><td>Each sale costs too much (money or your hours) to deliver</td><td>Low total sales</td></tr>
+<tr><td>Cash</td><td>Money runs out before profit arrives: slow payers, big upfront costs</td><td>Being unprofitable (profitable businesses can still run out of cash)</td></tr>
+<tr><td>Competition</td><td>Buyers pick someone else, or do it themselves, or do nothing</td><td>Only big companies. "Do nothing" is your biggest competitor.</td></tr>
+<tr><td>Other</td><td>You: time, consistency, skills, health. Plus legal, timing, and losing clients (retention).</td><td></td></tr></table>
+<h3>How to write a cheap test</h3>
+<p>A fix you can't check is a hope. A cheap test has four parts: <b>an action, a number, a deadline, and a pass line.</b> Template: <i>"I will [action] by [date]. It passes if [number]."</i> Example: "I will ask 10 owners about marketing by Dec 20. It passes if 3 or more say it's a top-3 problem."</p>
+<p><b>Test bank.</b> When you don't know how to test a risk, start from one of these and adapt it. That's allowed; pros reuse tests too.</p>
+<ul><li><b>Fit:</b> 10 short owner conversations; pass if 3+ name the problem unprompted. Or offer a paid pilot to 5; pass if 1 says yes.</li>
+<li><b>Unit economics:</b> time yourself doing the work once for a pretend client; pass if it takes under the hours your price allows.</li>
+<li><b>Cash:</b> write your startup costs; pass if under $500. Bill monthly in advance, card on file; pass if no invoice is ever over 7 days late.</li>
+<li><b>Competition:</b> list 5 competitors' prices and reviews; pass if you can name one thing buyers complain about that you'll do better.</li>
+<li><b>Retention:</b> send each client a one-page monthly results report; pass if 4 of 5 renew after month 3.</li>
+<li><b>You (consistency):</b> do the daily business action 5 days a week for 3 weeks; pass if you miss no more than 3 days.</li></ul>`,
  example:`<p><b>Pre-mortem for the marketing service:</b></p>
-<ol><li>Owners said "sounds great" but wouldn't pay $800 (fit). <i>Test: ask for a paid pilot, not opinions.</i></li>
-<li>Each client took 25 hours a month, so the real hourly rate fell below $20 (unit economics). <i>Test: time-track the first 2 clients.</i></li>
-<li>Clients churned after 3 months because results weren't visible (retention). <i>Test: a monthly results report from day one.</i></li>
+<ol><li>Owners said "sounds great" but wouldn't pay $800 (fit). <i>Test: offer a $400 paid pilot to 5 owners by Jan 15. Passes if 1 says yes.</i></li>
+<li>Each client took 25 hours a month, so the real hourly rate fell below $20 (unit economics). <i>Test: time-track the first 2 clients. Passes if each takes under 10 hours a month.</i></li>
+<li>Clients churned after 3 months because results weren't visible (retention). <i>Test: a monthly results report from day one. Passes if 4 of 5 clients renew after month 3.</i></li>
 <li>Two clients paid 60 days late and rent was due (cash). <i>Fix: card on file, billed in advance.</i></li>
 <li>Bigger agencies dropped prices (competition). <i>Fix: niche down, e.g. only contractors.</i></li></ol>`,
- exercise:{prompt:"Write your own pre-mortem: 5 reasons your business failed, each tagged fit, unit economics, cash, competition, or other, and one cheap test or fix for each."},
+ exercise:{prompt:`Write your own pre-mortem for your practice business: 5 reasons it failed, each tagged fit, unit economics, cash, competition, or other, with one cheap test for each. No business yet is fine: you're predicting, not reporting. Stuck on a test? Adapt one from the test bank above. Use this line for each risk:<br>
+<i>Risk: ___. Type: ___. Test: I will ___ by ___. It passes if ___.</i><br>
+<b>A strong answer has:</b> 5 different risks, each tagged with the right type, and every test has an action, a number, a deadline, and a pass line. No "I don't know" fixes.`},
  quiz:[
   {q:"Roughly what share of new US business establishments are still open after 5 years (BLS)?", o:["About 10%","About 50%","About 80%","About 95%"], a:1, why:"50.6% of establishments born in 2018 were still open in 2023."},
   {q:"In the CB Insights study, why is 'ran out of capital' called a final cause?", o:["It's the rarest reason","Something else, like poor fit, usually caused the cash to run out","Investors are always at fault","It only applies to big companies"], a:1, why:"Money runs out because of an earlier problem."},
-  {q:"A pre-mortem asks you to:", o:["Estimate revenue","Imagine the business failed and explain why","Write a mission statement","Pick a legal structure"], a:1, why:"It surfaces risks while they're cheap to test."}
+  {q:"A pre-mortem asks you to:", o:["Estimate revenue","Imagine the business failed and explain why","Write a mission statement","Pick a legal structure"], a:1, why:"It surfaces risks while they're cheap to test."},
+  {q:"Which of these is a cheap test, not just a fix?", o:["Be more professional","Work harder on marketing","Ask 10 owners by Friday; pass if 3+ name the problem","Get better at sales"], a:2, why:"It has an action, a number, a deadline, and a pass line, so you'll know if it worked."},
+  {q:"Your risk is 'not many people wanted my service.' Which type is it, and what checks it?", o:["Competition; lower your price","Fit; talk to owners and see if they name the problem or pay for a pilot","Cash; borrow money","Other; build a nicer website"], a:1, why:"Fit is about wanting it enough to pay. Only customer evidence checks it."}
  ],
  sources:[["BLS: 34.7% of establishments born in 2013 still operating in 2023","https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"],["BLS Business Employment Dynamics: establishment age and survival","https://www.bls.gov/bdm/bdmage.htm"],["CB Insights: top reasons startups fail","https://www.cbinsights.com/blog/startup-failure-reasons-top/"]]},
 
 "1.3": {title:"Finding and choosing an idea", mins:45,
  skill:"Generate ideas and choose one with a scoring filter.",
  core:`<p>Good ideas come from three places: <b>problems you've seen</b> (something annoying, slow, or expensive), <b>skills you have</b> (or can learn in weeks), and <b>gaps</b> (a service the big city has that your town doesn't). The goal isn't an original idea. It's a proven need you can serve better, closer, or more specifically.</p>
-<p>Write 20 ideas fast, then score each 1 to 5 on five filters:</p>
-<ol><li><b>Pain:</b> how badly does the customer want this solved?</li>
-<li><b>Ability to pay:</b> do they have money and a budget for it?</li>
-<li><b>Your edge:</b> skills, contacts, location, or interest that helps you win</li>
-<li><b>Startup cost:</b> 5 = under $500, 1 = over $20,000</li>
-<li><b>Speed to first sale:</b> 5 = days, 1 = a year</li></ol>
+<p><b>An idea is a customer, a problem, and an offer.</b> "Marketing," "Amazon FBA," or "affiliate marketing" are business models or channels, not ideas yet, because they don't say who pays or for what. Turn each one into a sentence: <i>"I help [who] with [problem] by [offer]."</i></p>
+<ul><li>"Selling AI to businesses" becomes "I help Maine roofers stop losing jobs from missed calls by texting back every missed call within 2 minutes."</li>
+<li>"Affiliate marketing" becomes "I help new kayak buyers in Maine pick gear by reviewing local rental-shop kayaks, paid by affiliate links."</li>
+<li>"TikTok Shop" becomes "I help Maine craft makers sell online by running their TikTok Shop for a share of sales."</li></ul>
+<p>Write 20 ideas fast (10 is enough to start), then score each 1 to 5 on five filters.</p>
+<h3>Why the scores aren't arbitrary</h3>
+<p>You're not measuring anything precisely. You're <b>ranking</b> ideas against each other, and each score is a guess you write a reason for, so you can check it later in interviews. Use these anchors so a 4 means the same thing every time:</p>
+<table class="t"><tr><th>Filter</th><th>5</th><th>3</th><th>1</th></tr>
+<tr><td>Pain</td><td>They already spend money or hours on it every month, and complain about it</td><td>Annoying, but they live with it</td><td>Nice to have; nobody's asked for it</td></tr>
+<tr><td>Ability to pay</td><td>Businesses that already pay for similar help</td><td>Could pay, but tight budgets</td><td>No money or no budget for it</td></tr>
+<tr><td>Your edge</td><td>You have the skill and know buyers personally</td><td>You can learn it in weeks, or know a few buyers</td><td>No skill, contacts, or interest</td></tr>
+<tr><td>Startup cost</td><td>Under $500</td><td>$2,000 to $5,000</td><td>Over $20,000</td></tr>
+<tr><td>Speed to first sale</td><td>Days to 2 weeks</td><td>1 to 3 months</td><td>A year or more</td></tr></table>
+<p>If you can't decide between two numbers, pick the lower one and write what would raise it. That question becomes an interview question in 1.4.</p>
 <p>Add the scores. Your top 3 go to customer interviews in the next lesson. Data point for Maine: of its 160,215 small businesses, 125,923 have no employees (SBA Advocacy, 2025). Lots of owner-operators who are short on time is a market in itself.</p>`,
  example:`<table class="t"><tr><th>Idea</th><th>Pain</th><th>Pay</th><th>Edge</th><th>Cost</th><th>Speed</th><th>Total</th></tr>
 <tr><td>AI follow-up for contractors</td><td>5</td><td>4</td><td>3</td><td>5</td><td>4</td><td><b>21</b></td></tr>
 <tr><td>Google reviews service</td><td>4</td><td>3</td><td>3</td><td>5</td><td>5</td><td><b>20</b></td></tr>
 <tr><td>Vacation rental turnovers</td><td>4</td><td>4</td><td>2</td><td>4</td><td>3</td><td>17</td></tr>
 <tr><td>Maine-made products online</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td>13</td></tr>
-<tr><td>Retail arbitrage</td><td>1</td><td>3</td><td>2</td><td>3</td><td>5</td><td>14</td></tr></table>`,
- exercise:{prompt:"List 20 ideas, score them in the Idea scorer tool, and paste your top 3 with one sentence each on why.", tool:"ideas"},
+<tr><td>Retail arbitrage</td><td>1</td><td>3</td><td>2</td><td>3</td><td>5</td><td>14</td></tr></table>
+<p><b>How the top idea got its scores,</b> one filter at a time:</p>
+<ul><li><b>Pain 5:</b> contractors miss calls while on jobs, and every missed call can be a lost job worth hundreds of dollars.</li>
+<li><b>Pay 4:</b> they already pay for ads and lead services, so there's a budget. Not 5, because many are small one-truck businesses.</li>
+<li><b>Edge 3:</b> no contractor contacts yet, but the setup can be learned in weeks (see the Automation course).</li>
+<li><b>Cost 5:</b> a texting service and software run under $100 a month.</li>
+<li><b>Speed 4:</b> a first pilot could start within a month of the first conversations.</li></ul>
+<p>Each reason is a claim you can check. If interviews show contractors rarely miss calls, Pain drops and the ranking changes. That's the scorer doing its job.</p>`,
+ exercise:{prompt:`List at least 10 ideas (20 is the goal), each written as <i>"I help [who] with [problem] by [offer]."</i> Open the Idea scorer tool, replace the 5 sample ideas with yours, and score each one using the anchors table. Then paste your top 3 here, using this line for each:<br>
+<i>Idea: ___. Total: ___. Highest score: ___ because ___. Lowest score: ___ because ___. Question to ask in interviews: ___.</i><br>
+<b>A strong answer has:</b> 10+ ideas that each name a customer and a problem, scores that follow the anchors, a reason for the highest and lowest score on each top idea, and one interview question per idea.`, tool:"ideas"},
  quiz:[
   {q:"Which idea source is usually strongest?", o:["A totally new invention","A problem real customers already spend time or money on","Whatever is trending online","An idea with no competitors"], a:1, why:"Existing spending proves the need."},
   {q:"No competitors at all usually means:", o:["A guaranteed win","There may be no market, so check carefully","You should raise money","You can charge anything"], a:1, why:"Competition often proves demand exists."},
-  {q:"Why score 'speed to first sale'?", o:["Speed is irrelevant","Fast real feedback cuts risk and builds cash","It lowers taxes","Investors require it"], a:1, why:"Real sales are the best evidence."}
+  {q:"Why score 'speed to first sale'?", o:["Speed is irrelevant","Fast real feedback cuts risk and builds cash","It lowers taxes","Investors require it"], a:1, why:"Real sales are the best evidence."},
+  {q:"Which of these is a business idea, not just a model or channel?", o:["Amazon FBA","Affiliate marketing","I help Maine dentists fill cancelled appointments with an automatic waitlist text","E-commerce"], a:2, why:"It names who pays, their problem, and the offer. The others could be anything."},
+  {q:"You can't decide if an idea's Pain is a 3 or a 4. What should you do?", o:["Skip scoring; it's arbitrary","Pick 4 to be optimistic","Pick 3, and note what you'd need to hear in interviews to raise it","Average all your scores"], a:2, why:"Scores are checkable guesses. The doubt becomes an interview question."}
  ],
  sources:[["SBA Office of Advocacy: Maine 2025 small business profile","https://advocacy.sba.gov/wp-content/uploads/2025/06/Maine_2025-State-Profile.pdf"]]},
 
@@ -137,7 +196,7 @@ ${VIZ.flow({title:"Bottom-up sizing, step by step", steps:[{t:"600 contractors",
 ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is a judgment from the list above, not measured data.", ax:[["Low price","High price"],["General","Niche"]],
  pts:[{n:"Doing nothing", x:.06, y:.08},{n:"Upwork freelancers", x:.18, y:.26},{n:"All-in-one software (DIY)", x:.3, y:.44},{n:"Local web designer", x:.58, y:.62, l:1},{n:"National agencies $1,500+", x:.9, y:.18, l:1},{n:"You: contractor-only, done-for-you", x:.56, y:.88, me:1}],
  zones:[{t:"empty corner", x:.62, y:.98}]})}`,
- exercise:{prompt:"Use the Market sizing tool for your business. Then list 5 competitors (include 'do nothing') with price, who they serve, and a weakness. Name your empty corner in one sentence.", tool:"market"},
+ exercise:{prompt:"Use the Market sizing tool for your business. Then list 5 competitors (include 'do nothing') with price, who they serve, and a weakness. Name your empty corner in one sentence. No data yet? Find competitors by searching Google Maps for your service plus a Maine town; their websites and reviews give you price and weakness. Write 'estimate' next to any number you guessed, and why.", tool:"market"},
  quiz:[
   {q:"Bottom-up sizing starts from:", o:["Total industry revenue","Customers you can actually reach","Your revenue goal","Competitors' revenue"], a:1, why:"Reachable customers anchor it in reality."},
   {q:"Which belongs on a competitor list?", o:["Only direct copies of you","Any alternative, including doing nothing","Only big companies","Only local firms"], a:1, why:"Customers compare you to every option."}
@@ -157,7 +216,7 @@ ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is
 <p>LTV = $576 × 12.5 = <b>$7,200</b>. LTV:CAC = 18:1. Payback = 0.7 months. Excellent, <i>if</i> the churn and hours assumptions hold. That's what the first clients will test.</p>
 ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"LTV is 18 times CAC. The common floor is 3 times.", fmt:"$", lab:"Measure",
  rows:[["CAC (cost to win)", 400],["3× CAC (rule-of-thumb floor)", 1200],["LTV (lifetime contribution)", 7200]]})}`,
- exercise:{prompt:"Fill in the Unit economics tool with your best guesses, then mark which input you're least sure about and how you'll test it.", tool:"unit"},
+ exercise:{prompt:"Fill in the Unit economics tool with your best guesses, then mark which input you're least sure about and how you'll test it. Start from your 1.1 numbers and what you heard in 1.4 interviews. For each input, write where it came from (an interview, a competitor's site, or your own estimate), and give your least-sure input a cheap test with a pass line, like in 1.2.", tool:"unit"},
  quiz:[
   {q:"Monthly churn is 10%. Average customer lifetime is about:", o:["10 months","1 month","100 months","5 months"], a:0, why:"1 ÷ 0.10 = 10 months."},
   {q:"CAC is $600 and monthly contribution is $150. Payback is:", o:["2 months","4 months","6 months","10 months"], a:1, why:"$600 ÷ $150 = 4 months."},
@@ -303,7 +362,7 @@ ${VIZ.flow({title:"The autonomy ladder", sub:"Risk and trust rise left to right.
  example:`${VIZ.timeline({title:"How the marketing service climbs the ladder", items:[{w:"Week 1 · rung 2", t:"Summarize interview notes", d:"You read every summary"},{w:"Month 2 · rung 2", t:"Draft weekly posts", d:"You approve in one Monday batch"},{w:"Month 4 · rung 4", t:"Text back missed calls", d:"Approved script; you check the log daily", hot:1}]})}
 <p><b>Marketing service, week 1:</b> an agent reads 10 interview notes and lists repeated pains with quotes (rung 2). <b>Month 2:</b> it drafts each client's weekly posts and you approve them in one batch on Monday (rung 2). <b>Month 4:</b> it texts back contractors' missed calls with a booking link, using an approved script, and you check the log daily (rung 4, low risk, reversible). Owner time saved: about 6 hours a week per client, which raises your capacity from 8 to about 12 clients.</p>
 <p>That last point is the business case: AI matters most when it changes your <b>unit economics</b> (hours to serve each client) or <b>capacity</b>, not when it's merely interesting.</p>`,
- exercise:{prompt:"Use the AI opportunity finder tool: list 8 recurring tasks in your business with hours a week, then pick your top 2. For each, write the rung you'll start on, the data it needs, and the guardrail.", tool:"ai"},
+ exercise:{prompt:"Use the AI opportunity finder tool: list 8 recurring tasks in your business with hours a week, then pick your top 2. No clients yet? List the tasks you expect to do each week for 4 clients (finding leads, writing posts, answering messages, sending reports, bookkeeping) and estimate the hours. For each, write the rung you'll start on, the data it needs, and the guardrail.", tool:"ai"},
  quiz:[
   {q:"What makes an AI 'agentic'?", o:["It writes long answers","It takes multi-step actions with tools toward a goal","It runs on a phone","It's free"], a:1, why:"Tools plus multi-step action."},
   {q:"Best first agent project:", o:["Full autonomous bookkeeping","One bounded, repetitive, low-risk task with a human approving output","Letting it negotiate prices","Replacing all customer service at once"], a:1, why:"Start narrow, prove it, then expand."},
