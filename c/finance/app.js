@@ -186,6 +186,7 @@ function vLesson(id) {
   <div class="sec"><h2>Exercise: apply it to your money</h2><p>${L.exercise.prompt}</p>
    ${L.exercise.tool?`<p><a href="#t-${L.exercise.tool}"><button>Open the ${TOOLS.find(t=>t[0]===L.exercise.tool)[1]} tool</button></a></p>`:""}
    <textarea id="note" data-note="${id}" placeholder="Your work goes here: totals and decisions only, never account numbers. It saves as you type.">${esc(S.notes[id]||"")}</textarea>
+   <div class="row" style="margin-top:8px;align-items:center;gap:10px"><button data-submit="${id}">${S.sub?.[id] ? "Resubmit for grading" : "Submit for grading"}</button><span class="note" id="subMsg" role="status">${S.sub?.[id] ? "Submitted " + new Date(S.sub[id].at).toLocaleDateString("en-US", {month: "short", day: "numeric"}) + ". Claude grades it within about 2 hours; see Get feedback in your Learning Desk." : "When it's ready, submit it and Claude grades it against the rubric."}</span></div>
    <p class="saved" id="saveNote">${saveNote}</p></div>
   <div class="sec"><h2>Checkpoint</h2><p class="note">Score 75% or more to complete this stop.${qz?` Last score: ${qz.score} of ${qz.total}.`:""}</p>
    <div id="quiz">${quizHTML(L.quiz, "quiz-"+id)}</div><p class="score" id="qscore"></p></div>
@@ -450,6 +451,11 @@ document.addEventListener("change", e => {
   else if (d.mile) { const m = S.miles[d.mile] ||= {}; m.done = t.checked; m.date = t.checked ? today() : ""; save(); rerender(); }
 });
 document.addEventListener("click", e => {
+  const sbm = e.target.closest("[data-submit]");
+  if (sbm) { const id = sbm.dataset.submit, txt = (S.notes[id] || "").trim(), m = document.getElementById("subMsg");
+    if (txt.length < 15) { if (m) m.textContent = "Write your answer first, then submit."; return; }
+    S.sub = S.sub || {}; S.sub[id] = {at: new Date().toISOString(), len: txt.length}; save();
+    sbm.textContent = "Resubmit for grading"; if (m) m.textContent = "Submitted. Claude grades it within about 2 hours; see Get feedback in your Learning Desk."; return; }
   const b = e.target.closest("button"); if (!b) return;
   const q = b.closest(".q");
   if (b.dataset.dq) { const [i, k] = b.dataset.dq.split("|"); S.diag.ans[i] = +k; save(); rerender(); return; }

@@ -33,8 +33,11 @@ const REV_MIN = 2;                // minutes per review item
 
 /* ---------- state ---------- */
 const DEF = () => ({v:1, tq:{}, doneAt:{}, rev:{}, revLog:[], notes:[], events:[], ddone:{}, used:{}, recent:[], hist:[], last:null,
+  biz:{log:[], tgt:{out:15, conv:3, call:1}}, act:{}, fb:{}, wk:{}, capWork:{},
   set:{days:[0,45,45,45,45,0,120], w:{business:30, sales:25, finance:25, automation:20}, paused:{}}});
-let D = DEF(), P = {};
+let D = DEF(), P = {}, MENTOR = {notes: []}, GRADES = {items: {}};
+try { GRADES = JSON.parse(localStorage.getItem("desk-grades") || "null") || GRADES; } catch (e) {}
+try { MENTOR = JSON.parse(localStorage.getItem("desk-mentor") || "null") || MENTOR; } catch (e) {}
 try { const l = JSON.parse(localStorage.getItem("desk-state") || "null"); if (l) D = Object.assign(DEF(), l); } catch (e) {}
 try { P = JSON.parse(localStorage.getItem("desk-courses") || "{}") || {}; } catch (e) {}
 const CT = {}; // course content by key
@@ -92,6 +95,8 @@ async function loadRemote() {
       const [dash, ...cs] = await Promise.all([db.doc("dash/main").get(), ...KEYS.map(k => db.doc("courses/" + k).get())]);
       if (dash.exists) D = Object.assign(DEF(), pend["dash/main"] ? merge(dash.data(), D) : dash.data());
       KEYS.forEach((k, i) => { if (cs[i].exists) P[k] = pend["courses/" + k] && P[k] ? merge(cs[i].data(), P[k]) : cs[i].data(); });
+      try { const gr = await db.doc("grades/main").get(); if (gr.exists) { GRADES = gr.data() || GRADES; localStorage.setItem("desk-grades", JSON.stringify(GRADES)); } } catch (e) {}
+      try { const mt = await db.doc("mentor/main").get(); if (mt.exists) { MENTOR = mt.data() || MENTOR; localStorage.setItem("desk-mentor", JSON.stringify(MENTOR)); } } catch (e) {}
       loaded = true; lastFail = false; cacheP();
       try { localStorage.setItem("desk-state", JSON.stringify(D)); } catch (e) {}
       saveNote = Object.keys(pend).length ? "Syncing…" : "Saved to your account";
@@ -166,7 +171,7 @@ function lessonQueue() {
   const alloc = {}, lists = {};
   for (const k of KEYS) {
     alloc[k] = order(k).filter(o => isDone(k, o.id)).reduce((a, o) => a + lmins(k, o.id), 0);
-    lists[k] = D.set.paused[k] ? [] : order(k).filter(o => full(k, o.id) && !isDone(k, o.id) && !used.has(k + o.id)).map(o => o.id);
+    lists[k] = D.set.paused[k] || (focusK() && focusK() !== k) ? [] : order(k).filter(o => full(k, o.id) && !isDone(k, o.id) && !used.has(k + o.id)).map(o => o.id);
   }
   for (let guard = 0; guard < 200; guard++) {
     let best = null, bv = Infinity;
@@ -184,6 +189,7 @@ function plan(days = 7) {
     const d = add(t, i), cap0 = +D.set.days[pd(d).getDay()] || 0, items = [];
     let cap = i === 0 ? Math.max(0, cap0 - minsOn(d)) : cap0;
     if (i === 0) for (const x of DEADLINES) { const g = diff(t, x.date); if (!D.ddone[x.id] && g <= 14) items.push({type: "dl", x, m: 15, late: g < 0}); }
+    if (cap > 0 && D.set.act !== "off") { const m = cap0 >= 90 ? 30 : 15; items.unshift({type: "act", d, m, a: bizAction(), done: !!D.act[d]}); cap -= m; }
     if (cap > 0) {
       const nrev = i === 0 ? dueReviews(d).length : Object.values(D.rev).filter(r => r.due === d).length;
       if (nrev) { const m = Math.min(nrev * REV_MIN, 20); items.push({type: "rev", n: nrev, m}); cap -= m; }
@@ -200,14 +206,14 @@ function plan(days = 7) {
 
 /* ---------- views ---------- */
 let view = "today", calMonth = today().slice(0, 7), calSel = today(), revCur = null, noteQ = "", toolQ = "", editNote = null;
-const views = [["today","Today"],["courses","Courses"],["week","Week plan"],["review","Review"],["calendar","Calendar"],["grades","Gradebook"],["mastery","Mastery"],["notes","Notes"],["tools","Tool library"],["settings","Settings"]];
+const views = [["today","Today"],["courses","Courses"],["score","Scoreboard"],["checkin","Weekly check-in"],["feedback","Get feedback"],["week","Week plan"],["review","Review"],["calendar","Calendar"],["grades","Gradebook"],["mastery","Mastery"],["notes","Notes"],["tools","Tool library"],["settings","Settings"]];
 
 function rail() {
   const due = dueReviews().length;
   const a = (h, label, extra = "") => `<a href="#${h}" class="${view === h ? "on" : ""}">${label}${extra}</a>`;
-  $("#rail").innerHTML = a("today", "Today") + a("week", "Week plan") + a("review", "Review", due ? `<span class="due">${due}</span>` : "") +
+  $("#rail").innerHTML = a("today", "Today") + a("score", "Scoreboard") + a("checkin", "Weekly check-in", ckDue() ? `<span class="due">1</span>` : "") + a("week", "Week plan") + a("review", "Review", due ? `<span class="due">${due}</span>` : "") +
     `<h4>Courses</h4>` + M.map(c => `<a href="#course-${c.key}" class="${view === "course-" + c.key ? "on" : ""}" ${col(c.key)}><span class="tab"></span>${esc(c.name)}<span class="tag">${Math.round(pctDone(c.key) * 100)}%</span></a><span class="cbar" ${col(c.key)}><i style="width:${pctDone(c.key) * 100}%"></i></span>`).join("") +
-    `<h4>Records</h4>` + a("calendar", "Calendar") + a("grades", "Gradebook") + a("mastery", "Mastery") + a("notes", "Notes") +
+    `<h4>Records</h4>` + a("calendar", "Calendar") + a("grades", "Gradebook") + a("feedback", "Get feedback") + a("mastery", "Mastery") + a("notes", "Notes") +
     `<h4>Tools</h4>` + a("tools", "Tool library") + a("settings", "Settings") +
     `<p class="note" style="margin:18px 8px 0" id="saveNote" role="status">${esc(saveNote)}</p>`;
   const tb = view.startsWith("course-") ? "courses" : view;
@@ -218,6 +224,12 @@ function rail() {
 }
 
 function itemHTML(it, first) {
+  if (it.type === "act") {
+    if (it.done) return `<div class="blk${first ? " first" : ""}" style="--c:var(--ok)"><div class="m">✓<small>done</small></div><span class="rule"></span><div><div class="t">Business action done</div><div class="s">${esc(it.a.t)}. Logged on your <a href="#score">scoreboard</a>.</div></div></div>`;
+    return `<div class="blk${first ? " first" : ""}" style="--c:var(--red)"><div class="m">${it.m}<small>min</small></div><span class="rule"></span>
+    <div><div class="t">${esc(it.a.t)}</div><div class="s"><span class="pill">Real-world action first</span> ${esc(it.a.s)}</div></div>
+    <div class="row act"><button class="sm${first ? " pri" : ""}" data-actdone="${it.d}">${esc(it.a.btn)}</button>${it.a.go ? `<button class="sm" data-go="${it.a.go}">How</button>` : ""}</div></div>`;
+  }
   if (it.type === "dl") {
     const g = diff(today(), it.x.date);
     return `<div class="blk red${first ? " first" : ""}"><div class="m">${g < 0 ? "Late" : g === 0 ? "Today" : g + "d"}<small>${fmt(it.x.date)}</small></div><span class="rule"></span>
@@ -253,6 +265,7 @@ function vToday() {
   const nextMiles = KEYS.map(k => { const L = (CT[k]?.levels || []).find(L => !S(k).miles?.[L.id]?.done); return L ? `<div class="li" ${col(k)}><span class="tab"></span><div><b>${esc(CM[k].short)} level ${L.n}</b><div class="note">${esc(L.proof)}</div></div><button class="sm" data-go="${k}|capstones">Log it</button></div>` : ""; }).join("");
   return `<h1>${fmt(t, {weekday: "long", month: "long", day: "numeric"})}</h1>
   <p class="lede">${esc(lines.join(". "))}.</p>
+  ${mentorCard()}${focusCard()}${ckDue() ? `<div class="card paper"><div class="row" style="justify-content:space-between"><span><b>Weekly check-in is ready.</b> 10 minutes: your numbers, what got in the way, and 3 commitments. Your mentor reads it Sunday evening.</span><button class="sm pri" data-nav="checkin">Do check-in</button></div></div>` : ""}
   ${quick()}
   <div class="cols">
    <section><div class="tt">${td.items.map((it, i) => itemHTML(it, i === 0)).join("")}</div>${restMsg}${ahead}
@@ -262,15 +275,19 @@ function vToday() {
     <h2>Next real-world proof</h2><div class="list">${nextMiles}</div>
    </section>
    <aside>
+    ${scoreCard()}
     <div class="card"><p class="note" style="margin:0">This week</p><div class="big">${wm}<span style="font-size:20px"> / ${wt} min</span></div><div class="meter"><i style="width:${Math.min(100, wt ? wm / wt * 100 : 0)}%"></i></div><p class="note" style="margin:0">Counts finished lessons and reviews. Change your hours in <a href="#settings">Settings</a>.</p></div>
     <div class="card"><h3 style="margin-top:0">Is this working?</h3>
      <div class="proof">
       <span>Lessons finished, last 4 weeks</span><b class="${recent >= pace * .75 ? "good" : ""}">${recent} <span class="note">/ pace ${pace}</span></b>
       <span>Reviews overdue</span><b class="${overdue ? "bad" : "good"}">${overdue}</b>
       <span>Deadlines missed</span><b class="${missed ? "bad" : "good"}">${missed}</b>
+      <span>Outreach this week</span><b class="${wkSum("out") >= tgt("out") ? "good" : ""}">${wkSum("out")} <span class="note">/ ${tgt("out")}</span></b>
+      <span>Business actions done, last 7 days</span><b>${actDays(7)} <span class="note">/ ${planDays(7)}</span></b>
+      <span>Clients signed</span><b>${bsum("client")}</b>
       <span>Real-world milestones</span><b>${miles} <span class="note">/ ${milesAll}</span></b>
       <span>Days you studied here, last 30</span><b>${usedM}</b>
-     </div><p class="note">Goal: on pace, zero overdue, zero missed, and milestones climbing. If this card stays green for a month, the plan is working.</p></div>
+     </div><p class="note">Goal: outreach on target, on pace, zero overdue, zero missed, and clients climbing. Lessons only count if the business numbers move too.</p></div>
    </aside>
   </div>`;
 }
@@ -291,7 +308,7 @@ function vCourses() {
     const k = c.key, nx = q.find(x => x.k === k), w = where[k] || (D.last?.k === k ? D.last : null), pc = Math.round(pctDone(k) * 100);
     const done = order(k).filter(o => isDone(k, o.id)).length, tot = order(k).length;
     return `<section class="card" ${col(k)} aria-labelledby="cr-${k}"><h2 id="cr-${k}" style="margin:0 0 4px">${esc(c.name)}</h2>
-     <p class="note" style="margin:0">${done} of ${tot} lessons done${D.set.paused[k] ? " · paused in your plan" : ""}</p>
+     <p class="note" style="margin:0">${focusK() === k ? `<span class="pill ok">Main course</span> ` : ""}${done} of ${tot} lessons done${D.set.paused[k] ? " · paused in your plan" : focusK() && focusK() !== k ? " · reviews only until your main course is done" : ""}</p>
      <div class="meter" role="img" aria-label="${pc}% complete"><i style="width:${pc}%;background:var(--c)"></i></div>
      ${nx ? `<p style="margin:8px 0 10px">Next: <b>${esc(nx.id)} ${esc(ltitle(k, nx.id))}</b> <span class="note">· ${lmins(k, nx.id)} min</span></p>` : ""}
      <div class="row">${nx ? `<button class="sm pri" data-go="${k}|${lslug(nx.id)}">Start next lesson</button>` : ""}${w?.hash && w.hash !== "#home" ? `<button class="sm" data-go="${k}|${esc(w.hash.replace(/^#/, ""))}">Continue</button>` : ""}<button class="sm" data-go="${k}|home">Route map</button></div></section>`;
@@ -303,10 +320,10 @@ function vWeek() {
   const pl = plan(7), t = today();
   return `<h1>Week plan</h1><p class="lede">Your next 7 days, filled from all four courses in the order that keeps them balanced, with deadline prep moved to the front. It re-plans itself every time you finish something.</p>
   <div class="week">${pl.map(d => `<div class="day${d.d === t ? " today" : ""}"><h2 class="dh">${fmt(d.d, {weekday: "short", month: "short", day: "numeric"})}</h2><div class="cap">${d.cap ? d.cap + " min planned" : "Rest day"}</div>
-   ${d.items.map(it => it.type === "les" ? `<button class="wi" ${col(it.k)} data-go="${it.k}|${lslug(it.id)}"><b>${esc(CM[it.k].short)} · ${it.m} min</b>${esc(it.id)} ${esc(ltitle(it.k, it.id))}</button>`
+   ${d.items.map(it => it.type === "act" ? `<button class="wi" style="--c:var(--red)" data-nav="score"><b>Business · ${it.m} min${it.done ? " ✓" : ""}</b>${esc(it.a.t)}</button>` : it.type === "les" ? `<button class="wi" ${col(it.k)} data-go="${it.k}|${lslug(it.id)}"><b>${esc(CM[it.k].short)} · ${it.m} min</b>${esc(it.id)} ${esc(ltitle(it.k, it.id))}</button>`
      : it.type === "rev" ? `<button class="wi" data-nav="review"><b>Review · ${it.m} min</b>${it.n} lesson${it.n > 1 ? "s" : ""}</button>`
      : `<button class="wi" style="--c:var(--red)" data-go="${it.x.go.join("|")}"><b>Deadline</b>${esc(it.x.t)}</button>`).join("")}</div>`).join("")}</div>
-  <p class="note">Course balance: ${KEYS.map(k => `${esc(CM[k].short)} ${D.set.paused[k] ? "paused" : (+D.set.w[k] || 0) + "%"}`).join(" · ")}. <span class="pill guess">Starting guess</span> Change it in <a href="#settings">Settings</a>.</p>`;
+  <p class="note">${focusK() ? `Focus mode: new lessons come from <b>${esc(CM[focusK()].name)}</b> only. The other courses keep their reviews. ` : ""}Course balance: ${KEYS.map(k => `${esc(CM[k].short)} ${D.set.paused[k] ? "paused" : (+D.set.w[k] || 0) + "%"}`).join(" · ")}. <span class="pill guess">Starting guess</span> Change it in <a href="#settings">Settings</a>.</p>`;
 }
 
 // a quick practice set: two questions from a lesson you've learned, without changing its review schedule
@@ -371,13 +388,13 @@ function vGrades() {
   const capPass = KEYS.reduce((a, k) => a + (CT[k]?.levels || []).filter(L => capRes(k, L).pass).length, 0);
   return `<h1>Gradebook</h1><p class="lede">Every checkpoint score, review result and capstone rubric score from all four courses. Checkpoints pass at 75%. Capstones pass at 15 of 20 with no criterion below 2.</p>
   <div class="grid2"><div class="card"><p class="note" style="margin:0">Checkpoint average</p><div class="big">${avg == null ? "–" : Math.round(avg * 100) + "%"}</div><p class="note">${all.length} checkpoints taken</p></div>
-  <div class="card"><p class="note" style="margin:0">Capstones passed</p><div class="big">${capPass}<span style="font-size:20px"> / ${KEYS.reduce((a, k) => a + (CT[k]?.levels.length || 0), 0)}</span></div><p class="note">Self-scored in each course, or graded by Claude in the project.</p></div></div>
+  <div class="card"><p class="note" style="margin:0">Capstones passed</p><div class="big">${capPass}<span style="font-size:20px"> / ${KEYS.reduce((a, k) => a + (CT[k]?.levels.length || 0), 0)}</span></div><p class="note">${Object.keys(FBA()).length} pieces of work graded by Claude. <a href="#feedback">Get feedback</a></p></div></div>
   ${KEYS.map(k => { const rows = order(k).filter(o => full(k, o.id)), L = CT[k]?.levels || [];
-    return `<h2><span class="chip" ${col(k)} style="font-size:inherit;color:inherit">${esc(CM[k].name)}</span></h2><div class="scroll"><table><tr><th>Lesson</th><th class="num">Checkpoint</th><th class="num">Reviews right</th><th class="num">Finished</th></tr>
+    return `<h2><span class="chip" ${col(k)} style="font-size:inherit;color:inherit">${esc(CM[k].name)}</span></h2><div class="scroll"><table><tr><th>Lesson</th><th class="num">Checkpoint</th><th class="num">Exercise (Claude)</th><th class="num">Reviews right</th><th class="num">Finished</th></tr>
     ${rows.map(o => { const q = S(k).quiz?.[o.id], lg = D.revLog.filter(r => r.k === k + ":" + o.id), ok = lg.filter(r => r.ok).length;
-      return `<tr><td>${esc(o.id)} ${esc(ltitle(k, o.id))}</td><td class="num">${q ? `${q.score}/${q.total}${q.score / q.total >= .75 ? "" : ` <span class="pill red">Retake</span>`}` : "–"}</td><td class="num">${lg.length ? ok + "/" + lg.length : "–"}</td><td class="num">${D.doneAt[k + ":" + o.id] ? fmt(D.doneAt[k + ":" + o.id]) : "–"}</td></tr>`; }).join("")}</table></div>
-    <div class="scroll"><table style="margin-top:10px"><tr><th>Capstone</th>${crit(k).map(c => `<th class="num">${esc(c)}</th>`).join("")}<th class="num">Total</th><th>Result</th><th>Real-world proof</th></tr>
-    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(S(k).rubric?.[Lv.id]?.[c] || "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td>${r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
+      return `<tr><td>${esc(o.id)} ${esc(ltitle(k, o.id))}</td><td class="num">${q ? `${q.score}/${q.total}${q.score / q.total >= .75 ? "" : ` <span class="pill red">Retake</span>`}` : "–"}</td><td class="num">${fbCell(k, o.id, S(k).notes?.[o.id])}</td><td class="num">${lg.length ? ok + "/" + lg.length : "–"}</td><td class="num">${D.doneAt[k + ":" + o.id] ? fmt(D.doneAt[k + ":" + o.id]) : "–"}</td></tr>`; }).join("")}</table></div>
+    <div class="scroll"><table style="margin-top:10px"><tr><th>Capstone</th>${crit(k).map(c => `<th class="num">${esc(c)}</th>`).join("")}<th class="num">Self total</th><th class="num">Claude</th><th>Result</th><th>Real-world proof</th></tr>
+    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(S(k).rubric?.[Lv.id]?.[c] || "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td class="num">${fbCell(k, Lv.id, 1)}</td><td>${FBA()[k + ":" + Lv.id] ? (FBA()[k + ":" + Lv.id].pass ? `<span class="pill ok">Pass (Claude)</span>` : `<span class="pill red">Revise (Claude)</span>`) : r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
 }
 /* Do the visuals help? Compare finished lessons with visuals against those without. */
 function vizCheck() {
@@ -441,6 +458,12 @@ function vSettings() {
   <div class="card"><h2 class="h3" style="margin-top:0">Study minutes per day <span class="pill guess">Starting guess</span></h2><p class="note">Defaults split your 5 hours as 45 minutes Monday to Thursday and 2 hours Saturday.</p>
   <div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label class="fields">${DOW[i]}<input type="number" min="0" max="600" step="5" data-day="${i}" value="${+D.set.days[i] || 0}"></label>`).join("")}</div>
   <p><b>${weekTarget()} minutes a week</b> (${(weekTarget() / 60).toFixed(1)} hours)</p></div>
+  <div class="card"><h2 class="h3" style="margin-top:0">Main course (focus mode)</h2><p class="note">One course at a time gets you to the finish. New lessons come only from your main course, and the others keep their spaced reviews so you don't forget them. When the main course has no written lessons left, the plan goes back to all four.</p>
+  <label class="fields">Main course<select id="focusSel"><option value="all" ${D.set.focus === "all" ? "selected" : ""}>None: all four, balanced</option>${M.map(c => `<option value="${c.key}" ${D.set.focus === c.key ? "selected" : ""}>${esc(c.name)}${c.key === "business" ? " (suggested)" : ""}</option>`).join("")}</select></label>
+  <p class="note"><b>Suggested: Business Owner.</b> Its Level 1 is how you find and win your first clients, which feeds your scoreboard. Switch to Sales and Marketing next, once you're having conversations.</p></div>
+  <div class="card"><h2 class="h3" style="margin-top:0">Business action first</h2><p class="note">Each study day starts with one real-world task for your business: 15 minutes, or 30 on long days. It comes out of your study time on purpose.</p>
+  <label class="row" style="gap:8px"><input type="checkbox" id="actOn" ${D.set.act !== "off" ? "checked" : ""} style="width:22px;height:22px"> Put a business action first in my plan</label>
+  <h3>Weekly targets</h3><div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${["out", "conv", "call"].map(t => `<label class="fields">${BT[t].n}<input type="number" min="0" max="500" data-tgt="${t}" value="${tgt(t)}"></label>`).join("")}</div></div>
   <div class="card"><h2 class="h3" style="margin-top:0">Course balance <span class="pill guess">Starting guess</span></h2><p class="note">Share of study time each course gets. Deadline prep always goes first. Pause a course to take it out of the plan.</p>
   ${M.map(c => `<div class="row" style="margin:8px 0" ${col(c.key)}><span class="tab"></span><span style="flex:1 1 180px">${esc(c.name)}</span><input type="number" min="0" max="100" data-w="${c.key}" value="${+D.set.w[c.key] || 0}" style="width:90px" aria-label="${esc(c.name)} share"><label class="row" style="gap:6px"><input type="checkbox" data-pause="${c.key}" ${D.set.paused[c.key] ? "checked" : ""} style="width:22px;height:22px"> Paused</label></div>`).join("")}</div>
   <div class="card"><h2 class="h3" style="margin-top:0">Reminders on your phone</h2><p class="note">This page can't send notifications by itself, so it hands your phone a calendar file instead. It adds a repeating study session on each day you study (using the minutes above), and every tax and filing deadline with alerts a week and a day before. Each event links back here. Add it again after you change your study days, and delete the old "Learning Desk" events first.</p>
@@ -449,6 +472,200 @@ function vSettings() {
   ${window.DESK_APP?.settingsHTML?.() || ""}
   <div class="card"><h2 class="h3" style="margin-top:0">Your data</h2><p class="note">${esc(saveNote)}. ${window.DESK_APP ? "Everything is saved on this device first, then synced to your Learning Desk account so your phone and computer match. To have Claude grade or plan from it, copy a backup below and paste it into the Course Creation project." : "Everything is saved in this dashboard's own record, which Claude can read when you ask it to grade or plan. Progress in the old separate course apps is not read here."}</p>
   <button id="copyData">Copy a backup of everything</button> <span class="note" id="copyMsg"></span></div>`;
+}
+
+
+/* ---------- business results: scoreboard, action first, focus mode, feedback, weekly check-in ----------
+   Added Dec 2026 to raise the odds of a real business, not just finished lessons. All stored in dash/main:
+   biz.log [{id,d,t,n,note,x}] (x = removed; entries are never deleted so syncing can't bring them back),
+   biz.tgt weekly targets, act {date: date done}, fb {"k:id": Claude grade}, capWork {"k:Lid": capstone text},
+   wk {monday: weekly check-in}, set.focus (main course key or "all"), set.act ("off" hides the daily action).
+   mentor/main is written only by Claude (the mentor) and read here. */
+const BT = {out: {n: "Outreach sent", u: ""}, conv: {n: "Conversations", u: ""}, call: {n: "Discovery calls", u: ""}, prop: {n: "Proposals sent", u: ""},
+  client: {n: "Clients signed", u: ""}, rev: {n: "Revenue", u: "$"}, cost: {n: "Costs", u: "$"}};
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const bz = () => (D.biz ||= {log: [], tgt: {out: 15, conv: 3, call: 1}});
+const tgt = t => +(bz().tgt?.[t] ?? {out: 15, conv: 3, call: 1}[t]) || 0;
+const bsum = (t, from = "0000", to = "9999") => bz().log.filter(e => !e.x && e.t === t && e.d >= from && e.d <= to).reduce((a, e) => a + (+e.n || 0), 0);
+const wkSum = (t, m0 = monday(today())) => bsum(t, m0, add(m0, 6));
+const actDays = n => { let c = 0; for (let i = 0; i < n; i++) if (D.act?.[add(today(), -i)]) c++; return c; };
+const planDays = n => { let c = 0; for (let i = 0; i < n; i++) if (+D.set.days[pd(add(today(), -i)).getDay()]) c++; return c; };
+const blog = (t, n, note = "") => { if (!BT[t] || !(+n > 0)) return; bz().log.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: today(), t, n: +n, note: String(note).slice(0, 200)}); saveD(); };
+
+function bizAction() {
+  if (bsum("conv") < 10) return {t: "Ask 3 local owners for a 15-minute chat", s: "Pick a restaurant, a trades business and a shop near you. Ask how they get customers now. You're learning, not selling, so no pitch. Goal: 10 conversations before you build anything.", btn: "Done: log 3 messages", log: ["out", 3], go: "business|l-1-4"};
+  if (bsum("call") < 1) return {t: "Offer 2 owners a free 20-minute marketing check", s: "Go back to the owners who talked most about their problem. Offer a short call where you look at their Google profile and website and give them 3 fixes.", btn: "Done: log 2 offers", log: ["out", 2], go: "sales|home"};
+  if (bsum("client") < 1) return {t: "Ask for a paid pilot", s: "Follow up with everyone you've had a call with. Offer a small fixed-price first project with a clear result and a date, and ask directly if they'd like to start.", btn: "Done: log 1 proposal", log: ["prop", 1], go: "business|l-1-7"};
+  return {t: "Deliver, then ask for a referral", s: "Do one piece of client work, then ask a happy client who else they know. Send 3 new outreach messages too, so new work keeps coming.", btn: "Done: log 3 messages", log: ["out", 3]};
+}
+
+function scoreCard() {
+  const row = t => { const v = wkSum(t), g = tgt(t); return `<span>${BT[t].n}</span><b class="${g && v >= g ? "good" : ""}">${v} <span class="note">/ ${g}</span></b>`; };
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Business this week</h3><a href="#score" class="note">Scoreboard</a></div>
+   <div class="proof" style="margin-top:8px">${row("out")}${row("conv")}${row("call")}<span>Revenue this month</span><b>${money(bsum("rev", today().slice(0, 7) + "-01", today().slice(0, 7) + "-31"))}</b></div>
+   <div class="row" style="margin-top:10px"><button class="sm" data-blog="out|1">+1 outreach</button><button class="sm" data-blog="conv|1">+1 conversation</button><button class="sm" data-blog="call|1">+1 call</button></div></div>`;
+}
+
+function vScore() {
+  const t = today(), m0 = monday(t), mon = t.slice(0, 7), mf = mon + "-01", mt = mon + "-31";
+  const meter = typ => { const v = wkSum(typ), g = tgt(typ); return `<div class="card"><p class="note" style="margin:0">${BT[typ].n} this week</p><div class="big">${v}<span style="font-size:20px"> / ${g}</span></div><div class="meter"><i style="width:${Math.min(100, g ? v / g * 100 : 0)}%;${g && v >= g ? "background:var(--ok)" : ""}"></i></div></div>`; };
+  const fun = ["out", "conv", "call", "prop", "client"].map(k => [k, bsum(k)]);
+  const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+  const rev = bsum("rev"), cost = bsum("cost"), mrev = bsum("rev", mf, mt), mcost = bsum("cost", mf, mt);
+  const weeks = Array.from({length: 8}, (_, i) => add(m0, -7 * i));
+  const recent = bz().log.filter(e => !e.x).slice(-12).reverse();
+  return `<h1>Scoreboard</h1><p class="lede">The numbers that make a business: messages sent, conversations, calls, clients and money. Log them as they happen. Lessons matter only if these move.</p>
+  <div class="card paper"><h2 class="h3" style="margin-top:0">Log something</h2>
+   <div class="row">${["out", "conv", "call", "prop", "client"].map(k => `<button class="sm" data-blog="${k}|1">+1 ${{out: "outreach", conv: "conversation", call: "discovery call", prop: "proposal", client: "client"}[k]}</button>`).join("")}</div>
+   <form id="bizForm" class="row" style="margin-top:12px;align-items:flex-end"><label class="fields">What<select id="bT">${Object.entries(BT).map(([k, b]) => `<option value="${k}">${esc(b.n)}</option>`).join("")}</select></label>
+   <label class="fields">Amount<input id="bN" type="number" min="0" step="any" inputmode="decimal" style="width:120px" required></label><label class="fields" style="flex:1 1 200px">Note (optional)<input id="bNote" maxlength="200" placeholder="Who, or what for"></label><button class="pri">Add</button></form></div>
+  <div class="grid2">${meter("out")}${meter("conv")}${meter("call")}<div class="card"><p class="note" style="margin:0">Profit this month</p><div class="big" style="${mrev - mcost < 0 ? "color:var(--red)" : ""}">${money(mrev - mcost)}</div><p class="note">${money(mrev)} in, ${money(mcost)} out. ${mrev && mrev >= mcost ? "Break-even month so far." : "Not at break-even yet."}</p></div></div>
+  <h2>Your funnel, all time</h2><p class="note">Each step shows how many of the step before turned into the next. Low numbers point to what to fix: the message, the offer, or the ask.</p>
+  <div class="scroll"><table><tr>${fun.map(([k]) => `<th class="num">${esc(BT[k].n)}</th>`).join("")}</tr><tr>${fun.map(([, v]) => `<td class="num"><b>${v}</b></td>`).join("")}</tr>
+  <tr>${fun.map(([k, v], i) => `<td class="num note">${i ? pct(v, fun[i - 1][1]) : ""}</td>`).join("")}</tr></table></div>
+  <p>Total revenue <b>${money(rev)}</b> · total costs <b>${money(cost)}</b> · profit <b>${money(rev - cost)}</b></p>
+  <h2>Last 8 weeks</h2><div class="scroll"><table><tr><th>Week of</th>${["out", "conv", "call", "client", "rev"].map(k => `<th class="num">${esc(BT[k].n)}</th>`).join("")}<th class="num">Action days</th></tr>
+  ${weeks.map(w => `<tr><td>${fmt(w)}</td>${["out", "conv", "call", "client"].map(k => `<td class="num">${wkSum(k, w)}</td>`).join("")}<td class="num">${money(wkSum("rev", w))}</td><td class="num">${Array.from({length: 7}, (_, i) => D.act?.[add(w, i)] ? 1 : 0).reduce((a, b) => a + b, 0)}</td></tr>`).join("")}</table></div>
+  <h2>Recent entries</h2><div class="list">${recent.map(e => `<div class="li"><span class="date">${fmt(e.d)}</span><div><b>${esc(BT[e.t]?.n || e.t)}: ${BT[e.t]?.u === "$" ? money(e.n) : esc(e.n)}</b>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</div><button class="sm" data-bdel="${e.id}" aria-label="Remove this entry">Remove</button></div>`).join("") || `<div class="empty">Nothing logged yet. Start with today's business action on the Today page.</div>`}</div>
+  <p class="note">Weekly targets live in <a href="#settings">Settings</a>.</p>`;
+}
+
+/* focus mode: one main course gets all new lessons until it has none left */
+const focusK = () => { const f = D.set.focus; if (!f || f === "all" || !CM[f] || D.set.paused[f]) return null; return order(f).some(o => full(f, o.id) && !isDone(f, o.id)) ? f : null; };
+function focusCard() {
+  if (D.set.focus) return "";
+  return `<div class="card paper"><h2 class="h3" style="margin-top:0">Pick one main course</h2><p class="note" style="margin-top:0">Four courses at about an hour a week each means none gets finished. Your main course gets all new lessons. The others keep their reviews. I suggest Business Owner first, because its Level 1 is how you find your first clients.</p>
+   <div class="row">${M.map(c => `<button class="sm${c.key === "business" ? " pri" : ""}" data-focus="${c.key}">${esc(c.name)}${c.key === "business" ? " (suggested)" : ""}</button>`).join("")}<button class="sm" data-focus="all">Keep all four</button></div></div>`;
+}
+
+/* mentor notes from Claude */
+function mentorCard() {
+  const n = (MENTOR.notes || []).filter(x => x && x.text && !D.mseen?.[x.id]).sort((a, b) => a.d < b.d ? 1 : -1)[0];
+  if (!n) return "";
+  return `<section class="card" style="border-left:6px solid var(--ink)" aria-labelledby="mnH"><h2 id="mnH" class="h3" style="margin-top:0">From your mentor · ${fmt(n.d)}</h2><p style="white-space:pre-wrap;margin:0 0 10px">${esc(n.text)}</p><button class="sm" data-mseen="${esc(n.id)}">Got it</button> <a href="#checkin" class="note">All check-ins</a></section>`;
+}
+
+/* weekly check-in */
+const wkKey = () => monday(today());
+const ckDue = () => [5, 6, 0].includes(new Date().getDay()) && !D.wk?.[wkKey()];
+let ckOpen = false;
+function weekStats(m0) {
+  const e = add(m0, 6); let mins = 0, les = 0;
+  for (let d = m0; d <= e; d = add(d, 1)) mins += minsOn(d);
+  les = Object.values(D.doneAt).filter(d => d >= m0 && d <= e).length;
+  const rv = D.revLog.filter(r => r.d >= m0 && r.d <= e);
+  return {mins, target: weekTarget(), les, rev: rv.length, revOk: rv.filter(r => r.ok).length, act: Array.from({length: 7}, (_, i) => D.act?.[add(m0, i)] ? 1 : 0).reduce((a, b) => a + b, 0),
+    out: wkSum("out", m0), conv: wkSum("conv", m0), call: wkSum("call", m0), prop: wkSum("prop", m0), client: wkSum("client", m0), money: wkSum("rev", m0), cost: wkSum("cost", m0), tgt: {...bz().tgt}};
+}
+function statsText(s) {
+  return `Study ${s.mins} of ${s.target} min, ${s.les} lessons, ${s.rev} reviews (${s.revOk} right). Business actions on ${s.act} days. Outreach ${s.out}/${s.tgt.out ?? 15}, conversations ${s.conv}/${s.tgt.conv ?? 3}, calls ${s.call}/${s.tgt.call ?? 1}, proposals ${s.prop}, clients ${s.client}. Revenue ${money(s.money)}, costs ${money(s.cost)}.`;
+}
+function vCheckin() {
+  const k = wkKey(), cur = D.wk?.[k], prevK = add(k, -7), prev = D.wk?.[prevK], s = weekStats(k);
+  const past = Object.entries(D.wk || {}).sort((a, b) => a[0] < b[0] ? 1 : -1);
+  const notes = MENTOR.notes || [];
+  const form = !cur || ckOpen;
+  return `<h1>Weekly check-in</h1><p class="lede">Ten minutes at the end of each week. Look at the numbers, name what got in the way, and commit to three things. Claude, as your mentor, reads it Sunday evening and replies here and in the Course Creation project.</p>
+  <div class="card"><h2 class="h3" style="margin-top:0">Week of ${fmt(k)} so far</h2><p style="margin:0">${esc(statsText(s))}</p></div>
+  ${prev?.c?.length ? `<div class="card"><h2 class="h3" style="margin-top:0">Last week you committed to</h2>${prev.c.map((c, i) => `<label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-kept="${i}" ${cur?.kept?.[i] || D.wkKept?.[k]?.[i] ? "checked" : ""} style="width:22px;height:22px"> ${esc(c)}</label>`).join("")}<p class="note">Tick the ones you kept. Honest beats impressive.</p></div>` : ""}
+  ${form ? `<form id="ckForm" class="card"><h2 class="h3" style="margin-top:0">This week</h2>
+   <label class="fields">What went well?<textarea id="ckW" rows="3">${esc(cur?.wins || "")}</textarea></label>
+   <label class="fields">What got in the way, and what will you change?<textarea id="ckB" rows="3">${esc(cur?.block || "")}</textarea></label>
+   <p class="note" style="margin-bottom:4px">Three commitments for next week. Make each one specific: what, when, and how many.</p>
+   ${[0, 1, 2].map(i => `<label class="fields"><span class="sr">Commitment ${i + 1}</span><input id="ckC${i}" maxlength="200" value="${esc(cur?.c?.[i] || "")}" placeholder="${["Send 15 outreach messages, 5 each Mon, Wed, Fri at 8 AM", "Finish lesson 1.4 on Tuesday evening", "Book 1 discovery call by Friday"][i]}"></label>`).join("")}
+   <label class="fields">How sure are you that you'll keep them? (1 to 10)<input id="ckConf" type="number" min="1" max="10" value="${esc(cur?.conf || 7)}" style="width:90px"></label>
+   <p class="note">Below 7? Make the commitments smaller until you're sure. Small and kept beats big and missed.</p>
+   <div class="row"><button class="pri">Save check-in</button>${cur ? `<button type="button" class="sm" id="ckCancel">Cancel</button>` : ""}</div></form>`
+  : `<div class="card"><p style="margin-top:0"><b>Saved.</b> Your mentor reads it Sunday evening.</p><div class="row"><button class="sm" id="ckEdit">Edit</button><button class="sm" id="ckClaude">Talk it through with Claude now</button></div></div>`}
+  <h2>Past check-ins</h2><div class="list">${past.map(([w, c]) => { const mn = notes.filter(n => n.week === w); return `<div class="card"><b>Week of ${fmt(w)}</b><p class="note" style="margin:4px 0">${esc(c.sum ? statsText(c.sum) : "")}</p>${c.c?.length ? `<p style="margin:4px 0">Commitments: ${c.c.map(esc).join(" · ")}</p>` : ""}${mn.map(n => `<p style="white-space:pre-wrap;margin:8px 0 0;border-left:4px solid var(--ink);padding-left:10px"><b>Mentor:</b> ${esc(n.text)}</p>`).join("")}</div>`; }).join("") || `<div class="empty">Your first check-in shows up here.</div>`}</div>`;
+}
+
+/* feedback: Claude grades real work against the course rubric */
+let fbSel = null, fbBusy = false, fbMsg = "";
+const GEN = {Evidence: ["Built from real material: interviews, statements, primary sources", "Claims rest on guesses", "Some real material, loosely used", "Most points trace to real quotes or numbers", "Every point traces to cited quotes or numbers"],
+  Numbers: ["Calculations are correct and tie together", "Missing or wrong", "Some math, gaps or errors", "Correct and consistent", "Correct, checked, and stress-tested"],
+  Decisions: ["Clear choices with reasons and dates", "No decision", "A decision without reasons", "Decision with reasons and a date", "Decision, reasons, date, and what would change it"],
+  Application: ["Fits Erik's real business and life", "Generic", "Partly tailored", "Clearly about his own business", "Specific enough to act on tomorrow"],
+  Communication: ["Someone else could follow it", "Hard to follow", "Followable with effort", "Clear and organized", "A client, banker or mentor could act on it"]};
+const RUB = k => CT[k]?.capRubric ? CT[k].capRubric.map(r => ({n: r[0], d: r[1], l: r.slice(2, 6)})) : crit(k).map(c => ({n: c, d: GEN[c]?.[0] || "", l: (GEN[c] || ["", "1", "2", "3", "4"]).slice(1)}));
+function fbItem(k, id) {
+  const Lv = (CT[k]?.levels || []).find(L => L.id === id);
+  if (Lv) return {k, id, cap: true, title: `Level ${Lv.n} capstone: ${Lv.title}`, task: Lv.capstone + (Lv.checks?.length ? " Level checks: " + Lv.checks.join("; ") + "." : ""), skill: Lv.sub || "", work: D.capWork?.[k + ":" + id] || ""};
+  const L = CT[k]?.lessons[id]; if (!L) return null;
+  return {k, id, title: `${id} ${L.title}`, task: L.exercise?.prompt || "", skill: L.skill || "", work: S(k).notes?.[id] || ""};
+}
+function fbPrompt(it) {
+  const r = RUB(it.k);
+  return `You are a demanding but fair business mentor grading Erik's real work. Erik is a beginner in Maine, USA, building an AI-assisted marketing service for local small businesses. Grade honestly and do not inflate: 3 means solid work a paying client or banker would accept, 4 means professional quality.
+
+Course: ${CM[it.k].name}
+${it.cap ? "Capstone" : "Lesson exercise"}: ${it.title}
+Task: ${it.task}
+Skill being tested: ${it.skill}
+
+Rubric, score each criterion 1 to 4:
+${r.map(c => `- ${c.n}: ${c.d}. 1 = ${c.l[0]}; 2 = ${c.l[1]}; 3 = ${c.l[2]}; 4 = ${c.l[3]}`).join("\n")}
+Pass = 15 of 20 with no criterion below 2.${it.cap ? "" : " (For a short lesson exercise, judge it against what the task asked for.)"}
+
+Erik's work:
+"""
+${it.work.trim()}
+"""
+
+Reply with: 1) each criterion's score with a one-sentence reason, 2) the two biggest strengths, 3) the three most important fixes in priority order, each with a concrete example of better work, 4) one real-world action for his business this week based on this work. Keep it under 400 words. End with exactly one line in this format and nothing after it:
+SCORES: ${r.map(c => c.n + "=3").join("; ")}`;
+}
+function fbParse(k, text) {
+  const line = (text.match(/SCORES?:\s*([^\n]+)/i) || [])[1]; if (!line) return null;
+  const sc = {}; for (const c of RUB(k)) { const m = line.match(new RegExp(c.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[=:]\\s*([1-4])", "i")); if (!m) return null; sc[c.n] = +m[1]; }
+  const v = Object.values(sc), tot = v.reduce((a, b) => a + b, 0);
+  return {scores: sc, tot, pass: tot >= 15 && v.every(x => x >= 2)};
+}
+function fbSave(it, text) {
+  const p = fbParse(it.k, text); if (!p) return false;
+  D.fb[it.k + ":" + it.id] = {d: today(), ...p, text: text.replace(/\n?SCORES?:[^\n]*\s*$/i, "").trim().slice(0, 4000), len: it.work.length};
+  saveD(); return true;
+}
+function FBA() { const a = {...(GRADES.items || {})}; for (const [k, v] of Object.entries(D.fb || {})) if (!a[k] || (v.d || "") >= (a[k].d || "")) a[k] = v; return a; }
+const autoOn = () => !!window.DESK_APP && !sample;
+// submissions waiting for Claude: exercises are submitted inside the lesson (courses/<k>.sub), capstones here (dash/main sub)
+const subOf = (k, id) => (CT[k]?.levels || []).some(L => L.id === id) ? D.sub?.[k + ":" + id] : S(k).sub?.[id];
+const pending = (k, id) => { const s = subOf(k, id), g = FBA()[k + ":" + id]; return !!s && (!g || !g.sub || g.sub < s.at); };
+function fbCell(k, id, has) {
+  const f = FBA()[k + ":" + id];
+  if (f) return `<button class="sm" data-fbsel="${k}|${id}" title="See Claude's feedback">${f.tot}/20${f.pass ? "" : " ⚠"}</button>`;
+  if (pending(k, id)) return `<span class="note">Grading…</span>`;
+  return has && String(has).trim() ? `<button class="sm" data-fbsel="${k}|${id}">Grade</button>` : "–";
+}
+function vFeedback() {
+  const ex = KEYS.flatMap(k => order(k).filter(o => full(k, o.id) && (S(k).notes?.[o.id] || "").trim().length > 15).map(o => ({k, id: o.id})));
+  // capstones: anything graded or written, plus the next level in each course
+  const caps = KEYS.flatMap(k => { const Ls = CT[k]?.levels || [], nx = Ls.find(L => !FBA()[k + ":" + L.id]?.pass);
+    return Ls.filter(L => L === nx || FBA()[k + ":" + L.id] || (D.capWork?.[k + ":" + L.id] || "").trim()).map(L => ({k, id: L.id})); });
+  const it = fbSel && fbItem(...fbSel.split("|")), f = it && FBA()[it.k + ":" + it.id];
+  const list = arr => arr.map(x => { const i = fbItem(x.k, x.id), g = FBA()[x.k + ":" + x.id]; return `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(i.title)}</b><div class="note">${esc(CM[x.k].short)} · ${g ? `Claude: ${g.tot}/20 ${g.pass ? "pass" : "revise"} · ${fmt(g.d)}${pending(x.k, x.id) ? " · resubmitted, regrading" : g.len !== i.work.trim().length && g.len !== i.work.length ? " · changed since, submit again for a new grade" : ""}` : pending(x.k, x.id) ? "Submitted, Claude is grading it (about 2 hours)" : i.work.trim() ? "Not submitted yet" : "Nothing written yet"}</div></div><button class="sm${fbSel === x.k + "|" + x.id ? " pri" : ""}" data-fbsel="${x.k}|${x.id}">${g ? "Open" : "Get feedback"}</button></div>`; }).join("");
+  const panel = it ? `<section class="card" id="fbPanel" ${col(it.k)} aria-labelledby="fbH"><span class="chip" ${col(it.k)}>${esc(CM[it.k].name)}</span><h2 id="fbH" style="margin:8px 0 4px">${esc(it.title)}</h2>
+   <p class="note"><b>Task:</b> ${esc(it.task)}</p>
+   ${it.cap ? `<label class="fields">Your capstone (paste or write it here; it saves as you type)<textarea id="capW" data-capw="${it.k}:${it.id}" rows="10">${esc(it.work)}</textarea></label>`
+     : `<p class="note" style="margin-bottom:4px"><b>Your work</b> (from the lesson's exercise box)</p><div class="card paper" style="white-space:pre-wrap;max-height:260px;overflow:auto">${esc(it.work) || "<i>Nothing written yet.</i>"}</div><button class="sm" data-go="${it.k}|${lslug(it.id)}">Edit in the lesson</button>`}
+   <details style="margin-top:10px"><summary>Rubric</summary><div class="scroll"><table><tr><th>Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>${RUB(it.k).map(c => `<tr><td><b>${esc(c.n)}</b><br><span class="note">${esc(c.d)}</span></td>${c.l.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></details>
+   ${autoOn() ? `<div class="row" style="margin-top:12px;align-items:center"><button class="pri" id="fbSubmit" ${!it.cap ? "hidden" : ""}>${subOf(it.k, it.id) ? "Resubmit for grading" : "Submit for grading"}</button>${!it.cap ? `<span class="note">Submit exercises from the lesson, under your answer.</span>` : ""}<span class="note">${pending(it.k, it.id) ? "Submitted " + fmt(subOf(it.k, it.id).at.slice(0, 10)) + ". Claude is grading it." : ""}</span></div><details style="margin-top:10px"><summary>Or grade it now in the Claude app</summary>` : ""}
+   <div class="row" style="margin-top:12px">${sample ? `<button class="pri" id="fbRun" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Grading…" : "Grade it now"}</button>` : `<button class="pri" id="fbOpen">Open in Claude to grade</button>`}<button class="sm" id="fbCopy">Copy grading request</button></div>
+   ${sample ? "" : `<p class="note">Claude opens with your work and the rubric ready (it uses your Claude usage). When Claude answers, copy its whole reply and paste it below so your grade is saved.</p>
+   <label class="fields">Paste Claude's reply<textarea id="fbPaste" rows="5" placeholder="It ends with a line that starts SCORES:"></textarea></label><button id="fbSaveBtn">Save grade</button>`}
+   ${autoOn() ? "</details>" : ""}<p class="note" role="status" id="fbMsg">${esc(fbMsg)}</p>
+   ${f ? `<h3>Claude's feedback · ${fmt(f.d)} · ${f.tot}/20 ${f.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`}</h3><p class="note">${Object.entries(f.scores).map(([c, v]) => `${esc(c)} ${v}`).join(" · ")}</p><div style="white-space:pre-wrap">${esc(f.text)}</div>` : ""}</section>` : "";
+  return `<h1>Get feedback</h1><p class="lede">Self-grading is too easy on yourself. Send your real work to Claude, which grades it against the course rubric like a demanding mentor and tells you the three fixes that matter most. Your gradebook shows these grades apart from self-scores.</p>
+  ${autoOn() ? `<div class="card paper"><b>How it works:</b> tap <b>Submit for grading</b> under a lesson exercise, or on a capstone here. Claude checks for submissions every 2 hours from 8 AM to midnight, grades them against the rubric, and the grade and feedback show up here and in your gradebook.</div>` : ""}
+  ${panel}
+  <h2>Capstones</h2><div class="list">${list(caps)}</div>
+  <h2>Lesson exercises you've written</h2><div class="list">${list(ex) || `<div class="empty">Write in a lesson's exercise box and it shows up here.</div>`}</div>`;
+}
+function fbOpenClaude(it) {
+  const p = fbPrompt(it); navigator.clipboard?.writeText(p).catch(() => {});
+  const url = "https://claude.ai/new" + (p.length < 6000 ? "?q=" + encodeURIComponent(p) : "");
+  window.open(url, "_blank", "noopener");
+  fbMsg = p.length < 6000 ? "Opened Claude with your work. When it answers, copy the reply and paste it below." : "Your work is long, so it's copied instead. Paste it into the new Claude chat, then paste the reply below.";
 }
 
 /* ---------- calendar reminders (.ics) ---------- */
@@ -520,7 +737,7 @@ function route() {
     document.title = CM[k].name + " · Learning Desk";
   } else {
     document.title = "Learning Desk";
-    const fn = {today: vToday, courses: vCourses, week: vWeek, review: vReview, calendar: vCalendar, grades: vGrades, mastery: vMastery, notes: vNotes, tools: vTools, settings: vSettings}[view];
+    const fn = {today: vToday, courses: vCourses, score: vScore, checkin: vCheckin, feedback: vFeedback, week: vWeek, review: vReview, calendar: vCalendar, grades: vGrades, mastery: vMastery, notes: vNotes, tools: vTools, settings: vSettings}[view];
     $("#main").innerHTML = fn();
   }
   rail(); $("#rail").classList.remove("open");
@@ -535,6 +752,26 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.nav) { location.hash = d.nav; return; }
+  if (d.blog) { const [t, n] = d.blog.split("|"); blog(t, n); rerender(); const m = $("#saveNote"); if (m) m.textContent = "Logged " + BT[t].n.toLowerCase(); return; }
+  if (d.bdel) { const e = bz().log.find(x => x.id === d.bdel); if (e) { e.x = 1; saveD(); rerender(); } return; }
+  if (d.actdone) { const a = bizAction(); if (!D.act[d.actdone]) { D.act[d.actdone] = today(); blog(...a.log); } saveD(); rerender(); return; }
+  if (d.focus) { D.set.focus = d.focus; saveD(); rerender(); return; }
+  if (d.mseen) { D.mseen = D.mseen || {}; D.mseen[d.mseen] = today(); saveD(); rerender(); return; }
+  if (d.fbsel) { fbSel = d.fbsel; fbMsg = ""; if (location.hash !== "#feedback") location.hash = "feedback"; else rerender(); setTimeout(() => $("#fbPanel")?.scrollIntoView({block: "start"}), 30); return; }
+  if (b.id === "fbOpen" || b.id === "fbCopy") { const it = fbItem(...fbSel.split("|")); if (!it.work.trim()) { fbMsg = "Write your work first."; rerender(); return; }
+    if (b.id === "fbOpen") fbOpenClaude(it); else { navigator.clipboard?.writeText(fbPrompt(it)).then(() => { fbMsg = "Copied. Paste it into a Claude chat."; rerender(); }, () => { fbMsg = "Copy was blocked by the browser."; rerender(); }); return; }
+    rerender(); return; }
+  if (b.id === "fbSubmit") { const it = fbItem(...fbSel.split("|")); if (it.work.trim().length < 15) { fbMsg = "Write your capstone first."; rerender(); return; }
+    D.sub = D.sub || {}; D.sub[it.k + ":" + it.id] = {at: new Date().toISOString(), len: it.work.trim().length}; fbMsg = "Submitted. Claude grades it within about 2 hours."; saveD(); rerender(); return; }
+  if (b.id === "fbSaveBtn") { const it = fbItem(...fbSel.split("|")), txt = $("#fbPaste").value; fbMsg = fbSave(it, txt) ? "Saved to your gradebook." : "Couldn't find the SCORES line. Paste Claude's whole reply, including the last line."; rerender(); return; }
+  if (b.id === "fbRun" && sample && !fbBusy) { const it = fbItem(...fbSel.split("|")); if (!it.work.trim()) { fbMsg = "Write your work first."; rerender(); return; }
+    fbBusy = true; fbMsg = "Claude is grading…"; rerender();
+    sample([{role: "user", content: fbPrompt(it)}], {cache: false}).then(r => { fbMsg = fbSave(it, r.text) ? "Graded and saved." : "Claude answered but without scores. Try again."; }, () => { fbMsg = "Grading didn't work just now. Try again in a minute."; }).finally(() => { fbBusy = false; rerender(); });
+    return; }
+  if (b.id === "ckEdit") { ckOpen = true; rerender(); return; }
+  if (b.id === "ckCancel") { ckOpen = false; rerender(); return; }
+  if (b.id === "ckClaude") { const c = D.wk[wkKey()] || {}; const p = `Act as my business mentor. I'm Erik, a beginner in Maine building an AI-assisted marketing service for local small businesses, while studying business, sales, money management and AI automation about ${(weekTarget() / 60).toFixed(1)} hours a week. Here is my weekly check-in. Be direct and specific: say what's working, the one thing most likely to stall me, and whether my commitments are the right ones (suggest better ones if not). Under 250 words.\n\nNumbers: ${statsText(weekStats(wkKey()))}\nWent well: ${c.wins || "-"}\nGot in the way: ${c.block || "-"}\nCommitments: ${(c.c || []).join("; ") || "-"}\nConfidence: ${c.conf || "-"}/10`;
+    window.open("https://claude.ai/new?q=" + encodeURIComponent(p), "_blank", "noopener"); return; }
   if (d.ahead) { window.__ahead = true; rerender(); return; }
   if (d.ddone) { if (D.ddone[d.ddone]) delete D.ddone[d.ddone]; else D.ddone[d.ddone] = today(); saveD(); rerender(); return; }
   if (d.cal) { if (d.cal === "0") { calMonth = today().slice(0, 7); calSel = today(); } else { const [y, m] = calMonth.split("-").map(Number), n = new Date(y, m - 1 + +d.cal, 1); calMonth = dk(n).slice(0, 7); } rerender(); return; }
@@ -557,6 +794,10 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("submit", e => {
   e.preventDefault();
+  if (e.target.id === "bizForm") { const n = +$("#bN").value; if (n > 0) { blog($("#bT").value, n, $("#bNote").value.trim()); rerender(); } return; }
+  if (e.target.id === "ckForm") { const k = wkKey(), c = [0, 1, 2].map(i => $("#ckC" + i).value.trim()).filter(Boolean);
+    D.wk[k] = {d: today(), wins: $("#ckW").value.trim().slice(0, 2000), block: $("#ckB").value.trim().slice(0, 2000), c, conf: Math.max(1, Math.min(10, +$("#ckConf").value || 0)), kept: D.wkKept?.[k] || {}, sum: weekStats(k)};
+    ckOpen = false; saveD(); rerender(); scrollTo(0, 0); return; }
   if (e.target.id === "evForm") { const t = $("#evT").value.trim(); if (!t) return; D.events.push({id: Date.now().toString(36), date: calSel, t}); saveD(); rerender(); }
   if (e.target.id === "noteForm") {
     const t = $("#nT").value.trim(), b = $("#nB").value, k = $("#nK").value, u = new Date().toISOString();
@@ -568,6 +809,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
+  if (t.dataset.capw) { D.capWork[t.dataset.capw] = t.value.slice(0, 30000); saveD(); return; }
   if (t.id === "noteQ") { noteQ = t.value; rerender(); }
   else if (t.id === "toolQ") { toolQ = t.value; rerender(); }
 });
@@ -577,6 +819,10 @@ document.addEventListener("change", e => {
   else if (d.w) { D.set.w[d.w] = Math.max(0, Math.min(100, +t.value || 0)); saveD(); rerender(); }
   else if (d.pause) { D.set.paused[d.pause] = t.checked; saveD(); rerender(); }
   else if (t.id === "remT" && /^\d\d:\d\d$/.test(t.value)) { D.set.remT = t.value; saveD(); }
+  else if (t.id === "focusSel") { D.set.focus = t.value; saveD(); rerender(); }
+  else if (t.id === "actOn") { D.set.act = t.checked ? "on" : "off"; saveD(); rerender(); }
+  else if (d.tgt) { bz().tgt[d.tgt] = Math.max(0, Math.min(500, +t.value || 0)); saveD(); rerender(); }
+  else if (d.kept) { const k = wkKey(); D.wkKept = D.wkKept || {}; (D.wkKept[k] ||= {})[d.kept] = t.checked; if (D.wk[k]) D.wk[k].kept = D.wkKept[k]; saveD(); }
 });
 $("#menuBtn").onclick = () => $("#rail").classList.toggle("open");
 
