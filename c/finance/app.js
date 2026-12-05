@@ -113,7 +113,7 @@ function vDiag() {
   const answered = D.filter((_, i) => a[i] !== undefined).length;
   const qHTML = D.map((q, i) => {
     const pick = a[i] === undefined ? -1 : +a[i];
-    return `<div class="q"><p>${i + 1}. ${q.q}</p>${q.o.map((o, k) => {
+    return `<div class="q"><p>${i + 1}. ${q.q}</p>${[...q.o, "I don't know"].map((o, k) => {
       const cls = fin ? (k === q.a ? "right" : k === pick ? "wrong" : "") : (k === pick ? "right" : "");
       return `<button class="opt ${cls}" data-dq="${i}|${k}" ${fin?"disabled":""} aria-pressed="${k===pick}">${o}</button>`;}).join("")}
       ${fin?`<div class="why">${pick===q.a?"Correct.":"Not quite."} Taught in <a href="#${slug(q.lesson)}">${esc(label(q.lesson))}</a>.</div>`:""}</div>`;

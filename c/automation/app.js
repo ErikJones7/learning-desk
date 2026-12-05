@@ -118,7 +118,7 @@ function vDiag() {
   const answered = Object.keys(S.diag).length, total = C.diagnostic.length;
   const qs = C.diagnostic.map((d, i) => {
     const a = S.diag[i], has = a !== undefined;
-    return `<div class="q"><p class="kicker" style="font-weight:400">${i+1} of ${total} · ${d.area}</p><p>${d.q}</p>${d.o.map((o, k) => `<button class="opt ${has&&k===d.a?"right":""} ${has&&k===a&&a!==d.a?"wrong":""}" data-dq="${i}" data-k="${k}" ${has?"disabled":""}>${o}</button>`).join("")}${has?`<div class="why">${d.why} <a href="#${slug(d.l)}">Lesson ${d.l}</a></div>`:""}</div>`;
+    return `<div class="q"><p class="kicker" style="font-weight:400">${i+1} of ${total} · ${d.area}</p><p>${d.q}</p>${[...d.o, "I don't know"].map((o, k) => `<button class="opt ${has&&k===d.a?"right":""} ${has&&k===a&&a!==d.a?"wrong":""}" data-dq="${i}" data-k="${k}" ${has?"disabled":""}>${o}</button>`).join("")}${has?`<div class="why">${d.why} <a href="#${slug(d.l)}">Lesson ${d.l}</a></div>`:""}</div>`;
   }).join("");
   let res = "";
   if (diagDone()) {
