@@ -628,9 +628,13 @@ function fbSave(it, text) {
 }
 function FBA() { const a = {...(GRADES.items || {})}; for (const [k, v] of Object.entries(D.fb || {})) if (!a[k] || (v.d || "") >= (a[k].d || "")) a[k] = v; return a; }
 const autoOn = () => !!window.DESK_APP && !sample;
+// submissions waiting for Claude: exercises are submitted inside the lesson (courses/<k>.sub), capstones here (dash/main sub)
+const subOf = (k, id) => (CT[k]?.levels || []).some(L => L.id === id) ? D.sub?.[k + ":" + id] : S(k).sub?.[id];
+const pending = (k, id) => { const s = subOf(k, id), g = FBA()[k + ":" + id]; return !!s && (!g || !g.sub || g.sub < s.at); };
 function fbCell(k, id, has) {
   const f = FBA()[k + ":" + id];
   if (f) return `<button class="sm" data-fbsel="${k}|${id}" title="See Claude's feedback">${f.tot}/20${f.pass ? "" : " ⚠"}</button>`;
+  if (pending(k, id)) return `<span class="note">Grading…</span>`;
   return has && String(has).trim() ? `<button class="sm" data-fbsel="${k}|${id}">Grade</button>` : "–";
 }
 function vFeedback() {
@@ -639,19 +643,20 @@ function vFeedback() {
   const caps = KEYS.flatMap(k => { const Ls = CT[k]?.levels || [], nx = Ls.find(L => !FBA()[k + ":" + L.id]?.pass);
     return Ls.filter(L => L === nx || FBA()[k + ":" + L.id] || (D.capWork?.[k + ":" + L.id] || "").trim()).map(L => ({k, id: L.id})); });
   const it = fbSel && fbItem(...fbSel.split("|")), f = it && FBA()[it.k + ":" + it.id];
-  const list = arr => arr.map(x => { const i = fbItem(x.k, x.id), g = FBA()[x.k + ":" + x.id]; return `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(i.title)}</b><div class="note">${esc(CM[x.k].short)} · ${g ? `Claude: ${g.tot}/20 ${g.pass ? "pass" : "revise"} · ${fmt(g.d)}${g.len !== i.work.length ? (autoOn() ? " · changed, regraded tonight" : " · changed since") : ""}` : i.work.trim() ? (autoOn() ? "Claude grades it tonight" : "Not graded yet") : "Nothing written yet"}</div></div><button class="sm${fbSel === x.k + "|" + x.id ? " pri" : ""}" data-fbsel="${x.k}|${x.id}">${g ? "Open" : "Get feedback"}</button></div>`; }).join("");
+  const list = arr => arr.map(x => { const i = fbItem(x.k, x.id), g = FBA()[x.k + ":" + x.id]; return `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(i.title)}</b><div class="note">${esc(CM[x.k].short)} · ${g ? `Claude: ${g.tot}/20 ${g.pass ? "pass" : "revise"} · ${fmt(g.d)}${pending(x.k, x.id) ? " · resubmitted, regrading" : g.len !== i.work.trim().length && g.len !== i.work.length ? " · changed since, submit again for a new grade" : ""}` : pending(x.k, x.id) ? "Submitted, Claude is grading it (about 2 hours)" : i.work.trim() ? "Not submitted yet" : "Nothing written yet"}</div></div><button class="sm${fbSel === x.k + "|" + x.id ? " pri" : ""}" data-fbsel="${x.k}|${x.id}">${g ? "Open" : "Get feedback"}</button></div>`; }).join("");
   const panel = it ? `<section class="card" id="fbPanel" ${col(it.k)} aria-labelledby="fbH"><span class="chip" ${col(it.k)}>${esc(CM[it.k].name)}</span><h2 id="fbH" style="margin:8px 0 4px">${esc(it.title)}</h2>
    <p class="note"><b>Task:</b> ${esc(it.task)}</p>
    ${it.cap ? `<label class="fields">Your capstone (paste or write it here; it saves as you type)<textarea id="capW" data-capw="${it.k}:${it.id}" rows="10">${esc(it.work)}</textarea></label>`
      : `<p class="note" style="margin-bottom:4px"><b>Your work</b> (from the lesson's exercise box)</p><div class="card paper" style="white-space:pre-wrap;max-height:260px;overflow:auto">${esc(it.work) || "<i>Nothing written yet.</i>"}</div><button class="sm" data-go="${it.k}|${lslug(it.id)}">Edit in the lesson</button>`}
    <details style="margin-top:10px"><summary>Rubric</summary><div class="scroll"><table><tr><th>Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>${RUB(it.k).map(c => `<tr><td><b>${esc(c.n)}</b><br><span class="note">${esc(c.d)}</span></td>${c.l.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></details>
+   ${autoOn() ? `<div class="row" style="margin-top:12px;align-items:center"><button class="pri" id="fbSubmit" ${!it.cap ? "hidden" : ""}>${subOf(it.k, it.id) ? "Resubmit for grading" : "Submit for grading"}</button>${!it.cap ? `<span class="note">Submit exercises from the lesson, under your answer.</span>` : ""}<span class="note">${pending(it.k, it.id) ? "Submitted " + fmt(subOf(it.k, it.id).at.slice(0, 10)) + ". Claude is grading it." : ""}</span></div><details style="margin-top:10px"><summary>Or grade it now in the Claude app</summary>` : ""}
    <div class="row" style="margin-top:12px">${sample ? `<button class="pri" id="fbRun" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Grading…" : "Grade it now"}</button>` : `<button class="pri" id="fbOpen">Open in Claude to grade</button>`}<button class="sm" id="fbCopy">Copy grading request</button></div>
    ${sample ? "" : `<p class="note">Claude opens with your work and the rubric ready (it uses your Claude usage). When Claude answers, copy its whole reply and paste it below so your grade is saved.</p>
    <label class="fields">Paste Claude's reply<textarea id="fbPaste" rows="5" placeholder="It ends with a line that starts SCORES:"></textarea></label><button id="fbSaveBtn">Save grade</button>`}
-   <p class="note" role="status" id="fbMsg">${esc(fbMsg)}</p>
+   ${autoOn() ? "</details>" : ""}<p class="note" role="status" id="fbMsg">${esc(fbMsg)}</p>
    ${f ? `<h3>Claude's feedback · ${fmt(f.d)} · ${f.tot}/20 ${f.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`}</h3><p class="note">${Object.entries(f.scores).map(([c, v]) => `${esc(c)} ${v}`).join(" · ")}</p><div style="white-space:pre-wrap">${esc(f.text)}</div>` : ""}</section>` : "";
   return `<h1>Get feedback</h1><p class="lede">Self-grading is too easy on yourself. Send your real work to Claude, which grades it against the course rubric like a demanding mentor and tells you the three fixes that matter most. Your gradebook shows these grades apart from self-scores.</p>
-  ${autoOn() ? `<div class="card paper"><b>Automatic:</b> every night Claude grades any exercise or capstone you've written or changed, and the grade shows up here and in your gradebook by morning. Want it sooner? Open an item and use "Open in Claude to grade".</div>` : ""}
+  ${autoOn() ? `<div class="card paper"><b>How it works:</b> tap <b>Submit for grading</b> under a lesson exercise, or on a capstone here. Claude checks for submissions every 2 hours from 8 AM to midnight, grades them against the rubric, and the grade and feedback show up here and in your gradebook.</div>` : ""}
   ${panel}
   <h2>Capstones</h2><div class="list">${list(caps)}</div>
   <h2>Lesson exercises you've written</h2><div class="list">${list(ex) || `<div class="empty">Write in a lesson's exercise box and it shows up here.</div>`}</div>`;
@@ -756,6 +761,8 @@ document.addEventListener("click", e => {
   if (b.id === "fbOpen" || b.id === "fbCopy") { const it = fbItem(...fbSel.split("|")); if (!it.work.trim()) { fbMsg = "Write your work first."; rerender(); return; }
     if (b.id === "fbOpen") fbOpenClaude(it); else { navigator.clipboard?.writeText(fbPrompt(it)).then(() => { fbMsg = "Copied. Paste it into a Claude chat."; rerender(); }, () => { fbMsg = "Copy was blocked by the browser."; rerender(); }); return; }
     rerender(); return; }
+  if (b.id === "fbSubmit") { const it = fbItem(...fbSel.split("|")); if (it.work.trim().length < 15) { fbMsg = "Write your capstone first."; rerender(); return; }
+    D.sub = D.sub || {}; D.sub[it.k + ":" + it.id] = {at: new Date().toISOString(), len: it.work.trim().length}; fbMsg = "Submitted. Claude grades it within about 2 hours."; saveD(); rerender(); return; }
   if (b.id === "fbSaveBtn") { const it = fbItem(...fbSel.split("|")), txt = $("#fbPaste").value; fbMsg = fbSave(it, txt) ? "Saved to your gradebook." : "Couldn't find the SCORES line. Paste Claude's whole reply, including the last line."; rerender(); return; }
   if (b.id === "fbRun" && sample && !fbBusy) { const it = fbItem(...fbSel.split("|")); if (!it.work.trim()) { fbMsg = "Write your work first."; rerender(); return; }
     fbBusy = true; fbMsg = "Claude is grading…"; rerender();
