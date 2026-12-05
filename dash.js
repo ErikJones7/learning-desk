@@ -827,8 +827,9 @@ document.addEventListener("change", e => {
 /* menu: on phones it opens the menu over the page; on wider screens it hides or shows the left bar (remembered on this device) */
 const wideQ = matchMedia("(min-width: 861px)");
 const railBtn = () => { const b = $("#menuBtn"), off = document.documentElement.classList.contains("railoff");
-  if (wideQ.matches) { b.textContent = off ? "Show menu" : "Hide menu"; b.setAttribute("aria-expanded", String(!off)); b.setAttribute("aria-label", off ? "Show the side menu" : "Hide the side menu"); }
-  else { b.textContent = "Menu"; b.setAttribute("aria-label", "Open menu"); b.setAttribute("aria-expanded", String($("#rail").classList.contains("open"))); } };
+  if (!b.querySelector("svg")) b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+  if (wideQ.matches) { b.setAttribute("aria-expanded", String(!off)); b.setAttribute("aria-label", off ? "Show the side menu" : "Hide the side menu"); b.title = off ? "Show menu" : "Hide menu"; }
+  else { b.setAttribute("aria-label", "Open menu"); b.title = "Menu"; b.setAttribute("aria-expanded", String($("#rail").classList.contains("open"))); } };
 try { if (localStorage.getItem("desk-rail") === "off") document.documentElement.classList.add("railoff"); } catch (e) {}
 $("#menuBtn").setAttribute("aria-controls", "rail");
 $("#menuBtn").onclick = () => {

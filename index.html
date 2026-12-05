@@ -47,6 +47,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .wk .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
 .wk .bar i{display:block;height:100%;background:#fff;border-radius:4px}
 #menuBtn{display:none}
+.top #menuBtn{border:0;background:transparent;padding:8px;min-width:44px;min-height:44px;line-height:0;border-radius:8px;color:#fff}
+@media(hover:hover){.top #menuBtn:hover{background:rgba(255,255,255,.12)}}
+.top #menuBtn svg{display:block;margin:auto}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100% - 60px)}
 nav.rail{border-right:1px solid var(--line);padding:14px 12px 40px;background:var(--paper);overflow-y:auto;position:sticky;top:60px;height:calc(100vh - 60px)}
 .rail h4{font:600 13px Inter,sans-serif;color:var(--mut);margin:16px 8px 6px}
@@ -176,8 +179,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .tform input{flex:1}
 @media(prefers-reduced-motion:no-preference){.blk.first{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-@media(min-width:861px){#menuBtn{display:inline-block}html.railoff .shell{grid-template-columns:minmax(0,1fr)}html.railoff nav.rail{display:none}}
-@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav.rail{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;height:auto;z-index:25}nav.rail.open{display:block}#menuBtn{display:inline-block}.wk{display:none}}
+@media(min-width:861px){#menuBtn{display:inline-flex;align-items:center;justify-content:center}html.railoff .shell{grid-template-columns:minmax(0,1fr)}html.railoff nav.rail{display:none}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav.rail{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;height:auto;z-index:25}nav.rail.open{display:block}#menuBtn{display:inline-flex;align-items:center;justify-content:center}.wk{display:none}}
 @media(max-width:600px){.top .brand{font-size:16px}.top button{padding:6px 10px;font-size:14px}.blk{grid-template-columns:62px 5px minmax(0,1fr)}.blk>button,.blk>.act{grid-column:3}.blk .m{font-size:24px}.blk.first .m{font-size:30px}.cal button.d{min-height:58px;padding:4px}.cal .ev{display:none}.mrow{grid-template-columns:44px minmax(0,1fr)}.mrow .steps{grid-column:2}table{font-size:13px}}
 
 /* phone: bottom tab bar, one top bar, sheets above the tab bar */

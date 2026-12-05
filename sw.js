@@ -2,7 +2,7 @@
    App files: served from the cache first, refreshed when a new version is published.
    Install fetches with cache: reload so the browser's HTTP cache (GitHub Pages: 10 min) can't hand over old files.
    Google Fonts: cached the first time they load. Supabase (sync) is never cached. */
-const VERSION = "81f01b1025d0";
+const VERSION = "1321fda0debd";
 const FILES = ["./", "c/automation/app.js", "c/automation/content.js", "c/automation/embed.js", "c/automation/index.html", "c/automation/mobile.js", "c/automation/panels.js", "c/automation/viz.js", "c/business/app.js", "c/business/content.js", "c/business/embed.js", "c/business/index.html", "c/business/mobile.js", "c/business/panels.js", "c/business/viz.js", "c/finance/app.js", "c/finance/content.js", "c/finance/embed.js", "c/finance/index.html", "c/finance/mobile.js", "c/finance/panels.js", "c/finance/viz.js", "c/sales/app.js", "c/sales/content.js", "c/sales/embed.js", "c/sales/index.html", "c/sales/mobile.js", "c/sales/panels.js", "c/sales/viz.js", "config.js", "dash.js", "desk-app.js", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "meta.js", "mobile.js", "panels.js", "supabase.js", "viz.js"];
 const CACHE = "desk-" + VERSION, FONTS = "desk-fonts";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"})))).then(() => self.skipWaiting())); });
