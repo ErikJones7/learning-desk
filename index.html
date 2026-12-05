@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Learning Desk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Learning Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a quiet personal planner: tells Erik what to do next, then gets out of the way
+   IDEA a paper day planner with four coloured tabs, one per course
+   PICTURE today's timetable: large hanging minutes, each block a lesson, review or deadline in its course colour
+   COLOUR paper white and graphite ink, planner red #d6401f for due and overdue; course tabs keep their own colours
+   TYPE Inter Tight 700 for titles and figures, Inter for text
+   LAYOUT graphite top bar; left rail of views and course tabs; content column; courses open full-size in place */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141311);--ink:light-dark(#1f1d1a,#eeebe5);--mut:light-dark(#5f5a52,#a8a196);--line:light-dark(#e3ded5,#2d2a26);--paper:light-dark(#f7f5f0,#1b1a17);--paper2:light-dark(#efebe3,#24221e);--card:light-dark(#ffffff,#1b1a17);--red:light-dark(#d6401f,#ff7a59);--ok:light-dark(#2f7a3b,#7fd08b);--g:#1f1d1a;--g2:light-dark(#1f1d1a,#eeebe5);--lime:var(--paper2);--lime2:var(--paper);--coral:#d6401f;--onred:light-dark(#fff,#1a0b06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:30px 0 10px}
+h3{font-size:17px;margin:16px 0 6px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm{min-height:36px;padding:5px 12px;font-size:14px}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.top{position:sticky;top:0;z-index:20;background:#1f1d1a;color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(2vw,16px);min-height:60px}
+.top .brand{font:700 19px "Inter Tight",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.top button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.top button:hover{border-color:#fff}
+.wk{flex:1;display:flex;align-items:center;gap:10px;max-width:380px;margin-left:auto;font-size:14px;white-space:nowrap}
+.wk .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.wk .bar i{display:block;height:100%;background:#fff;border-radius:4px}
+#menuBtn{display:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100% - 60px)}
+nav.rail{border-right:1px solid var(--line);padding:14px 12px 40px;background:var(--paper);overflow-y:auto;position:sticky;top:60px;height:calc(100vh - 60px)}
+.rail h4{font:600 13px Inter,sans-serif;color:var(--mut);margin:16px 8px 6px}
+.rail a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;text-decoration:none;font-size:15px;min-height:40px}
+.rail a:hover{background:var(--paper2)}
+.rail a.on{background:var(--ink);color:var(--bg)}
+.rail .tag{margin-left:auto;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rail a.on .tag{color:inherit;opacity:.8}
+.rail .due{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;font-weight:600}
+.tab{width:12px;height:22px;border-radius:3px;flex:none;background:var(--c)}
+.rail .cbar{display:block;height:4px;border-radius:2px;background:var(--line);margin:-2px 8px 6px 30px;overflow:hidden}
+.rail .cbar i{display:block;height:100%;background:var(--c)}
+main{padding:26px clamp(16px,4vw,48px) 90px;max-width:1240px;width:100%}
+main.full{padding:0;max-width:none}
+#frames{display:none}
+html.incourse,html.incourse body{overflow:hidden}
+#frames.on{display:block}
+#frames iframe{display:none;width:100%;height:calc(100vh - 60px);border:0;background:var(--bg)}
+#frames iframe.on{display:block}
+.lede{color:var(--mut);font-size:17px;margin:0 0 18px;max-width:70ch}
+.note{font-size:14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.card.paper{background:var(--paper);border-color:transparent}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--mut)}
+.chip::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c,var(--mut))}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--paper2);font-weight:600;white-space:nowrap}
+.pill.red{background:var(--red);color:#fff}
+.pill.ok{background:var(--ok);color:var(--bg)}
+.pill.guess{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+/* today timetable */
+.tt{display:grid;gap:0;margin:8px 0 0}
+.blk{display:grid;grid-template-columns:86px 6px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.blk .m{font:700 30px "Inter Tight",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.blk .m small{font:500 13px Inter,sans-serif;color:var(--mut);display:block;margin-top:2px}
+.blk .rule{align-self:stretch;border-radius:3px;background:var(--c,var(--ink))}
+.blk .t{font-weight:600;font-size:17px;line-height:1.3}
+.blk .s{font-size:14px;color:var(--mut);margin-top:2px}
+.blk.first{background:var(--paper);border-radius:14px;padding:18px 16px 18px 0;border:0;margin-bottom:6px}
+.blk.first .m{font-size:42px}
+.blk.first .t{font-size:21px;font-family:"Inter Tight",sans-serif}
+.blk.red .rule{background:var(--red)}
+.meter{height:10px;border-radius:5px;background:var(--paper2);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.big{font:700 clamp(34px,4vw,46px) "Inter Tight",sans-serif;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;font-size:15px}
+.proof b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.proof .bad{color:var(--red)}
+.proof .good{color:var(--ok)}
+.list{display:grid;gap:0}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.date{font:600 15px "Inter Tight",sans-serif;white-space:nowrap;min-width:64px}
+.date.red{color:var(--red)}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--paper);border-radius:12px;padding:10px;min-height:180px}
+.day.today{outline:2px solid var(--ink)}
+.day h3,.day .dh{margin:0 0 2px;font-size:15px}
+.h3{font-size:17px;margin:16px 0 6px}
+.day .cap{font-size:12px;color:var(--mut);margin-bottom:8px}
+.wi{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c,var(--ink));background:var(--card);border-radius:6px;padding:6px 8px;margin:0 0 6px;font-size:13px;font-weight:500;min-height:0;line-height:1.3}
+.wi b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .h{font-size:12px;color:var(--mut);padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:600}
+.cal button.d{all:unset;box-sizing:border-box;cursor:pointer;min-height:92px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;font-size:12px;overflow:hidden}
+.cal button.d:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.cal .d.out{color:var(--mut);background:var(--paper)}
+.cal .d.sel{background:var(--paper2)}
+.cal .d .n{font:600 14px "Inter Tight",sans-serif}
+.cal .d.tod .n{background:var(--ink);color:var(--bg);border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
+.ev{border-radius:4px;padding:1px 5px;background:var(--paper2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.dl{background:var(--red);color:#fff}
+.ev.st{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* mastery */
+.mrow{display:grid;grid-template-columns:52px minmax(0,1fr) 210px;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.steps span{height:10px;border-radius:3px;background:var(--paper2)}
+.steps span.on{background:var(--c)}
+.stack i{display:block;height:100%}
+.stack{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--paper2);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+/* review */
+.q{margin:14px 0}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q .opt{text-align:left;font-weight:500}
+.q .opt.right{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.q .opt.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.why{font-size:15px;color:var(--mut);margin-top:6px}
+/* tools */
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tl a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;text-decoration:none;min-height:48px;font-weight:500}
+.tl a:hover{background:var(--paper)}
+.fields{display:grid;gap:4px;font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;color:var(--mut);text-align:center}
+/* docks: calculator and tutor (positions handled by panels.js) */
+.dock{position:fixed;right:16px;bottom:16px;z-index:30;width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.2);display:none}
+.dock.open{display:block}
+.dock header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1f1d1a;color:#fff;border-radius:16px 16px 0 0;font-weight:600}
+.dock header button{background:transparent;color:#fff;border:0;min-height:36px;padding:4px 10px}
+#calcDisp{font:700 30px "Inter Tight",sans-serif;text-align:right;padding:10px 14px 0;overflow-wrap:anywhere;min-height:48px}
+#calcExpr{width:calc(100% - 28px);margin:6px 14px;text-align:right}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 14px 14px}
+.keys button{padding:8px 0;min-height:44px}
+.keys .op{background:var(--paper2)}
+.keys .eq{background:var(--red);color:#fff;border-color:var(--red)}
+#calcHist{font-size:13px;color:var(--mut);padding:0 14px 12px;max-height:90px;overflow:auto}
+#tutorLog{height:320px;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.msg{padding:10px 12px;border-radius:12px;font-size:15px;white-space:pre-wrap}
+.msg.me{background:var(--paper2);justify-self:end;max-width:85%}
+.msg.ai{background:var(--paper);border:1px solid var(--line)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
+.sugg button{min-height:32px;padding:3px 10px;font-size:13px;font-weight:500}
+.tform{display:flex;gap:8px;padding:10px 14px 14px}
+.tform input{flex:1}
+@media(prefers-reduced-motion:no-preference){.blk.first{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav.rail{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;height:auto;z-index:25}nav.rail.open{display:block}#menuBtn{display:inline-block}.wk{display:none}}
+@media(max-width:600px){.top .brand{font-size:16px}.top button{padding:6px 10px;font-size:14px}.blk{grid-template-columns:62px 5px minmax(0,1fr)}.blk>button,.blk>.act{grid-column:3}.blk .m{font-size:24px}.blk.first .m{font-size:30px}.cal button.d{min-height:58px;padding:4px}.cal .ev{display:none}.mrow{grid-template-columns:44px minmax(0,1fr)}.mrow .steps{grid-column:2}table{font-size:13px}}
+
+/* phone: bottom tab bar, one top bar, sheets above the tab bar */
+.pill.red,.ev.dl,.rail .due,.tabbar .due,.q .opt.wrong,.keys .eq{color:var(--onred)}
+.tabbar{display:none}
+@media(min-width:861px){.phone-only{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.net{background:#fff3c4;color:#3d2c00;padding:10px max(2vw,16px);font-size:15px;border-bottom:1px solid #e6cf7a}
+.net[hidden]{display:none}
+.qs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+.qs button{text-align:left;display:grid;gap:2px;padding:12px 14px}
+.qs button small{font-weight:400;color:var(--mut);font-size:14px}
+.qs button.pri small{color:inherit;opacity:.85}
+.crs{display:grid;gap:12px}
+.crs .card{border-left:6px solid var(--c);margin:0}
+.offc{padding:28px max(4vw,16px)}
+@media(max-width:860px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ #calcBtn,#tutorBtn,#installBtn,.wide-only{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:35;background:#1f1d1a;padding:0 4px env(safe-area-inset-bottom);border-top:1px solid #3a3733}
+ .tabbar a,.tabbar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;color:#c9c3b8;font:600 13px Inter,sans-serif;position:relative;text-align:center;-webkit-tap-highlight-color:transparent}
+ .tabbar svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar svg{padding:2px 12px;width:48px;height:28px;border-radius:14px;box-sizing:border-box}
+ .tabbar [aria-current=page],.tabbar [aria-expanded=true]{color:#fff}
+ .tabbar [aria-current=page] svg,.tabbar [aria-expanded=true] svg{background:#4a463f;stroke-width:2.2}
+ .tabbar a:focus-visible,.tabbar button:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:10px}
+ .tabbar .due{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);border-radius:999px;font-size:12px;line-height:18px;min-width:18px;padding:0 5px}
+ body .dock{bottom:calc(72px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 140px)}
+ html.incourse .top,html.incourse .net{display:none}
+ #frames iframe{height:calc(100vh - 64px);height:calc(100dvh - 64px - env(safe-area-inset-bottom))}
+ nav.rail{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:24px}
+ main{padding-bottom:40px}
+}
+@media(max-width:600px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.wi{min-height:44px}.li{grid-template-columns:auto minmax(0,1fr)}.li>button,.li>.row{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button id="menuBtn" aria-label="Open menu">Menu</button>
+ <a class="brand" href="#today">Learning Desk</a>
+ <div class="wk" title="Study minutes this week against your weekly target"><span id="wkTxt">This week</span><div class="bar"><i id="wkBar" style="width:0"></i></div></div>
+ <button id="installBtn" hidden>Install as app</button>
+ <button id="calcBtn">Calculator</button>
+ <button id="tutorBtn">Ask tutor</button>
+</header>
+<div class="net" id="netNote" role="status" hidden></div>
+<div class="shell">
+ <nav class="rail" id="rail" aria-label="Dashboard"></nav>
+ <div>
+  <main id="main"><p>Loading your courses…</p></main>
+  <div id="frames"></div>
+ </div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main">
+ <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Today</a>
+ <a href="#review" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg>Review<span class="due" id="tbDue" hidden></span></a>
+ <a href="#courses" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H19"/></svg>Courses</a>
+ <button type="button" id="tbCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>Calculator</button>
+ <button type="button" id="tbTutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/><path d="M9 9h6M9 12h4"/></svg>Tutor</button>
+</nav>
+
+<section class="dock" id="calc" aria-label="Calculator">
+ <header><span>Calculator</span><button id="calcX" aria-label="Close calculator">Close</button></header>
+ <div id="calcDisp">0</div>
+ <input id="calcExpr" aria-label="Expression" placeholder="e.g. (800-224)*12" autocomplete="off">
+ <div class="keys" id="keys"></div>
+ <div id="calcHist"></div>
+</section>
+
+<section class="dock" id="tutor" aria-label="Tutor">
+ <header><span>Tutor for all four courses</span><button id="tutorX" aria-label="Close tutor">Close</button></header>
+ <div id="tutorLog"><div class="msg ai">Ask about any lesson, check an exercise, or ask what to study next. I can see which course and lesson you have open and what's due.</div></div>
+ <div class="sugg" id="sugg"><button data-s="What should I do in today's session, and why?">What should I do today?</button><button data-s="Quiz me with one question on the skill I'm weakest at right now.">Quiz my weakest skill</button><button data-s="Explain my next deadline and what I need ready for it.">Explain my next deadline</button></div>
+ <form class="tform" id="tutorForm"><input id="tutorIn" placeholder="Ask a question" aria-label="Ask the tutor a question" autocomplete="off"><button class="pri">Send</button></form>
+</section>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="desk-app.js"></script>
+<script src="viz.js"></script>
+<script src="meta.js"></script>
+<script src="dash.js"></script>
+<script src="panels.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>
