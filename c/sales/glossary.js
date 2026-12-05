@@ -927,13 +927,14 @@ window.GLOSSARY = [
 "Spending more than is in your checking account. Banks often charge a fee for it."
 ],
 [
-"deductible",
-"A business cost you can subtract from income before tax is figured, so it lowers your tax.",
+"tax deduction",
+"An amount you can subtract from income before tax is figured, like a business expense. It lowers your tax by the amount × your tax rate.",
 {
 "alias": [
 "deductible expense",
+"deductions",
 "deduction",
-"deductions"
+"is deductible"
 ]
 }
 ],
@@ -973,7 +974,7 @@ window.GLOSSARY = [
 "A safe, low estimate of monthly income to budget on, like your lowest month of the last six.",
 {
 "alias": [
-"baseline"
+"budget on a baseline"
 ]
 }
 ],
@@ -1124,9 +1125,10 @@ window.GLOSSARY = [
 "A band of income taxed at one rate. Only the income inside each band is taxed at that band's rate.",
 {
 "alias": [
-"brackets",
-"bracket"
-]
+"Brackets",
+"tax brackets"
+],
+"cs": true
 }
 ],
 [
@@ -1554,6 +1556,10 @@ window.GLOSSARY = [
 [
 "CFR",
 "Code of Federal Regulations: the official collection of US federal rules. \"16 CFR Part 465\" is the FTC's rule on reviews."
+],
+[
+"marketplace credit",
+"A federal tax credit that lowers the monthly cost of health insurance bought on HealthCare.gov (the Health Insurance Marketplace)."
 ]
 ];
 /* Tap glossary UI (appended to glossary.js by build_gloss.py; do not load on its own).
