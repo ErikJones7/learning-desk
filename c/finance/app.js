@@ -11,6 +11,9 @@ const today = () => new Date().toLocaleDateString("en-US", {month: "short", day:
 let S = {done:{}, quiz:{}, notes:{}, tools:{}, miles:{}, rubric:{}, hist:[], diag:{ans:{}, hab:{}}};
 try { const l = JSON.parse(localStorage.getItem("mmc-state") || "null"); if (l) S = Object.assign(S, l); } catch (e) {}
 let db = null, saveT = null, saveNote = "Saved on this device";
+// send any save still waiting when the page is left or hidden, so nothing typed in the last moment is lost
+const flushSave = () => { if (!saveT || !db) return; clearTimeout(saveT); saveT = null; try { db.doc("progress/main").set(JSON.parse(JSON.stringify(S))); } catch (e) {} };
+addEventListener("pagehide", flushSave); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(); });
 const save = () => {
   try { localStorage.setItem("mmc-state", JSON.stringify(S)); } catch (e) {}
   clearTimeout(saveT);

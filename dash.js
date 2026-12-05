@@ -206,12 +206,12 @@ function plan(days = 7) {
 
 /* ---------- views ---------- */
 let view = "today", calMonth = today().slice(0, 7), calSel = today(), revCur = null, noteQ = "", toolQ = "", editNote = null;
-const views = [["today","Today"],["courses","Courses"],["score","Scoreboard"],["checkin","Weekly check-in"],["feedback","Get feedback"],["week","Week plan"],["review","Review"],["calendar","Calendar"],["grades","Gradebook"],["mastery","Mastery"],["notes","Notes"],["tools","Tool library"],["settings","Settings"]];
+const views = [["today","Today"],["courses","Courses"],["score","Scoreboard"],["checkin","Weekly check-in"],["incomplete","Incomplete"],["feedback","Get feedback"],["week","Week plan"],["review","Review"],["calendar","Calendar"],["grades","Gradebook"],["mastery","Mastery"],["notes","Notes"],["tools","Tool library"],["settings","Settings"]];
 
 function rail() {
   const due = dueReviews().length;
   const a = (h, label, extra = "") => `<a href="#${h}" class="${view === h ? "on" : ""}">${label}${extra}</a>`;
-  $("#rail").innerHTML = a("today", "Today") + a("score", "Scoreboard") + a("checkin", "Weekly check-in", ckDue() ? `<span class="due">1</span>` : "") + a("week", "Week plan") + a("review", "Review", due ? `<span class="due">${due}</span>` : "") +
+  $("#rail").innerHTML = a("today", "Today") + a("incomplete", "Incomplete", incList().length ? `<span class="tag">${incList().length}</span>` : "") + a("score", "Scoreboard") + a("checkin", "Weekly check-in", ckDue() ? `<span class="due">1</span>` : "") + a("week", "Week plan") + a("review", "Review", due ? `<span class="due">${due}</span>` : "") +
     `<h4>Courses</h4>` + M.map(c => `<a href="#course-${c.key}" class="${view === "course-" + c.key ? "on" : ""}" ${col(c.key)}><span class="tab"></span>${esc(c.name)}<span class="tag">${Math.round(pctDone(c.key) * 100)}%</span></a><span class="cbar" ${col(c.key)}><i style="width:${pctDone(c.key) * 100}%"></i></span>`).join("") +
     `<h4>Records</h4>` + a("calendar", "Calendar") + a("grades", "Gradebook") + a("feedback", "Get feedback") + a("mastery", "Mastery") + a("notes", "Notes") +
     `<h4>Tools</h4>` + a("tools", "Tool library") + a("settings", "Settings") +
@@ -430,7 +430,8 @@ function vMastery() {
 function vNotes() {
   const items = [];
   for (const k of KEYS) {
-    for (const [id, txt] of Object.entries(S(k).notes || {})) if (String(txt).trim()) items.push({k, src: "Lesson " + id + " · " + ltitle(k, id), body: txt, go: lslug(id)});
+    for (const [id, n] of Object.entries(S(k).lnote || {}).sort((a, b) => (a[1]?.u || "") < (b[1]?.u || "") ? 1 : -1)) if (String(n?.t || "").trim()) items.push({k, src: "My note · Lesson " + id + " · " + ltitle(k, id), body: n.t, go: lslug(id)});
+    for (const [id, txt] of Object.entries(S(k).notes || {})) if (String(txt).trim()) items.push({k, src: "Exercise · Lesson " + id + " · " + ltitle(k, id), body: txt, go: lslug(id)});
     for (const [L, m] of Object.entries(S(k).miles || {})) if (m?.note?.trim()) items.push({k, src: "Milestone " + L, body: m.note, go: "capstones"});
   }
   const own = D.notes.slice().sort((a, b) => a.u < b.u ? 1 : -1);
@@ -530,6 +531,29 @@ function vScore() {
   <p class="note">Weekly targets live in <a href="#settings">Settings</a>.</p>`;
 }
 
+/* lessons started but not finished: opened, timed, or with any saved answer, and not yet passed */
+function incList() {
+  const out = [];
+  for (const k of KEYS) { const s = S(k);
+    for (const o of order(k)) { const id = o.id; if (!full(k, id) || isDone(k, id)) continue;
+      const qd = Object.keys(s.qd?.["quiz-" + id] || {}).length, nq = CT[k].lessons[id].quiz?.length || 0, q = s.quiz?.[id];
+      const pr = Object.values(s.prac?.[id] || {}).filter(r => r && r.v !== undefined).length, wr = Object.values(s.wr?.[id] || {}).filter(v => String(v).trim()).length;
+      const ex = (s.notes?.[id] || "").trim().length > 0, mins = Math.round((s.time?.[id] || 0) / 60), seen = s.seen?.[id];
+      if (!(seen || mins || qd || q || pr || wr || ex || Object.keys(s.pd?.[id] || {}).length)) continue;
+      const bits = [];
+      if (q) bits.push(`checkpoint ${q.score} of ${q.total}, below 75%`); else if (qd) bits.push(`checkpoint ${qd} of ${nq} answered`);
+      if (pr) bits.push(`${pr} practice item${pr > 1 ? "s" : ""} done`); if (wr) bits.push(`${wr} written answer${wr > 1 ? "s" : ""} saved`);
+      if (ex) bits.push(s.sub?.[id] ? "exercise submitted" : "exercise drafted, not submitted"); if (mins) bits.push(`${mins} min spent`);
+      out.push({k, id, bits, last: seen || ""});
+    } }
+  return out.sort((a, b) => a.last < b.last ? 1 : -1);
+}
+function vIncomplete() {
+  const L = incList();
+  return `<h1>Incomplete</h1><p class="lede">Lessons you've started but not finished, newest first. Everything you typed or picked is saved, so you pick up exactly where you stopped. A lesson is finished when you pass its checkpoint.</p>
+  <div class="list">${L.map(x => `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(x.id)} ${esc(ltitle(x.k, x.id))}</b><div class="note">${esc(CM[x.k].short)}${x.bits.length ? " · " + esc(x.bits.join(", ")) : " · opened"}${x.last ? " · started " + fmt(x.last) : ""}</div></div><button class="sm pri" data-go="${x.k}|${lslug(x.id)}">Continue</button></div>`).join("") || `<div class="empty">Nothing half-done. Lessons you open but don't finish show up here.</div>`}</div>`;
+}
+
 /* focus mode: one main course gets all new lessons until it has none left */
 const focusK = () => { const f = D.set.focus; if (!f || f === "all" || !CM[f] || D.set.paused[f]) return null; return order(f).some(o => full(f, o.id) && !isDone(f, o.id)) ? f : null; };
 function focusCard() {
@@ -564,16 +588,16 @@ function vCheckin() {
   const k = wkKey(), cur = D.wk?.[k], prevK = add(k, -7), prev = D.wk?.[prevK], s = weekStats(k);
   const past = Object.entries(D.wk || {}).sort((a, b) => a[0] < b[0] ? 1 : -1);
   const notes = MENTOR.notes || [];
-  const form = !cur || ckOpen;
+  const form = !cur || ckOpen, dr = !cur ? D.ckDraft?.[k] : null;
   return `<h1>Weekly check-in</h1><p class="lede">Ten minutes at the end of each week. Look at the numbers, name what got in the way, and commit to three things. Claude, as your mentor, reads it Sunday evening and replies here and in the Course Creation project.</p>
   <div class="card"><h2 class="h3" style="margin-top:0">Week of ${fmt(k)} so far</h2><p style="margin:0">${esc(statsText(s))}</p></div>
   ${prev?.c?.length ? `<div class="card"><h2 class="h3" style="margin-top:0">Last week you committed to</h2>${prev.c.map((c, i) => `<label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-kept="${i}" ${cur?.kept?.[i] || D.wkKept?.[k]?.[i] ? "checked" : ""} style="width:22px;height:22px"> ${esc(c)}</label>`).join("")}<p class="note">Tick the ones you kept. Honest beats impressive.</p></div>` : ""}
   ${form ? `<form id="ckForm" class="card"><h2 class="h3" style="margin-top:0">This week</h2>
-   <label class="fields">What went well?<textarea id="ckW" rows="3">${esc(cur?.wins || "")}</textarea></label>
-   <label class="fields">What got in the way, and what will you change?<textarea id="ckB" rows="3">${esc(cur?.block || "")}</textarea></label>
+   <label class="fields">What went well?<textarea id="ckW" rows="3">${esc(cur?.wins || dr?.wins || "")}</textarea></label>
+   <label class="fields">What got in the way, and what will you change?<textarea id="ckB" rows="3">${esc(cur?.block || dr?.block || "")}</textarea></label>
    <p class="note" style="margin-bottom:4px">Three commitments for next week. Make each one specific: what, when, and how many.</p>
-   ${[0, 1, 2].map(i => `<label class="fields"><span class="sr">Commitment ${i + 1}</span><input id="ckC${i}" maxlength="200" value="${esc(cur?.c?.[i] || "")}" placeholder="${["Send 15 outreach messages, 5 each Mon, Wed, Fri at 8 AM", "Finish lesson 1.4 on Tuesday evening", "Book 1 discovery call by Friday"][i]}"></label>`).join("")}
-   <label class="fields">How sure are you that you'll keep them? (1 to 10)<input id="ckConf" type="number" min="1" max="10" value="${esc(cur?.conf || 7)}" style="width:90px"></label>
+   ${[0, 1, 2].map(i => `<label class="fields"><span class="sr">Commitment ${i + 1}</span><input id="ckC${i}" maxlength="200" value="${esc(cur?.c?.[i] || dr?.c?.[i] || "")}" placeholder="${["Send 15 outreach messages, 5 each Mon, Wed, Fri at 8 AM", "Finish lesson 1.4 on Tuesday evening", "Book 1 discovery call by Friday"][i]}"></label>`).join("")}
+   <label class="fields">How sure are you that you'll keep them? (1 to 10)<input id="ckConf" type="number" min="1" max="10" value="${esc(cur?.conf || dr?.conf || 7)}" style="width:90px"></label>
    <p class="note">Below 7? Make the commitments smaller until you're sure. Small and kept beats big and missed.</p>
    <div class="row"><button class="pri">Save check-in</button>${cur ? `<button type="button" class="sm" id="ckCancel">Cancel</button>` : ""}</div></form>`
   : `<div class="card"><p style="margin-top:0"><b>Saved.</b> Your mentor reads it Sunday evening.</p><div class="row"><button class="sm" id="ckEdit">Edit</button><button class="sm" id="ckClaude">Talk it through with Claude now</button></div></div>`}
@@ -741,7 +765,7 @@ function route() {
     document.title = CM[k].name + " · Learning Desk";
   } else {
     document.title = "Learning Desk";
-    const fn = {today: vToday, courses: vCourses, score: vScore, checkin: vCheckin, feedback: vFeedback, week: vWeek, review: vReview, calendar: vCalendar, grades: vGrades, mastery: vMastery, notes: vNotes, tools: vTools, settings: vSettings}[view];
+    const fn = {today: vToday, courses: vCourses, score: vScore, checkin: vCheckin, incomplete: vIncomplete, feedback: vFeedback, week: vWeek, review: vReview, calendar: vCalendar, grades: vGrades, mastery: vMastery, notes: vNotes, tools: vTools, settings: vSettings}[view];
     $("#main").innerHTML = fn();
   }
   rail(); $("#rail").classList.remove("open");
@@ -801,7 +825,7 @@ document.addEventListener("submit", e => {
   if (e.target.id === "bizForm") { const n = +$("#bN").value; if (n > 0) { blog($("#bT").value, n, $("#bNote").value.trim()); rerender(); } return; }
   if (e.target.id === "ckForm") { const k = wkKey(), c = [0, 1, 2].map(i => $("#ckC" + i).value.trim()).filter(Boolean);
     D.wk[k] = {d: today(), wins: $("#ckW").value.trim().slice(0, 2000), block: $("#ckB").value.trim().slice(0, 2000), c, conf: Math.max(1, Math.min(10, +$("#ckConf").value || 0)), kept: D.wkKept?.[k] || {}, sum: weekStats(k)};
-    ckOpen = false; saveD(); rerender(); scrollTo(0, 0); return; }
+    if (D.ckDraft) delete D.ckDraft[k]; ckOpen = false; saveD(); rerender(); scrollTo(0, 0); return; }
   if (e.target.id === "evForm") { const t = $("#evT").value.trim(); if (!t) return; D.events.push({id: Date.now().toString(36), date: calSel, t}); saveD(); rerender(); }
   if (e.target.id === "noteForm") {
     const t = $("#nT").value.trim(), b = $("#nB").value, k = $("#nK").value, u = new Date().toISOString();
@@ -813,6 +837,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
+  if (/^ck(W|B|C[0-2]|Conf)$/.test(t.id) && !D.wk?.[wkKey()]) { const v = id => $("#" + id)?.value || ""; (D.ckDraft ||= {})[wkKey()] = {wins: v("ckW"), block: v("ckB"), c: [0, 1, 2].map(i => v("ckC" + i)), conf: +v("ckConf") || 7}; saveD(); return; }
   if (t.dataset.capw) { D.capWork[t.dataset.capw] = t.value.slice(0, 30000); saveD(); return; }
   if (t.id === "noteQ") { noteQ = t.value; rerender(); }
   else if (t.id === "toolQ") { toolQ = t.value; rerender(); }

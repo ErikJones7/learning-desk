@@ -18,7 +18,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.dock{border:2px solid CanvasText}.tab,.dot,.stn{forced-color-adjust:none}}`;
-  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  // no sideways scrolling and no zooming out past the page on phones (Erik, 2026-12-05); zooming in still works
+  const fit = `@media(max-width:860px){html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}}img,video,canvas{max-width:100%;height:auto}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}body{overflow-wrap:break-word}`;
+  const vp = document.querySelector('meta[name="viewport"]'); if (vp && !/minimum-scale/.test(vp.content)) vp.content += ", minimum-scale=1";
+  const st = document.createElement("style"); st.textContent = css + fit; document.head.appendChild(st);
 
   const $ = s => document.querySelector(s);
   const coarse = () => matchMedia("(pointer:coarse)").matches;

@@ -28,7 +28,7 @@ function itemHTML(id, it, i) {
   const head = `<p class="kicker">${i + 1}. ${tag}${it.t === "write" ? " · graded by Claude" : ""}</p><p class="pq">${it.q}</p>`;
   const fb = (ok, extra = "") => r.v === undefined ? "" : `<div class="why pfb ${ok ? "ok" : "no"}" role="status"><b>${ok ? "Right." : "Not yet."}</b> ${extra}</div>`;
   if (it.t === "num") {
-    return `<div class="pi" data-pi="${i}">${head}<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${it.unit === "$" ? "<span>$</span>" : ""}<input class="pnum" inputmode="decimal" aria-label="Your answer" style="max-width:180px" value="${esc(r.v ?? "")}">${it.unit === "%" ? "<span>%</span>" : it.unit && it.unit !== "$" ? `<span>${esc(it.unit)}</span>` : ""}<button data-pcheck>Check</button>${it.hint ? `<button data-phint class="sm">Hint</button>` : ""}</div>
+    return `<div class="pi" data-pi="${i}">${head}<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${it.unit === "$" ? "<span>$</span>" : ""}<input class="pnum" inputmode="decimal" aria-label="Your answer" style="max-width:180px" value="${esc(r.v ?? st()?.pd?.[id]?.[i] ?? "")}">${it.unit === "%" ? "<span>%</span>" : it.unit && it.unit !== "$" ? `<span>${esc(it.unit)}</span>` : ""}<button data-pcheck>Check</button>${it.hint ? `<button data-phint class="sm">Hint</button>` : ""}</div>
      ${it.hint ? `<p class="note phint" hidden>${it.hint}</p>` : ""}
      ${r.v === undefined ? "" : r.ok ? fb(true, `${fmtA(it)}. ${it.why}`) : fb(false, r.n >= 2 ? `The answer is ${fmtA(it)}. ${it.why}` : "Check your steps and try again." + (it.hint ? " Tap Hint if you're stuck." : ""))}</div>`;
   }
@@ -112,7 +112,63 @@ setInterval(() => {
 }, 15000);
 addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") persist(); });
 
-const scan = () => { document.querySelectorAll("#practice:not([data-done='1'])").forEach(fill); document.querySelectorAll("[data-lt]:empty").forEach(showTime); };
+/* Drafts (Erik, 2026-12-05: "save any answers that were not submitted"): checkpoint picks made before the quiz is finished
+   (S.qd[quizKey][n] = option) and number answers typed but not checked (S.pd[lesson][i]) are saved and put back when the
+   lesson opens again. A finished checkpoint clears its picks, so Retake starts clean. S.seen[lesson] = first day it was opened. */
+const QD = () => { const s = st(); return s ? (s.qd ||= {}) : {}; };
+let restoring = false;
+document.addEventListener("click", e => {
+  if (restoring) return;
+  const b = e.target.closest(".q .opt"), q = b?.closest(".q"); if (!q?.dataset.q || q.dataset.answered || !st()) return;
+  const [key, n] = q.dataset.q.split("|"); if (!key.startsWith("quiz-")) return;
+  (QD()[key] ||= {})[n] = +b.dataset.k;
+  const left = [...document.querySelectorAll(".q[data-q]")].filter(x => x.dataset.q.startsWith(key + "|") && !x.dataset.answered && x !== q).length;
+  if (!left) delete QD()[key];
+  persist();
+}, true);
+document.addEventListener("input", e => {
+  const t = e.target; if (!t.classList?.contains("pnum") || !st()) return;
+  const slot = t.closest("#practice"), box = t.closest(".pi"); if (!slot || !box) return;
+  const s = st(); ((s.pd ||= {})[slot.dataset.l] ||= {})[box.dataset.pi] = t.value; persist();
+}, true);
+function restoreDrafts() {
+  const s = st(); if (!s) return;
+  const id = curLesson(); if (id && !(s.seen ||= {})[id]) { const d = new Date(); s.seen[id] = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; persist(); }
+  if (!s.qd) return;
+  restoring = true;
+  try { for (const [key, picks] of Object.entries(s.qd)) for (const [n, k] of Object.entries(picks || {})) {
+    const q = [...document.querySelectorAll(".q[data-q]")].find(x => x.dataset.q === key + "|" + n);
+    if (q && !q.dataset.answered) q.querySelector(`.opt[data-k="${k}"]`)?.click();
+  } } finally { restoring = false; }
+}
+/* Lesson notes (Erik, 2026-12-05): a Note button on every lesson opens a note for that lesson. It saves as he types
+   (S.lnote[lesson] = {t, u}) and shows in the Learning Desk's Notes tab, tagged with the course and lesson. */
+const lnCss = document.createElement("style");
+lnCss.textContent = `#lnBtn{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18);background:var(--ink,#1f1d1a);color:var(--bg,#fff);border:0}
+#lnBtn[hidden]{display:none}
+#lnPanel{position:fixed;right:16px;bottom:72px;z-index:61;width:min(380px,calc(100vw - 32px));background:var(--card,#fff);color:var(--ink,#1f1d1a);border:1px solid var(--line,#ccd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px 14px}
+#lnPanel[hidden]{display:none}
+#lnPanel header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}
+#lnPanel textarea{width:100%;min-height:160px;box-sizing:border-box;font:inherit}
+@media(max-width:640px){#lnPanel{left:8px;right:8px;width:auto;bottom:8px}}`;
+document.head.appendChild(lnCss);
+const lnBtn = document.createElement("button"); lnBtn.id = "lnBtn"; lnBtn.type = "button"; lnBtn.hidden = true;
+lnBtn.setAttribute("aria-controls", "lnPanel"); lnBtn.setAttribute("aria-expanded", "false");
+lnBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Note`;
+const lnPanel = document.createElement("section"); lnPanel.id = "lnPanel"; lnPanel.hidden = true; lnPanel.setAttribute("role", "dialog"); lnPanel.setAttribute("aria-labelledby", "lnH");
+lnPanel.innerHTML = `<header><span id="lnH">Note</span><button type="button" id="lnX">Close</button></header><textarea id="lnT" placeholder="Your note for this lesson. It saves as you type."></textarea><p class="note" style="margin:6px 0 0"><span id="lnS" role="status"></span> Also in Notes in your Learning Desk menu.</p>`;
+document.body.append(lnBtn, lnPanel);
+let lnId = null, lnTimer = null;
+const lnOpen = open => { lnPanel.hidden = !open; lnBtn.setAttribute("aria-expanded", String(open)); if (open) { lnId = curLesson(); const s = st(); $("#lnH").textContent = "Note · Lesson " + lnId; $("#lnT").value = s?.lnote?.[lnId]?.t || ""; $("#lnS").textContent = ""; $("#lnT").focus(); } else lnBtn.focus(); };
+lnBtn.onclick = () => lnOpen(lnPanel.hidden);
+$("#lnX").onclick = () => lnOpen(false);
+lnPanel.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); lnOpen(false); } });
+$("#lnT").addEventListener("input", e => { const s = st(); if (!s || !lnId) return; (s.lnote ||= {})[lnId] = {t: e.target.value, u: new Date().toISOString()};
+  $("#lnS").textContent = "Saving…"; clearTimeout(lnTimer); lnTimer = setTimeout(() => { persist(); $("#lnS").textContent = "Saved."; }, 500); });
+const lnShow = () => { const id = curLesson(); lnBtn.hidden = !id; if (!id && !lnPanel.hidden) lnPanel.hidden = true; if (id && lnId && id !== lnId && !lnPanel.hidden) lnOpen(true); };
+
+let rT = null;
+const scan = () => { lnShow(); document.querySelectorAll("#practice:not([data-done='1'])").forEach(fill); document.querySelectorAll("[data-lt]:empty").forEach(showTime); clearTimeout(rT); rT = setTimeout(restoreDrafts, 60); };
 new MutationObserver(scan).observe(document.body, {childList: true, subtree: true});
 scan();
 })();
