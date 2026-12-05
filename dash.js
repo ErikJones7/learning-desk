@@ -824,7 +824,19 @@ document.addEventListener("change", e => {
   else if (d.tgt) { bz().tgt[d.tgt] = Math.max(0, Math.min(500, +t.value || 0)); saveD(); rerender(); }
   else if (d.kept) { const k = wkKey(); D.wkKept = D.wkKept || {}; (D.wkKept[k] ||= {})[d.kept] = t.checked; if (D.wk[k]) D.wk[k].kept = D.wkKept[k]; saveD(); }
 });
-$("#menuBtn").onclick = () => $("#rail").classList.toggle("open");
+/* menu: on phones it opens the menu over the page; on wider screens it hides or shows the left bar (remembered on this device) */
+const wideQ = matchMedia("(min-width: 861px)");
+const railBtn = () => { const b = $("#menuBtn"), off = document.documentElement.classList.contains("railoff");
+  if (wideQ.matches) { b.textContent = off ? "Show menu" : "Hide menu"; b.setAttribute("aria-expanded", String(!off)); b.setAttribute("aria-label", off ? "Show the side menu" : "Hide the side menu"); }
+  else { b.textContent = "Menu"; b.setAttribute("aria-label", "Open menu"); b.setAttribute("aria-expanded", String($("#rail").classList.contains("open"))); } };
+try { if (localStorage.getItem("desk-rail") === "off") document.documentElement.classList.add("railoff"); } catch (e) {}
+$("#menuBtn").setAttribute("aria-controls", "rail");
+$("#menuBtn").onclick = () => {
+  if (wideQ.matches) { const off = document.documentElement.classList.toggle("railoff"); try { localStorage.setItem("desk-rail", off ? "off" : "on"); } catch (e) {} }
+  else $("#rail").classList.toggle("open");
+  railBtn();
+};
+wideQ.addEventListener?.("change", railBtn); railBtn();
 
 /* ---------- bridge for course frames ---------- */
 addEventListener("message", async e => {
