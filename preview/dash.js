@@ -35,7 +35,8 @@ const REV_MIN = 2;                // minutes per review item
 const DEF = () => ({v:1, tq:{}, doneAt:{}, rev:{}, revLog:[], notes:[], events:[], ddone:{}, used:{}, recent:[], hist:[], last:null,
   biz:{log:[], tgt:{out:15, conv:3, call:1}}, act:{}, fb:{}, wk:{}, capWork:{},
   set:{days:[0,45,45,45,45,0,120], w:{business:30, sales:25, finance:25, automation:20}, paused:{}}});
-let D = DEF(), P = {}, MENTOR = {notes: []};
+let D = DEF(), P = {}, MENTOR = {notes: []}, GRADES = {items: {}};
+try { GRADES = JSON.parse(localStorage.getItem("desk-grades") || "null") || GRADES; } catch (e) {}
 try { MENTOR = JSON.parse(localStorage.getItem("desk-mentor") || "null") || MENTOR; } catch (e) {}
 try { const l = JSON.parse(localStorage.getItem("desk-state") || "null"); if (l) D = Object.assign(DEF(), l); } catch (e) {}
 try { P = JSON.parse(localStorage.getItem("desk-courses") || "{}") || {}; } catch (e) {}
@@ -94,6 +95,7 @@ async function loadRemote() {
       const [dash, ...cs] = await Promise.all([db.doc("dash/main").get(), ...KEYS.map(k => db.doc("courses/" + k).get())]);
       if (dash.exists) D = Object.assign(DEF(), pend["dash/main"] ? merge(dash.data(), D) : dash.data());
       KEYS.forEach((k, i) => { if (cs[i].exists) P[k] = pend["courses/" + k] && P[k] ? merge(cs[i].data(), P[k]) : cs[i].data(); });
+      try { const gr = await db.doc("grades/main").get(); if (gr.exists) { GRADES = gr.data() || GRADES; localStorage.setItem("desk-grades", JSON.stringify(GRADES)); } } catch (e) {}
       try { const mt = await db.doc("mentor/main").get(); if (mt.exists) { MENTOR = mt.data() || MENTOR; localStorage.setItem("desk-mentor", JSON.stringify(MENTOR)); } } catch (e) {}
       loaded = true; lastFail = false; cacheP();
       try { localStorage.setItem("desk-state", JSON.stringify(D)); } catch (e) {}
@@ -386,13 +388,13 @@ function vGrades() {
   const capPass = KEYS.reduce((a, k) => a + (CT[k]?.levels || []).filter(L => capRes(k, L).pass).length, 0);
   return `<h1>Gradebook</h1><p class="lede">Every checkpoint score, review result and capstone rubric score from all four courses. Checkpoints pass at 75%. Capstones pass at 15 of 20 with no criterion below 2.</p>
   <div class="grid2"><div class="card"><p class="note" style="margin:0">Checkpoint average</p><div class="big">${avg == null ? "–" : Math.round(avg * 100) + "%"}</div><p class="note">${all.length} checkpoints taken</p></div>
-  <div class="card"><p class="note" style="margin:0">Capstones passed</p><div class="big">${capPass}<span style="font-size:20px"> / ${KEYS.reduce((a, k) => a + (CT[k]?.levels.length || 0), 0)}</span></div><p class="note">${Object.keys(D.fb).length} pieces of work graded by Claude. <a href="#feedback">Get feedback</a></p></div></div>
+  <div class="card"><p class="note" style="margin:0">Capstones passed</p><div class="big">${capPass}<span style="font-size:20px"> / ${KEYS.reduce((a, k) => a + (CT[k]?.levels.length || 0), 0)}</span></div><p class="note">${Object.keys(FBA()).length} pieces of work graded by Claude. <a href="#feedback">Get feedback</a></p></div></div>
   ${KEYS.map(k => { const rows = order(k).filter(o => full(k, o.id)), L = CT[k]?.levels || [];
     return `<h2><span class="chip" ${col(k)} style="font-size:inherit;color:inherit">${esc(CM[k].name)}</span></h2><div class="scroll"><table><tr><th>Lesson</th><th class="num">Checkpoint</th><th class="num">Exercise (Claude)</th><th class="num">Reviews right</th><th class="num">Finished</th></tr>
     ${rows.map(o => { const q = S(k).quiz?.[o.id], lg = D.revLog.filter(r => r.k === k + ":" + o.id), ok = lg.filter(r => r.ok).length;
       return `<tr><td>${esc(o.id)} ${esc(ltitle(k, o.id))}</td><td class="num">${q ? `${q.score}/${q.total}${q.score / q.total >= .75 ? "" : ` <span class="pill red">Retake</span>`}` : "–"}</td><td class="num">${fbCell(k, o.id, S(k).notes?.[o.id])}</td><td class="num">${lg.length ? ok + "/" + lg.length : "–"}</td><td class="num">${D.doneAt[k + ":" + o.id] ? fmt(D.doneAt[k + ":" + o.id]) : "–"}</td></tr>`; }).join("")}</table></div>
     <div class="scroll"><table style="margin-top:10px"><tr><th>Capstone</th>${crit(k).map(c => `<th class="num">${esc(c)}</th>`).join("")}<th class="num">Self total</th><th class="num">Claude</th><th>Result</th><th>Real-world proof</th></tr>
-    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(S(k).rubric?.[Lv.id]?.[c] || "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td class="num">${fbCell(k, Lv.id, 1)}</td><td>${D.fb[k + ":" + Lv.id] ? (D.fb[k + ":" + Lv.id].pass ? `<span class="pill ok">Pass (Claude)</span>` : `<span class="pill red">Revise (Claude)</span>`) : r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
+    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(S(k).rubric?.[Lv.id]?.[c] || "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td class="num">${fbCell(k, Lv.id, 1)}</td><td>${FBA()[k + ":" + Lv.id] ? (FBA()[k + ":" + Lv.id].pass ? `<span class="pill ok">Pass (Claude)</span>` : `<span class="pill red">Revise (Claude)</span>`) : r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
 }
 /* Do the visuals help? Compare finished lessons with visuals against those without. */
 function vizCheck() {
@@ -457,7 +459,8 @@ function vSettings() {
   <div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label class="fields">${DOW[i]}<input type="number" min="0" max="600" step="5" data-day="${i}" value="${+D.set.days[i] || 0}"></label>`).join("")}</div>
   <p><b>${weekTarget()} minutes a week</b> (${(weekTarget() / 60).toFixed(1)} hours)</p></div>
   <div class="card"><h2 class="h3" style="margin-top:0">Main course (focus mode)</h2><p class="note">One course at a time gets you to the finish. New lessons come only from your main course, and the others keep their spaced reviews so you don't forget them. When the main course has no written lessons left, the plan goes back to all four.</p>
-  <label class="fields">Main course<select id="focusSel"><option value="all" ${D.set.focus === "all" ? "selected" : ""}>None: all four, balanced</option>${M.map(c => `<option value="${c.key}" ${D.set.focus === c.key ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label></div>
+  <label class="fields">Main course<select id="focusSel"><option value="all" ${D.set.focus === "all" ? "selected" : ""}>None: all four, balanced</option>${M.map(c => `<option value="${c.key}" ${D.set.focus === c.key ? "selected" : ""}>${esc(c.name)}${c.key === "business" ? " (suggested)" : ""}</option>`).join("")}</select></label>
+  <p class="note"><b>Suggested: Business Owner.</b> Its Level 1 is how you find and win your first clients, which feeds your scoreboard. Switch to Sales and Marketing next, once you're having conversations.</p></div>
   <div class="card"><h2 class="h3" style="margin-top:0">Business action first</h2><p class="note">Each study day starts with one real-world task for your business: 15 minutes, or 30 on long days. It comes out of your study time on purpose.</p>
   <label class="row" style="gap:8px"><input type="checkbox" id="actOn" ${D.set.act !== "off" ? "checked" : ""} style="width:22px;height:22px"> Put a business action first in my plan</label>
   <h3>Weekly targets</h3><div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${["out", "conv", "call"].map(t => `<label class="fields">${BT[t].n}<input type="number" min="0" max="500" data-tgt="${t}" value="${tgt(t)}"></label>`).join("")}</div></div>
@@ -623,18 +626,20 @@ function fbSave(it, text) {
   D.fb[it.k + ":" + it.id] = {d: today(), ...p, text: text.replace(/\n?SCORES?:[^\n]*\s*$/i, "").trim().slice(0, 4000), len: it.work.length};
   saveD(); return true;
 }
+function FBA() { const a = {...(GRADES.items || {})}; for (const [k, v] of Object.entries(D.fb || {})) if (!a[k] || (v.d || "") >= (a[k].d || "")) a[k] = v; return a; }
+const autoOn = () => !!window.DESK_APP && !sample;
 function fbCell(k, id, has) {
-  const f = D.fb[k + ":" + id];
+  const f = FBA()[k + ":" + id];
   if (f) return `<button class="sm" data-fbsel="${k}|${id}" title="See Claude's feedback">${f.tot}/20${f.pass ? "" : " ⚠"}</button>`;
   return has && String(has).trim() ? `<button class="sm" data-fbsel="${k}|${id}">Grade</button>` : "–";
 }
 function vFeedback() {
   const ex = KEYS.flatMap(k => order(k).filter(o => full(k, o.id) && (S(k).notes?.[o.id] || "").trim().length > 15).map(o => ({k, id: o.id})));
   // capstones: anything graded or written, plus the next level in each course
-  const caps = KEYS.flatMap(k => { const Ls = CT[k]?.levels || [], nx = Ls.find(L => !D.fb[k + ":" + L.id]?.pass);
-    return Ls.filter(L => L === nx || D.fb[k + ":" + L.id] || (D.capWork?.[k + ":" + L.id] || "").trim()).map(L => ({k, id: L.id})); });
-  const it = fbSel && fbItem(...fbSel.split("|")), f = it && D.fb[it.k + ":" + it.id];
-  const list = arr => arr.map(x => { const i = fbItem(x.k, x.id), g = D.fb[x.k + ":" + x.id]; return `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(i.title)}</b><div class="note">${esc(CM[x.k].short)} · ${g ? `Claude: ${g.tot}/20 ${g.pass ? "pass" : "revise"} · ${fmt(g.d)}${g.len !== i.work.length ? " · changed since" : ""}` : i.work.trim() ? "Not graded yet" : "Nothing written yet"}</div></div><button class="sm${fbSel === x.k + "|" + x.id ? " pri" : ""}" data-fbsel="${x.k}|${x.id}">${g ? "Open" : "Get feedback"}</button></div>`; }).join("");
+  const caps = KEYS.flatMap(k => { const Ls = CT[k]?.levels || [], nx = Ls.find(L => !FBA()[k + ":" + L.id]?.pass);
+    return Ls.filter(L => L === nx || FBA()[k + ":" + L.id] || (D.capWork?.[k + ":" + L.id] || "").trim()).map(L => ({k, id: L.id})); });
+  const it = fbSel && fbItem(...fbSel.split("|")), f = it && FBA()[it.k + ":" + it.id];
+  const list = arr => arr.map(x => { const i = fbItem(x.k, x.id), g = FBA()[x.k + ":" + x.id]; return `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(i.title)}</b><div class="note">${esc(CM[x.k].short)} · ${g ? `Claude: ${g.tot}/20 ${g.pass ? "pass" : "revise"} · ${fmt(g.d)}${g.len !== i.work.length ? (autoOn() ? " · changed, regraded tonight" : " · changed since") : ""}` : i.work.trim() ? (autoOn() ? "Claude grades it tonight" : "Not graded yet") : "Nothing written yet"}</div></div><button class="sm${fbSel === x.k + "|" + x.id ? " pri" : ""}" data-fbsel="${x.k}|${x.id}">${g ? "Open" : "Get feedback"}</button></div>`; }).join("");
   const panel = it ? `<section class="card" id="fbPanel" ${col(it.k)} aria-labelledby="fbH"><span class="chip" ${col(it.k)}>${esc(CM[it.k].name)}</span><h2 id="fbH" style="margin:8px 0 4px">${esc(it.title)}</h2>
    <p class="note"><b>Task:</b> ${esc(it.task)}</p>
    ${it.cap ? `<label class="fields">Your capstone (paste or write it here; it saves as you type)<textarea id="capW" data-capw="${it.k}:${it.id}" rows="10">${esc(it.work)}</textarea></label>`
@@ -646,6 +651,7 @@ function vFeedback() {
    <p class="note" role="status" id="fbMsg">${esc(fbMsg)}</p>
    ${f ? `<h3>Claude's feedback · ${fmt(f.d)} · ${f.tot}/20 ${f.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`}</h3><p class="note">${Object.entries(f.scores).map(([c, v]) => `${esc(c)} ${v}`).join(" · ")}</p><div style="white-space:pre-wrap">${esc(f.text)}</div>` : ""}</section>` : "";
   return `<h1>Get feedback</h1><p class="lede">Self-grading is too easy on yourself. Send your real work to Claude, which grades it against the course rubric like a demanding mentor and tells you the three fixes that matter most. Your gradebook shows these grades apart from self-scores.</p>
+  ${autoOn() ? `<div class="card paper"><b>Automatic:</b> every night Claude grades any exercise or capstone you've written or changed, and the grade shows up here and in your gradebook by morning. Want it sooner? Open an item and use "Open in Claude to grade".</div>` : ""}
   ${panel}
   <h2>Capstones</h2><div class="list">${list(caps)}</div>
   <h2>Lesson exercises you've written</h2><div class="list">${list(ex) || `<div class="empty">Write in a lesson's exercise box and it shows up here.</div>`}</div>`;
