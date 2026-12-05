@@ -8,7 +8,7 @@
   if (!inFrame) { window.__use = n => window.claude?.use?.(n); return; }
   document.documentElement.classList.add("embedded");
   const st = document.createElement("style");
-  st.textContent = ".embedded #calcBtn,.embedded #tutorBtn,.embedded #installBtn{display:none!important}.embedded .top{min-height:52px}@media(min-width:861px){.embedded .top .brand{display:none!important}}@media(max-width:860px){.embedded .top .brand{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}";
+  st.textContent = ".embedded #calcBtn,.embedded #tutorBtn,.embedded #installBtn{display:none!important}.embedded .top{min-height:52px}.embedded .top .brand{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:860px){.embedded .top .brand{font-size:16px}}";
   // on a phone the course bar is the only top bar: its menu button opens this course's lesson list
   document.addEventListener("DOMContentLoaded", () => { const m = document.getElementById("menuBtn"); if (m) { m.textContent = "Lessons"; m.removeAttribute("aria-label"); } });
   document.head.appendChild(st);
