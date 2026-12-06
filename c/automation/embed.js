@@ -7,6 +7,9 @@
   const inFrame = window.parent && window.parent !== window;
   if (!inFrame) { window.__use = n => window.claude?.use?.(n); return; }
   document.documentElement.classList.add("embedded");
+  // theme chosen in the desk's Settings (same-origin localStorage); updates live through the storage event
+  const th = () => { let t = ""; try { t = localStorage.getItem("desk-theme") || ""; } catch (e) {} const r = document.documentElement; (t === "light" || t === "dark") ? r.setAttribute("data-theme", t) : r.removeAttribute("data-theme"); };
+  th(); addEventListener("storage", e => { if (e.key === "desk-theme") th(); });
   const st = document.createElement("style");
   st.textContent = ".embedded #calcBtn,.embedded #tutorBtn,.embedded #installBtn{display:none!important}.embedded .top{min-height:52px}.embedded .top .brand{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:860px){.embedded .top .brand{font-size:16px}}";
   // on a phone the course bar is the only top bar: its menu button opens this course's lesson list

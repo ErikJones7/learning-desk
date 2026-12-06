@@ -40,6 +40,16 @@ try { GRADES = JSON.parse(localStorage.getItem("desk-grades") || "null") || GRAD
 try { MENTOR = JSON.parse(localStorage.getItem("desk-mentor") || "null") || MENTOR; } catch (e) {}
 try { const l = JSON.parse(localStorage.getItem("desk-state") || "null"); if (l) D = Object.assign(DEF(), l); } catch (e) {}
 try { P = JSON.parse(localStorage.getItem("desk-courses") || "{}") || {}; } catch (e) {}
+/* light / dark / match device (Erik 2026-12-06). Courses run in same-origin iframes and read "desk-theme" through embed.js, so one setting covers everything. */
+const theme = () => D.set?.theme || (() => { try { return localStorage.getItem("desk-theme"); } catch (e) { return ""; } })() || "auto";
+function applyTheme() {
+  const t = theme(), v = t === "auto" ? null : t;
+  try { localStorage.setItem("desk-theme", t); } catch (e) {}
+  const set = el => { if (!el) return; v ? el.setAttribute("data-theme", v) : el.removeAttribute("data-theme"); };
+  set(document.documentElement);
+  document.querySelectorAll("iframe").forEach(f => { try { set(f.contentDocument?.documentElement); } catch (e) {} });
+}
+applyTheme();
 const CT = {}; // course content by key
 let db = null, sample = null, saveNote = "Saved on this device", where = {};
 let readyRes; const ready = new Promise(r => readyRes = r); setTimeout(() => readyRes(), 10000);
@@ -457,6 +467,8 @@ function vTools() {
 
 function vSettings() {
   return `<h1>Settings</h1><p class="lede">The plan is built from these. Change them any time and every view updates.</p>
+  <div class="card"><h2 class="h3" style="margin-top:0">Appearance</h2><p class="note">Light or dark for the whole desk and every course. Match device follows your phone's or computer's own setting.</p>
+  <div class="row" role="radiogroup" aria-label="Appearance">${[["light", "Light"], ["dark", "Dark"], ["auto", "Match device"]].map(([v, n]) => `<button type="button" class="sm${theme() === v ? " pri" : ""}" role="radio" aria-checked="${theme() === v}" data-theme-set="${v}">${n}</button>`).join("")}</div></div>
   <div class="card"><h2 class="h3" style="margin-top:0">Study minutes per day <span class="pill guess">Starting guess</span></h2><p class="note">Defaults split your 5 hours as 45 minutes Monday to Thursday and 2 hours Saturday.</p>
   <div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label class="fields">${DOW[i]}<input type="number" min="0" max="600" step="5" data-day="${i}" value="${+D.set.days[i] || 0}"></label>`).join("")}</div>
   <p><b>${weekTarget()} minutes a week</b> (${(weekTarget() / 60).toFixed(1)} hours)</p></div>
@@ -757,6 +769,7 @@ function openCourse(k, hash) {
   if (location.hash !== "#course-" + k) location.hash = "course-" + k; else route();
 }
 function route() {
+  applyTheme();
   const h = (location.hash || "#today").slice(1);
   view = views.some(v => v[0] === h) || (h.startsWith("course-") && CM[h.slice(7)]) ? h : "today";
   const isC = view.startsWith("course-");
@@ -791,6 +804,7 @@ document.addEventListener("click", e => {
   if (d.blog) { const [t, n] = d.blog.split("|"); blog(t, n); rerender(); const m = $("#saveNote"); if (m) m.textContent = "Logged " + BT[t].n.toLowerCase(); return; }
   if (d.bdel) { const e = bz().log.find(x => x.id === d.bdel); if (e) { e.x = 1; saveD(); rerender(); } return; }
   if (d.actdone) { const a = bizAction(); if (!D.act[d.actdone]) { D.act[d.actdone] = today(); blog(...a.log); } saveD(); rerender(); return; }
+  if (d.themeSet) { D.set.theme = d.themeSet; saveD(); applyTheme(); rerender(); return; }
   if (d.focus) { D.set.focus = d.focus; saveD(); rerender(); return; }
   if (d.mseen) { D.mseen = D.mseen || {}; D.mseen[d.mseen] = today(); saveD(); rerender(); return; }
   if (d.fbsel) { fbSel = d.fbsel; fbMsg = ""; if (location.hash !== "#feedback") location.hash = "feedback"; else rerender(); setTimeout(() => $("#fbPanel")?.scrollIntoView({block: "start"}), 30); return; }
