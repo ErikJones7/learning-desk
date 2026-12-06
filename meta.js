@@ -209,6 +209,30 @@ window.DASH_META = [
    [
     "aimoney",
     "AI money planner"
+   ],
+   [
+    "payme",
+    "Owner pay planner"
+   ],
+   [
+    "health",
+    "Health plan cost"
+   ],
+   [
+    "dispute",
+    "Dispute letter"
+   ],
+   [
+    "refi",
+    "Balance transfer vs loan"
+   ],
+   [
+    "review",
+    "Monthly review checklist"
+   ],
+   [
+    "protect",
+    "Identity protection plan"
    ]
   ],
   "crit": [
@@ -225,7 +249,9 @@ window.DASH_META = [
    "1.5",
    "1.6",
    "1.7",
-   "AI1"
+   "AI1",
+   "2.1",
+   "2.5"
   ]
  },
  {

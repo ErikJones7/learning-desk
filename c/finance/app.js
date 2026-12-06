@@ -56,7 +56,8 @@ function skimSet() {
 
 const TOOLS = [
  ["networth","Net worth tracker"],["audit","Spending audit"],["budget","Zero-based budget"],["efund","Emergency and sinking funds"],
- ["accounts","Account map"],["debt","Debt payoff"],["compound","Compound growth"],["tax","Tax set-aside planner"],["aimoney","AI money planner"]];
+ ["accounts","Account map"],["debt","Debt payoff"],["compound","Compound growth"],["tax","Tax set-aside planner"],["aimoney","AI money planner"],
+ ["payme","Owner pay planner"],["health","Health plan cost"],["dispute","Dispute letter"],["refi","Balance transfer vs loan"],["review","Monthly review checklist"],["protect","Identity protection plan"]];
 const BIZLINKS = [["Business course: financial statements (3.1)"],["Business course: profit vs cash (3.3)"],["Business course: 13-week cash forecast tool"],["Business course: three-statement model tool"]];
 
 function rail(active) {
@@ -326,10 +327,13 @@ function vDebt() {
 const TAX = {fedStd:16100, fed:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]], ssBase:184500, meStd:15700, meEx:5300, me:[[27400,.058],[64850,.0675],[Infinity,.0715]]};
 const brk = (ti, B) => { let t = 0, lo = 0; for (const [hi, r] of B) { if (ti > lo) t += (Math.min(ti, hi) - lo) * r; lo = hi; } return t; };
 function taxCalc(v) {
-  const seBase = Math.max(0, v.profit) * .9235, ss = Math.max(0, Math.min(seBase, TAX.ssBase - v.wages)) * .124, se = ss + seBase * .029, half = se / 2;
-  const agi = v.profit + v.wages - half, ti0 = Math.max(0, agi - TAX.fedStd), qbi = .2 * Math.min(Math.max(0, v.profit - half), ti0), fed = brk(ti0 - qbi, TAX.fed);
+  const wages = +v.wages || 0, ret = Math.max(0, +v.ret || 0);
+  const seBase = Math.max(0, v.profit) * .9235, ss = Math.max(0, Math.min(seBase, TAX.ssBase - wages)) * .124, se = seBase >= 400 ? ss + seBase * .029 : 0, half = se / 2;
+  // self-employed health insurance (Form 7206): income tax only, capped at profit after half SE tax and retirement contributions
+  const sehi = Math.min(Math.max(0, +v.sehi || 0), Math.max(0, v.profit - half - ret));
+  const agi = v.profit + wages - half - sehi - ret, ti0 = Math.max(0, agi - TAX.fedStd), qbi = .2 * Math.min(Math.max(0, v.profit - half - sehi - ret), ti0), fed = brk(ti0 - qbi, TAX.fed);
   const meti = Math.max(0, agi - TAX.meStd - TAX.meEx), me = brk(meti, TAX.me);
-  return {se, half, agi, qbi, fed, me, total: se + fed + me};
+  return {se, half, sehi, ret, agi, ti: ti0 - qbi, qbi, fed, me, total: se + fed + me};
 }
 function nextDue() {
   const n = new Date(), y = n.getFullYear(), ds = [[y,0,15],[y,3,15],[y,5,15],[y,8,15],[y+1,0,15]].map(([a,b,c]) => new Date(a,b,c));
@@ -337,14 +341,32 @@ function nextDue() {
 }
 const FT = {
  tax: {title:"Tax set-aside planner", lede:"2026 federal, self-employment, and Maine tax on your business profit, for a single filer (lesson 1.7). An estimate to plan with; confirm with a CPA or enrolled agent.",
-  f:[["profit","Expected 2026 business net profit ($)",30000],["wages","W-2 wages from a job, if any ($)",0],["wfed","Federal tax withheld from those wages ($)",0],["wme","Maine tax withheld from those wages ($)",0],["last","Last year's total federal tax, for safe harbor ($, 0 if none)",0]],
+  f:[["profit","Expected 2026 business net profit ($)",30000],["wages","W-2 wages from a job, if any ($)",0],["sehi","Health insurance premiums you paid, no employer plan available ($)",0],["ret","SEP-IRA or Solo 401(k) contribution ($)",0],["wfed","Federal tax withheld from those wages ($)",0],["wme","Maine tax withheld from those wages ($)",0],["last","Last year's total federal tax, for safe harbor ($, 0 if none)",0]],
   c:v => { const t = taxCalc(v), all = taxCalc({profit:0, wages:v.wages}), biz = t.total - all.total, fq = Math.max(0, t.se + t.fed - v.wfed) / 4, mq = Math.max(0, t.me - v.wme) / 4;
-   return {label:"Set aside from each business deposit", big:v.profit>0?pct(biz/v.profit):"–", rows:[["Self-employment tax",money(t.se)],["Federal income tax (after QBI " + money(t.qbi) + ")",money(t.fed)],["Maine income tax",money(t.me)],["Total 2026 tax",money(t.total)],["Extra tax caused by the business",money(biz)],["Federal quarterly payment",money(fq)],["Maine quarterly payment",money(mq)],["Federal safe-harbor quarterly",v.last>0?money(v.last/4):"Need last year's return"],["Next due date",nextDue()]],
-    note:"Assumes single filing status, standard deductions, no credits, and profit above zero. Ignores the 0.9% additional Medicare tax over $200,000. Round your set-aside up a few points for safety."}; }},
+   return {label:"Set aside from each business deposit", big:v.profit>0?pct(biz/v.profit):"–", rows:[["Self-employment tax",money(t.se)],["AGI (after half SE tax" + (t.sehi||t.ret?", health, retirement":"") + ")",money(t.agi)],["QBI deduction",money(t.qbi)],["Federal taxable income",money(t.ti)],["Federal income tax",money(t.fed)],["Maine income tax",money(t.me)],["Total 2026 tax",money(t.total)],["Extra tax caused by the business",money(biz)],["Federal quarterly payment",money(fq)],["Maine quarterly payment",money(mq)],["Federal safe-harbor quarterly",v.last>0?money(v.last/4):"Need last year's return"],["Next due date",nextDue()]],
+    note:"Health premiums and retirement contributions lower income tax only, never SE tax (lesson 2.5). Assumes single filing status, standard deductions, no credits, and profit above zero. Ignores the 0.9% additional Medicare tax over $200,000. Round your set-aside up a few points for safety."}; }},
  compound: {title:"Compound growth", lede:"What steady saving grows to, and how much of it is growth rather than your own deposits.",
   f:[["start","Starting amount ($)",1000],["add","Added each month ($)",250],["rate","Yearly return (%)",7],["yrs","Years",30],["inf","Inflation (%)",3]],
   c:v => { const r = v.rate / 1200, n = Math.round(v.yrs * 12); let b = v.start; for (let i = 0; i < n; i++) b = b * (1 + r) + v.add; const dep = v.start + v.add * n, real = b / (1 + v.inf / 100) ** v.yrs;
-   return {label:`Value after ${num(v.yrs,0)} years`, big:money(b), rows:[["Your deposits",money(dep)],["Growth",money(b - dep)],["In today's dollars",money(real)],["Rule of 72: doubles every",v.rate>0?num(72/v.rate,1)+" years":"–"]], note:"Use 22% to see what card debt 'earns' for the lender. Investing returns aren't guaranteed; Level 3 covers realistic assumptions from historical data."}; }}
+   return {label:`Value after ${num(v.yrs,0)} years`, big:money(b), rows:[["Your deposits",money(dep)],["Growth",money(b - dep)],["In today's dollars",money(real)],["Rule of 72: doubles every",v.rate>0?num(72/v.rate,1)+" years":"–"]], note:"Use 22% to see what card debt 'earns' for the lender. Investing returns aren't guaranteed; Level 3 covers realistic assumptions from historical data."}; }},
+ payme: {title:"Owner pay planner", lede:"Split real revenue into profit, owner pay, tax, and operating money, and set a steady paycheck from a slow month (lesson 2.1).",
+  f:[["dep","Average monthly deposits, last 3 months ($)",3200],["pass","Pass-through costs: materials, subcontractors ($/mo)",800],["low","Deposits in your slowest recent month ($)",2400],["lowpass","Pass-through costs in that month ($)",600],["opex","Actual operating costs per month ($)",496],["pP","Profit (%)",5],["oP","Owner pay (%)",50],["tP","Tax (%)",15]],
+  c:v => { const rr = v.dep - v.pass, rl = v.low - v.lowpass, xP = 100 - v.pP - v.oP - v.tP, opx = rr * xP / 100, pay = rl * v.oP / 100;
+   return {label:"Steady paycheck (from your slow month)", big:money(pay / 2) + " twice a month", bad: xP < 0 || opx < v.opex, rows:[["Real revenue, average month",money(rr)],["Profit " + num(v.pP,1) + "%",money(rr * v.pP / 100)],["Owner pay " + num(v.oP,1) + "%",money(rr * v.oP / 100)],["Tax " + num(v.tP,1) + "%",money(rr * v.tP / 100) + " a month, " + money(rr * v.tP / 100 * 12) + " a year"],["Operating " + num(xP,1) + "%",money(opx)],["Actual operating costs",money(v.opex)],["Operating room left",money(opx - v.opex)],["Buffer target (one month of pay)",money(pay)]],
+    note: xP < 0 ? "Your percentages add to more than 100%." : opx < v.opex ? "Costs don't fit in the operating share. Cut costs or raise prices before you cut your pay; move the % by 1 to 3 points a quarter." : "Check the tax share against the Tax set-aside planner and use the higher number. Profit First targets under $250,000: 5 / 50 / 15 / 30."}; }},
+ health: {title:"Health plan cost", lede:"Compare two plans by total yearly cost (premiums plus your share of care) in a quiet, typical, and bad year (lesson 2.2). Use real quotes from CoverME.gov.",
+  f:[["aP","Plan A premium after credit ($/mo)",310],["aD","Plan A deductible ($)",7500],["aC","Plan A coinsurance after deductible (%)",40],["aM","Plan A out-of-pocket maximum ($)",10600],["bP","Plan B premium after credit ($/mo)",420],["bD","Plan B deductible ($)",3000],["bC","Plan B coinsurance (%)",20],["bM","Plan B out-of-pocket maximum ($)",8000],["lo","Quiet-year medical bills ($)",500],["mid","Typical-year bills ($)",2500],["hi","Bad-year bills ($)",40000],["ef","Emergency fund today ($)",1200]],
+  c:v => { const care = (b, D, C, M) => Math.min(M, b <= D ? b : D + (b - D) * C / 100), A = b => v.aP * 12 + care(b, v.aD, v.aC, v.aM), B = b => v.bP * 12 + care(b, v.bD, v.bC, v.bM);
+   const d = [v.lo, v.mid, v.hi].map(b => A(b) - B(b)), cheaper = d.filter(x => x < 0).length >= 2 ? "A" : "B";
+   return {label:"Cheaper in most years", big:"Plan " + cheaper, rows:[["Quiet year: A / B",money(A(v.lo)) + " / " + money(B(v.lo))],["Typical year: A / B",money(A(v.mid)) + " / " + money(B(v.mid))],["Bad year: A / B",money(A(v.hi)) + " / " + money(B(v.hi))],["Premium difference per year",money(Math.abs(v.aP - v.bP) * 12)],["Plan A max vs emergency fund",money(v.aM - v.ef) + " short"],["Plan B max vs emergency fund",money(v.bM - v.ef) + " short"]],
+    note:"Ignores copays and drug costs. If you can't cover a plan's out-of-pocket maximum from savings, weigh the bad year more. Bronze plans are HSA-eligible from 2026 (up to $4,400 in 2026)."}; }},
+ refi: {title:"Balance transfer vs loan", lede:"Total cost of your current plan, a 0% balance transfer, and a consolidation loan, so you compare dollars, not rates (lesson 2.4).",
+  f:[["bal","Balance ($)",3200],["apr","Current APR (%)",24.99],["pay","Monthly payment you can afford ($)",296],["fee","Transfer fee (%)",3],["promo","0% promo length (months)",15],["after","APR after the promo (%)",24.99],["lapr","Loan APR (%)",11.99],["lterm","Loan term (months)",24],["lfee","Loan origination fee (%)",5]],
+  c:v => { const run = (b, aprAt, p) => { let m = 0, i = 0; while (b > 0.005 && m < 600) { m++; const x = b * aprAt(m) / 1200; b += x; i += x; b -= Math.min(p, b); } return {m, i, stuck: m >= 600}; };
+   const cur = run(v.bal, () => v.apr, v.pay), btBal = v.bal * (1 + v.fee / 100), bt = run(btBal, m => m <= v.promo ? 0 : v.after, v.pay), L = v.bal / (1 - v.lfee / 100), r = v.lapr / 1200, n = Math.max(1, Math.round(v.lterm)), lp = r ? L * r / (1 - (1 + r) ** -n) : L / n, lcost = lp * n - v.bal;
+   const opts = [["Keep paying", cur.stuck ? Infinity : cur.i],["Balance transfer", bt.stuck ? Infinity : btBal - v.bal + bt.i],["Loan", lcost]], best = opts.slice().sort((a, b) => a[1] - b[1])[0];
+   return {label:"Lowest total cost", big:best[0], rows:[["Keep paying: months / cost",cur.stuck ? "Never at this payment" : cur.m + " / " + money(cur.i)],["Transfer: months / cost",bt.stuck ? "Never" : bt.m + " / " + money(btBal - v.bal + bt.i)],["Transfer paid off inside promo?",bt.m <= v.promo ? "Yes" : "No: " + money(Math.max(0, btBal - v.pay * v.promo)) + " left at promo end"],["Loan: payment / months",money(lp, 2) + " / " + n],["Loan: total interest and fee",money(lcost)],["You'd borrow (to net the balance)",money(L)]],
+    note:"Applying is a hard inquiry: compare first, apply once. None of these works if the old card fills back up."}; }}
 };
 function fVals(id) { const st = S.tools[id] || {}; const v = {}; for (const [k,,d] of FT[id].f) v[k] = +(st[k] ?? d); return v; }
 function vFormTool(id) {
@@ -360,6 +382,13 @@ const FTVIZ = {
   const pts = []; const top = Math.max(100000, Math.ceil(v.profit * 1.5 / 50000) * 50000); for (let p = top / 40; p <= top + 1; p += top / 40) { const a = taxCalc({profit:p, wages:v.wages}); pts.push([p, (a.total - base.total) / p * 100]); }
   return VIZ.stack({title:"Where your profit goes", fmt:"$", rows:[{label:"", parts:[["Self-employment tax", t.se],["Federal income tax", Math.max(0, t.fed - base.fed)],["Maine income tax", Math.max(0, t.me - base.me)],["Yours after tax", v.profit - biz]]}]})
    + VIZ.line({title:"Set-aside rate at each profit level", sub:"Same rules and wages. The marker is your profit.", h:200, x:{t:"Profit", fmt:"$k", ticks:[1,2,3,4,5].map(k => k * top / 5)}, y:{fmt:"%", min:0}, series:[{n:"Tax as a share of profit", pts}], marks:[{x:v.profit, t:"You: " + pct(biz / v.profit, 1)}]}); },
+ payme: v => { const rr = v.dep - v.pass, xP = 100 - v.pP - v.oP - v.tP; if (!(rr > 0) || xP < 0) return "";
+  return VIZ.stack({title:"Where each month's real revenue goes", fmt:"$", rows:[{label:"", parts:[["Profit", rr * v.pP / 100],["Owner pay", rr * v.oP / 100],["Tax", rr * v.tP / 100],["Operating", rr * xP / 100]]}]}); },
+ health: v => { const care = (b, D, C, M) => Math.min(M, b <= D ? b : D + (b - D) * C / 100), pts = (P, D, C, M) => Array.from({length: 21}, (_, i) => { const b = i * Math.max(v.hi, v.aM * 2) / 20; return [b, P * 12 + care(b, D, C, M)]; });
+  return VIZ.line({title:"Total yearly cost by medical bills", sub:"Where the lines cross, the other plan becomes cheaper.", h:220, x:{t:"Medical bills", fmt:"$k"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Plan A", pts:pts(v.aP, v.aD, v.aC, v.aM)},{n:"Plan B", pts:pts(v.bP, v.bD, v.bC, v.bM)}]}); },
+ refi: v => { const bal = v.bal; if (!(bal > 0) || !(v.pay > 0)) return ""; const path = (b, aprAt) => { const a = [[0, b]]; for (let m = 1; m <= 60 && b > 0.005; m++) { b += b * aprAt(m) / 1200; b -= Math.min(v.pay, b); a.push([m, b]); } return a; };
+  const L = bal / (1 - v.lfee / 100), r = v.lapr / 1200, n = Math.max(1, Math.round(v.lterm)), lp = r ? L * r / (1 - (1 + r) ** -n) : L / n; let lb = L; const la = [[0, L]]; for (let m = 1; m <= Math.min(n, 60); m++) { lb = lb * (1 + r) - lp; la.push([m, Math.max(0, lb)]); }
+  return VIZ.line({title:"Balance owed by month", h:200, x:{t:"Month", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Keep paying", pts:path(bal, () => v.apr)},{n:"Transfer", pts:path(bal * (1 + v.fee / 100), m => m <= v.promo ? 0 : v.after)},{n:"Loan", pts:la}], marks:[{x:v.promo, t:"Promo ends"}]}); },
  compound: v => { const r = v.rate / 1200, n = Math.round(v.yrs * 12); if (!(n > 0) || n > 1200) return ""; let b = v.start; const a = [[0, b]], d = [[0, v.start]];
   for (let i = 1; i <= n; i++) { b = b * (1 + r) + v.add; if (i % 12 === 0 || i === n) { a.push([i / 12, b]); d.push([i / 12, v.start + v.add * i]); } }
   return VIZ.line({title:"Balance vs your own deposits", sub:"The gap between the lines is growth.", h:220, x:{t:"Year", fmt:"n1"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Balance", pts:a},{n:"Your deposits", pts:d}]}); }
@@ -404,7 +433,85 @@ ${v.rev}
 RULES
 - Business costs only from business accounts; personal costs only from personal.
 - Tax savings is never spent on anything but tax.
-- Every account FDIC or NCUA insured; no AI tool holds a password.`}
+- Every account FDIC or NCUA insured; no AI tool holds a password.`},
+ dispute: {title:"Dispute letter", lede:"A written dispute for a credit report error, in the format the CFPB recommends (lesson 2.3). Fill it in, print or paste it, and send it to the bureau and to the company that reported the item. Don't type full account numbers here; add them on paper.",
+  f:[["to","Send to (bureau or company, with dispute address)","Experian, P.O. Box 4500, Allen, TX 75013"],["me","Your name and mailing address","Your name\nStreet\nTown, ME 04___"],["item","Item in error (creditor and last 4 digits only)","Card B, account ending 1234, reported by Example Bank"],["wrong","What's wrong","Shows a 30-day late payment for March 2026"],["why","Why it's wrong","My bank statement shows the payment posted on the due date, March 28, 2026"],["fix","What you want done","Remove the late payment mark for March 2026"],["att","Copies enclosed","Credit report page with the item circled; bank statement line (account number blacked out except last 4)"]],
+  g:v => `${today()}
+
+${v.to}
+
+Re: Dispute of inaccurate information
+
+${v.me}
+
+I am writing to dispute the following information in my file. The item is:
+${v.item}
+
+What is wrong: ${v.wrong}
+
+Why it is wrong: ${v.why}
+
+I request that you ${String(v.fix).charAt(0).toLowerCase() + String(v.fix).slice(1)}.
+
+Enclosed are copies of:
+${String(v.att).split(/;\s*|\n/).filter(Boolean).map(x => "- " + x).join("\n")}
+
+Please investigate this matter and correct the disputed item as soon as possible, and send me the results in writing.
+
+Sincerely,
+(signature)
+
+[Keep a copy. Send by certified mail if mailing. Send a matching letter to the company that reported the item.]`},
+ review: {title:"Monthly review checklist", lede:"Your one-hour monthly money review, in order (lesson 2.6). Fill in your own day, accounts, and dates; copy it into your notes each month.",
+  f:[["day","Review day","3rd of each month, after the business close"],["tr","Transfers to confirm","Owner pay (1st and 15th)\nTax set-aside (10th and 25th)\nEmergency fund and sinking funds\nExtra debt payment"],["ahead","Next 60 days (dates)","Jan 15: Q4 estimated tax, federal and Maine\nJan 15: CoverME.gov enrollment closes\nMid-Jan: get new IRS Identity Protection PIN"],["rule","Look-at rule for budget lines","Any line over plan by 10% and $50"]],
+  g:v => `MONTHLY MONEY REVIEW · ${v.day}
+
+1. TRANSFERS HAPPENED? (tick each)
+${String(v.tr).split("\n").filter(Boolean).map(x => "[ ] " + x).join("\n")}
+
+2. TIE-OUT
+[ ] Every account downloaded and categorized
+[ ] Category total matches the statements (off by $____)
+
+3. BUDGET VS ACTUAL
+Rule: ${v.rule}
+Lines to look at: ____________________
+
+4. NET WORTH SNAPSHOT
+[ ] Saved in the Net worth tracker. This month $______ (change $______)
+
+5. NEXT 60 DAYS
+${String(v.ahead).split("\n").filter(Boolean).map(x => "[ ] " + x).join("\n")}
+
+6. ONE DECISION FOR NEXT MONTH
+______________________________________
+
+LOG LINE: date | net worth | emergency fund % | debt total | decision`},
+ protect: {title:"Identity protection plan", lede:"A one-hour lock-down plan (lesson 2.7). Record dates and yes or no only; never type PINs or passwords here.",
+  f:[["fr","Credit freezes (bureau and date placed)","Equifax: ____\nExperian: ____\nTransUnion: ____"],["pin","Where freeze PINs and logins are stored","Password manager, folder 'Credit freezes'"],["ip","IRS Identity Protection PIN","Online tool reopens mid-January 2027: set reminder for Jan 20"],["al","Alerts turned on","Business checking: any charge over $1\nPersonal checking: any charge over $1\nCard A: every transaction"],["mfa","Two-factor login on","Email (first)\nBank and cards\nIRS online account\nMaine Tax Portal"],["rule","My rule for payment changes","Any new or changed bank details get a call to a number I already had, before any payment"]],
+  g:v => `IDENTITY PROTECTION PLAN · ${today()}
+
+CREDIT FREEZES (free; no effect on your score)
+${v.fr}
+Stored in: ${v.pin}
+
+TAX IDENTITY
+${v.ip}
+
+ALERTS
+${v.al}
+
+TWO-FACTOR LOGIN
+${v.mfa}
+
+PAYMENT CHANGE RULE
+${v.rule}
+
+IF SOMETHING HAPPENS
+1. Call the bank or card fraud line from the number on the card
+2. IdentityTheft.gov for a recovery plan and report
+3. Keep freezes on and add a fraud alert
+4. Tax identity theft: follow the IRS identity theft steps`}
 };
 function vGen(id) {
   const T = GEN[id], st = S.tools[id] || {};
