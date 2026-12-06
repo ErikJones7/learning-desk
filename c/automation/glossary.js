@@ -1402,6 +1402,43 @@ window.GLOSSARY = [
 }
 ],
 [
+"RAG",
+"Retrieval-augmented generation: searching a large document collection and pasting the most relevant parts into the prompt, so the model answers from them.",
+{
+"alias": [
+"retrieval-augmented generation"
+]
+}
+],
+[
+"MRR",
+"Monthly recurring revenue: the total of all monthly fees clients pay you, before costs.",
+{
+"alias": [
+"monthly recurring revenue"
+]
+}
+],
+[
+"SEV1",
+"Severity levels for incidents. SEV1 is the most serious (customers harmed now or data exposed), SEV2 is a core automation down without harm, SEV3 is minor.",
+{
+"alias": [
+"SEV2",
+"SEV3"
+],
+"cs": true
+}
+],
+[
+"HIPAA",
+"The federal health privacy law. It limits how health care providers and their vendors use and protect patient information."
+],
+[
+"COPPA",
+"The Children's Online Privacy Protection Act: a federal law that limits collecting personal information online from children under 13."
+],
+[
 "EIN",
 "Employer Identification Number: a free federal tax ID for a business, issued by the IRS. Sole proprietors without employees often don't have one yet.",
 {
@@ -2155,6 +2192,378 @@ window.GLOSSARY = [
 {
 "cs": true
 }
+],
+[
+"ZIP code",
+"The five-digit US postal code for an area.",
+{
+"alias": [
+"ZIP"
+]
+}
+],
+[
+"IPA",
+"The Institute of Practitioners in Advertising, a UK trade body that publishes research on what makes advertising work."
+],
+[
+"UK",
+"The United Kingdom."
+],
+[
+"IBM",
+"A large US technology company whose sales teams popularized the BANT checklist."
+],
+[
+"statement of work",
+"The part of a service agreement that lists exactly what you'll deliver, what's not included, the client's duties, and the timeline. Often written SOW.",
+{
+"alias": [
+"SOW"
+]
+}
+],
+[
+"match type",
+"A Google Ads setting that controls how closely a search must match your keyword: broad, phrase, or exact.",
+{
+"alias": [
+"match types"
+]
+}
+],
+[
+"negative keyword",
+"A word you add in Google Ads so your ad never shows on searches that contain it, like jobs or DIY.",
+{
+"alias": [
+"negative keywords",
+"negatives"
+]
+}
+],
+[
+"search terms report",
+"A Google Ads report showing what people actually typed before your ad showed."
+],
+[
+"smart bidding",
+"Google Ads bidding that uses machine learning to set each bid for conversions, like Maximize conversions.",
+{
+"alias": [
+"Smart bidding"
+]
+}
+],
+[
+"Performance Max",
+"A Google Ads campaign type that runs one campaign across Search, YouTube, Display, Discover, Gmail, and Maps, mostly automated."
+],
+[
+"Advantage+",
+"Meta's automated ad options that choose audiences, placements, and creative mixes for you."
+],
+[
+"brand exclusion",
+"A setting that keeps a campaign from showing ads to people searching your own business name.",
+{
+"alias": [
+"brand exclusions"
+]
+}
+],
+[
+"attribution",
+"How credit for a sale or lead is split among the ads and channels a customer touched first."
+],
+[
+"source of truth",
+"The one place you count real leads or sales, like your pipeline or order system, so numbers aren't double-counted."
+],
+[
+"special ad category",
+"Meta's label for ads about housing, jobs, credit, or financial products. These ads have limited targeting to prevent discrimination.",
+{
+"alias": [
+"special ad categories"
+]
+}
+],
+[
+"Meta Pixel",
+"A bit of code from Meta on your website that reports visits, leads, and purchases back to Meta so it can optimize ads.",
+{
+"alias": [
+"Pixel"
+]
+}
+],
+[
+"Conversions API",
+"A way to send leads and sales to Meta directly from your server or CRM, instead of only through the browser."
+],
+[
+"Ad Library",
+"Meta's free, public list of every active ad on Facebook and Instagram."
+],
+[
+"holdout",
+"A group, area, or store you leave unchanged on purpose so you can compare it with the one you changed."
+],
+[
+"activation",
+"Ads aimed at getting a sale or lead now, as opposed to building the brand over time."
+],
+[
+"manager account",
+"A Google Ads account that lets an agency see and manage several clients' accounts from one login."
+],
+[
+"Merchant Center",
+"Google's free tool where product sellers upload their product list (feed) so products can show in Shopping ads."
+],
+[
+"material connection",
+"Any relationship between an endorser and a business, like payment, a discount, or free product, that buyers wouldn't expect. The FTC says it must be disclosed.",
+{
+"alias": [
+"material connections"
+]
+}
+],
+[
+"Roth IRA",
+"A personal retirement account you fund with money already taxed. Growth and retirement withdrawals are tax-free. $7,500 limit in 2026.",
+{
+"cs": true
+}
+],
+[
+"traditional IRA",
+"A personal retirement account where contributions may be deducted now and withdrawals are taxed later. Shares the $7,500 limit with a Roth IRA.",
+{
+"cs": true
+}
+],
+[
+"IRA",
+"Individual retirement account: a tax-advantaged account you open yourself at a bank or brokerage.",
+{
+"cs": true
+}
+],
+[
+"Solo 401(k)",
+"A 401(k) for an owner with no employees except a spouse. You contribute as both employee and employer.",
+{
+"cs": true,
+"alias": [
+"one-participant 401(k)"
+]
+}
+],
+[
+"Form 5500-EZ",
+"A yearly IRS filing a Solo 401(k) needs once it holds $250,000 or more.",
+{
+"cs": true,
+"alias": [
+"EZ"
+]
+}
+],
+[
+"Saver's Credit",
+"A federal tax credit for lower-income people who save for retirement (Form 8880). It can only cancel income tax you owe.",
+{
+"cs": true
+}
+],
+[
+"net self-employment earnings",
+"Your business profit minus half of your self-employment tax. Retirement limits for the self-employed are based on it.",
+{
+"alias": [
+"net SE earnings"
+]
+}
+],
+[
+"S&P 500",
+"An index of about 500 large American companies. Often used as shorthand for 'the stock market'.",
+{
+"cs": true,
+"alias": [
+"S&P"
+]
+}
+],
+[
+"Consumer Price Index",
+"The government's main measure of inflation: what a basket of everyday goods and services costs over time.",
+{
+"cs": true,
+"alias": [
+"CPI"
+]
+}
+],
+[
+"inflation",
+"Prices rising over time, so each dollar buys less."
+],
+[
+"real return",
+"A return after subtracting inflation. It tells you how much more you can actually buy."
+],
+[
+"time horizon",
+"How long until you need the money. It decides how much risk the money can take."
+],
+[
+"diversification",
+"Owning many different investments so one failure can't sink you."
+],
+[
+"bond",
+"A loan to a government or company that pays you interest.",
+{
+"alias": [
+"bonds"
+]
+}
+],
+[
+"index fund",
+"A fund that buys everything in a market index, like the S&P 500, instead of picking stocks. Usually very low cost.",
+{
+"alias": [
+"index funds"
+]
+}
+],
+[
+"mutual fund",
+"A fund that pools many investors' money to buy many stocks or bonds at once.",
+{
+"alias": [
+"mutual funds"
+]
+}
+],
+[
+"exchange-traded fund",
+"A fund like a mutual fund that trades on the stock market during the day.",
+{
+"cs": false,
+"alias": [
+"ETF",
+"ETFs"
+]
+}
+],
+[
+"target-date fund",
+"One fund that holds stocks and bonds and shifts toward bonds as its target year gets close."
+],
+[
+"expense ratio",
+"The yearly fee a fund takes, as a % of your balance. 0.04% on $10,000 is $4 a year.",
+{
+"alias": [
+"expense ratios"
+]
+}
+],
+[
+"sales load",
+"A sales commission some funds take from each purchase, up to 5.75%. Shown in the prospectus fee table.",
+{
+"alias": [
+"load",
+"loads"
+]
+}
+],
+[
+"prospectus",
+"The legal document every fund must publish, with its fees, risks, and goals. The fee table is near the front."
+],
+[
+"asset allocation",
+"Your split between stocks, bonds, and cash. It drives most of your risk."
+],
+[
+"rebalancing",
+"Trading back to your target mix after markets move it. You sell some of what rose and buy what fell.",
+{
+"alias": [
+"rebalance"
+]
+}
+],
+[
+"capital gain",
+"Profit from selling an investment for more than you paid. Taxed in a regular brokerage account, not inside an IRA or 401(k).",
+{
+"alias": [
+"capital gains"
+]
+}
+],
+[
+"fiduciary",
+"Someone legally required to put your interests first, like a registered investment adviser."
+],
+[
+"Form CRS",
+"A 2 to 4 page relationship summary every broker and adviser must give you: services, fees, conflicts, and discipline history.",
+{
+"cs": true,
+"alias": [
+"CRS"
+]
+}
+],
+[
+"FINRA",
+"The regulator for brokers and brokerage firms. It runs BrokerCheck.",
+{
+"cs": true
+}
+],
+[
+"BrokerCheck",
+"FINRA's free website for checking a broker's registration, history, and complaints.",
+{
+"cs": true
+}
+],
+[
+"affinity fraud",
+"An investment scam that spreads through a group people trust, like a church, club, or business network."
+],
+[
+"Ponzi scheme",
+"A fraud that pays earlier investors with new investors' money until it collapses.",
+{
+"cs": true
+}
+],
+[
+"total cost of ownership",
+"Everything something costs while you own it: price, taxes, interest, running costs, minus what you sell it for."
+],
+[
+"MSRP",
+"Manufacturer's suggested retail price: the original sticker price. Maine excise tax is based on it.",
+{
+"cs": true
+}
+],
+[
+"savings rate",
+"What you save and pay down on debt each month, divided by your take-home pay."
 ]
 ];
 /* Tap glossary UI (appended to glossary.js by build_gloss.py; do not load on its own).

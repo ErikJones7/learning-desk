@@ -12,10 +12,10 @@ levels: [
   capstone:"Money Control System: owner pay policy with Profit First percentages, a health plan chosen by total cost with disability and life decisions, a credit review with any disputes, a debt plan compared by total cost, your 2026 return mapped form by form with 2027 safe-harbor payments, two monthly reviews, and an identity protection plan.",
   checks:["Tax share is at least the Tax set-aside planner's rate, and 2027 quarterly payments equal 2026 total tax ÷ 4","Health choice compares a quiet and a bad year and is tied to the emergency fund","Two monthly reviews tie out to statements and each ends in one decision"],
   proof:"Shown by outside records: the January 15, 2027 estimated payments confirmed by the IRS and Maine Tax Portal, health coverage in force for 2027, freezes on at all three bureaus plus an IRS Identity Protection PIN, three months of owner pay on schedule in your bank history, and card utilization under 30% on three statements in a row."},
- {id:"L3", n:3, title:"Grow", sub:"Invest on purpose: retirement, index funds, and a plan that compounds.",
+ {id:"L3", n:3, title:"Grow", sub:"Invest on purpose: the right retirement account, low-cost funds, a mix you'll keep, and a plan that compounds.",
   lessons:["3.1","3.2","3.3","3.4","3.5","3.6","3.7","AI3"],
-  capstone:"Investment Policy Statement: goals, time horizon, asset allocation, account types, contribution schedule, rebalancing rule, and what you will not do in a market drop.",
-  checks:["Allocation is justified by goal and time horizon","Fund choices compare expense ratios from prospectuses","Retirement projection uses a stated return and inflation assumption"],
+  capstone:"Investment Policy Statement: goals and time horizons, the retirement account you chose and why (with the tax it saves), a stated real-return assumption tested at a lower rate, a target mix with the 2008-style drop in dollars, three funds compared from prospectus fee tables, a written rebalancing rule, an adviser or product check, one big-purchase decision by total cost, a 1/5/10-year net worth plan, an AI monitoring job at the Alert rung, and what you will not do in a market drop.",
+  checks:["Account choice uses the tax actually saved from the Retirement account chooser, not a guessed bracket","Return assumption is 7% real or less for stocks, with a lower test, and the mix is justified by time horizon and the drop in dollars","Funds are compared by expense ratio and load copied from prospectuses, with links","Rebalancing and market-drop rules are specific enough that someone else could follow them"],
   proof:"A full 3 to 6 month emergency fund, all debt above 8% APR gone, automatic retirement contributions for 6 months straight, and net worth up two quarters in a row on your statements."},
  {id:"L4", n:4, title:"Optimize", sub:"Advanced tax, entity, estate, and independence planning with professionals.",
   lessons:["4.1","4.2","4.3","4.4","4.5","4.6","4.7","AI4"],
@@ -640,7 +640,351 @@ ${VIZ.flow({title:"How business profit becomes your tax", sub:"One-owner LLC or 
   {t:"write", kind:"explain", q:"Write the one-paragraph instruction you'd give an assistant for the monthly bill change watch, including what it must not do.", look:["Says what data it gets (CSV, account numbers removed)","Asks for changed and new recurring charges","Says it must not cancel, pay, or contact anyone","Asks it to show the lines so you can check them"]}
  ],
  sources:[["IRS: Instructions for Forms 1099-MISC and 1099-NEC (2026 threshold)","https://www.irs.gov/instructions/i1099mec"],["CoverME.gov: Form 1095-A for tax filing","https://www.coverme.gov/learn/faqs"],["FTC: how to recognize and avoid phishing scams","https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"]]}
+,
 
+"3.1": {title:"Retirement accounts for the self-employed", mins:45, split:[7,12,25], exMins:25, rw:true,
+ skill:"Choose between a Roth IRA, traditional IRA, SEP-IRA, and Solo 401(k) by what each actually saves you, and set up contributions before the deadline.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A retirement account is a <b>box</b>, not an investment. A Roth IRA can hold cash earning almost nothing or an index fund. Opening the account is step one; choosing what goes in it is lessons 3.2 to 3.4. Many people "have a Roth" that has sat in cash for years.</p></div>
+<p>When you work for yourself, nobody signs you up for a 401(k). You pick the box, you set up the transfers, and you decide how much tax break to take now versus later. This lesson comes first in Level 3 because it has a deadline: the 2026 choices close in April 2027.</p>
+<h3>The four boxes, 2026 limits</h3>
+<table class="t"><tr><th>Account</th><th>Most you can put in (2026)</th><th>Tax break</th><th>Deadline for 2026</th></tr>
+<tr><td>Roth IRA</td><td>$7,500 ($8,600 at 50+), up to your earned income. Phases out at $153,000 to $168,000 of income (single).</td><td>None now. Growth and withdrawals in retirement are tax-free.</td><td>April 15, 2027</td></tr>
+<tr><td>Traditional IRA</td><td>Same $7,500, shared with the Roth</td><td>Deduct now, pay tax when you take it out</td><td>April 15, 2027</td></tr>
+<tr><td>SEP-IRA</td><td>About 20% of net self-employment earnings, up to $72,000</td><td>Deduct now</td><td>Set up and fund by your filing deadline, including extensions</td></tr>
+<tr><td>Solo 401(k)</td><td>$24,500 as the "employee" ($32,500 at 50+) plus about 20% as the "employer", up to $72,000 total. Can never be more than your net earnings.</td><td>Deduct now, or choose Roth for the employee part</td><td>First year: set up by April 15, 2027 (no extension) and still make employee deferrals for 2026</td></tr></table>
+<p><b>Net self-employment earnings</b> = profit − half of your self-employment tax. That's the number the 20% applies to. The Solo 401(k) is only for an owner with no employees except a spouse. Once it holds $250,000, it needs a yearly Form 5500-EZ.</p>
+<h3>The question that decides it: what does the deduction save you?</h3>
+<p>A traditional (pre-tax) contribution saves your <b>top tax rate</b>, not your self-employment tax. Retirement contributions never lower SE tax (lesson 2.5). And at low profits, they also shrink your QBI deduction, so the saving can be close to zero.</p>
+${VIZ.bars({title:"Tax saved by a $3,000 traditional contribution", sub:"2026 federal + Maine, single, from the Tax set-aside planner. The rest of the $3,000 still gets taxed later.", fmt:"$", rows:[["Harbor Coffee Cart, $14,000 profit",0],["Balsam Box, $18,000 profit",50],["Pine Coast, $22,848 profit",254],["Pine Coast year 2, $48,000 profit",462],["$90,000 profit",731]]})}
+<p>The rule of thumb: <b>low tax rate now → Roth. Higher rate now → traditional</b> (SEP or Solo 401(k)). A first-year owner is usually in the low group. That's good news: the Roth is the simplest account to open.</p>
+<p>There's also the <b>Saver's Credit</b> (Form 8880) for single filers with income up to $40,250 in 2026. It can only cancel income tax you owe, so it doesn't help if your income tax is already $0.</p>
+<h3>Where it fits in the year</h3>
+${VIZ.timeline({title:"Your 2026 retirement decisions", sub:"Do the math in February, when your 2026 profit is known.", items:[{w:"Dec 31, 2026", t:"Year ends", d:"Profit is final. Business books closed (Business course 3.3)."},{w:"Feb 2027", t:"Run the numbers", d:"Retirement account chooser + Tax set-aside planner."},{w:"Apr 15, 2027", t:"Deadline", d:"IRA contributions for 2026; new Solo 401(k) set up and employee part in.", hot:1},{w:"Oct 15, 2027", t:"Extended deadline", d:"SEP set up and funded, only if you filed an extension."}]})}
+<p>For a product seller or storefront with a seasonal year, this is easy to forget: contributions can come from the busy season's money in the next spring.</p>`,
+ example:`<p><b>Worked example: Pine Coast, year 2.</b> Eight clients. 2026-style profit of $48,000. The owner is 34, has the full emergency fund, and no card debt.</p>
+<ul><li>SE tax: $6,782. Half is $3,391. Net SE earnings: $48,000 − $3,391 = <b>$44,609</b>.</li>
+<li>SEP-IRA most: 20% × $44,609 = <b>$8,922</b>.</li>
+<li>Solo 401(k) most: $24,500 + $8,922 = <b>$33,422</b>. That's under $72,000 and under $44,609, so it stands.</li>
+<li>Roth IRA most: <b>$7,500</b> (income is well below $153,000).</li>
+<li>What a $6,000 traditional contribution saves: total tax goes from $10,640 to $9,716. <b>$924, or 15.4%.</b></li></ul>
+<p>Decision: the owner plans to save $500 a month, $6,000 a year. At 15.4%, the tax break is real but modest. The owner splits it: $6,000 to a <b>Roth IRA</b> this year (simple, tax-free growth), and opens a Solo 401(k) the year profit passes about $60,000, when the saving rate climbs to 22% federal plus 6.75% Maine.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner made $14,000 profit in 2026. The Tax set-aside planner shows SE tax of $1,978 and income tax of $0.</p>
+<p>1) What are net SE earnings? 2) What's the most for a SEP? 3) How much tax does a $2,000 traditional contribution save? 4) Which box fits?</p>
+<details><summary>Check your answer</summary><p>1) $14,000 − $989 = <b>$13,011</b>. 2) 20% × $13,011 = <b>$2,602</b>. 3) <b>$0</b>: income tax is already $0, and SE tax never drops for retirement contributions. 4) A <b>Roth IRA</b>. The deduction is worth nothing now, but the Roth's growth will be tax-free later.</p></details>`,
+ exercise:{prompt:"Use the Retirement account chooser with your practice business's expected 2026 profit. Estimates are fine.<br>\n<i>Profit: $___. Net SE earnings: $___. SEP most: $___. Solo 401(k) most: $___. Tax saved by a $___ traditional contribution: $___ (___%). My choice: ___ because ___. Amount and schedule: $___ on the ___ of each month, starting ___. Where I'll open it: ___.</i><br>\n<b>A strong answer has:</b> net SE earnings worked out (not profit), the actual tax saved from the tool rather than a guessed bracket, a choice that follows the low-rate/high-rate rule, a monthly amount that fits the budget after the emergency fund, and a date before April 15, 2027.", tool:"retire"},
+ quiz:[
+  {q:"You opened a Roth IRA and deposited $2,000. Is it invested?", o:["Yes, automatically","Only if you chose an investment inside it","Only after a year","Only if your income is under $40,250"], a:1, why:"The account is a box. Money sits in cash until you buy something with it."},
+  {q:"Profit is $30,000 and half your SE tax is $2,120. Net SE earnings are:", o:["$30,000","$27,880","$32,120","$24,000"], a:1, why:"$30,000 − $2,120 = $27,880."},
+  {q:"A SEP-IRA contribution lowers:", o:["Self-employment tax","Income tax only","Both","Neither"], a:1, why:"Retirement contributions never lower SE tax."},
+  {q:"A first-year owner's federal income tax is $0. The better account is usually:", o:["Traditional IRA","SEP-IRA","Roth IRA","None"], a:2, why:"A deduction saves nothing at a 0% rate; Roth growth is tax-free later."}
+ ],
+ practice:[
+  {t:"num", q:"Net SE earnings are $40,000. What's the most for a SEP-IRA (about 20%)?", a:8000, unit:"$", why:"20% × $40,000 = $8,000."},
+  {t:"num", q:"Net SE earnings are $40,000. What's the most for a Solo 401(k) at age 34 in 2026?", a:32500, unit:"$", why:"$24,500 employee + $8,000 employer = $32,500, which is under $40,000 and $72,000."},
+  {t:"num", q:"A $5,000 traditional contribution drops total tax from $9,000 to $8,250. What percent did it save?", a:15, tol:0.5, unit:"%", why:"$750 ÷ $5,000 = 15%."},
+  {t:"spot", q:"Which step in this plan is a mistake?", steps:["Wait until February to know 2026 profit","Compute net SE earnings from the Schedule SE numbers","Take the SEP because it lowers self-employment tax","Fund the Roth IRA by April 15, 2027"], a:2, why:"Neither account lowers SE tax. Choose by the income tax it saves."},
+  {t:"write", kind:"scenario", q:"Balsam Box's owner made $18,000 profit. A friend says, \"Max out a SEP, it's a huge tax break.\" Write what you'd tell them, using numbers.", starter:"At $18,000 of profit, a $3,000 SEP contribution only saves about ...", look:["The tax saved is tiny (about $50 on $3,000) because income tax is already low","SE tax doesn't change","A Roth IRA fits better at this income","Switch to pre-tax when profit and the tax rate climb"]}
+ ],
+ sources:[["IRS: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500","https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"],["IRS Publication 560: Retirement Plans for Small Business (SEP, SIMPLE, and Qualified Plans)","https://www.irs.gov/publications/p560"],["IRS: One-participant 401(k) plans","https://irs.gov/retirement-plans/one-participant-401k-plans"],["Mercer summary of IRS Notice 2025-67 ($72,000 total limit for 2026)","https://www.mercer.com/insights/law-and-policy/2026-retirement-plan-limits-now-set/"],["Ascensus: retroactive first-year Solo 401(k) deferrals (SECURE 2.0 section 317)","https://www.ascensus.com/industry-regulatory-news/news-articles/retroactive-first-year-elective-deferrals-for-sole-proprietors/"]]},
+
+"3.2": {title:"How investing works: risk, return, and inflation", mins:40, split:[7,12,20], exMins:20,
+ skill:"Explain risk, return, diversification, and inflation using a century of market data, and set return assumptions you can defend.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A "10% average return" doesn't mean you get about 10% each year. The S&P 500 lost money in <b>26 of the 98 years</b> from 1928 to 2025, and it fell 37% in 2008. The average is real only if you stay invested through the bad years.</p></div>
+<p>Three kinds of things most people own:</p>
+<ul><li>A <b>stock</b> is a small piece of ownership in a company. You earn if the company's profits grow and if it pays dividends.</li>
+<li>A <b>bond</b> is a loan to a government or a company. You earn interest. A 10-year Treasury bond is the standard example.</li>
+<li><b>Cash</b> means savings accounts, money market funds, and 3-month Treasury bills. Safe, and it barely beats inflation.</li></ul>
+<h3>What a century of data says</h3>
+${VIZ.bars({title:"Average yearly growth, 1928 to 2025", sub:"Compound (geometric) averages, before inflation. Source: NYU Stern, Damodaran data set.", fmt:"%1", rows:[["Stocks (S&P 500 with dividends)",10.02],["10-year Treasury bonds",4.54],["3-month Treasury bills (cash)",3.37]]})}
+${VIZ.bars({title:"But not every year", sub:"Single-year returns. 2022 is the reminder that bonds can fall too.", fmt:"%1", rows:[["Stocks 2008",-36.55],["Bonds 2008",20.10],["Stocks 2022",-18.04],["Bonds 2022",-17.83],["Stocks 2023",26.06]]})}
+<h3>Risk and return come together</h3>
+<p>Stocks earn more over long periods <b>because</b> they're bumpy. Nobody would take the bumps for the same return as cash. So the question isn't "which is best." It's "how long until I need this money?" That's your <b>time horizon</b>. Money you need in under 5 years belongs in cash or short-term bonds. Money for 15+ years can ride out stock drops.</p>
+<h3>Diversification: own the whole haystack</h3>
+<p><b>Diversification</b> means owning many things so no single failure sinks you. One stock can go to zero. A fund holding 500 companies has never gone to zero. It's the one free lunch in investing: less risk without giving up expected return.</p>
+<h3>Inflation: measure in today's dollars</h3>
+<p><b>Inflation</b> is prices rising over time (the Bureau of Labor Statistics tracks it as the CPI). A long-run assumption of about 3% a year is common. Subtract it to get the <b>real return</b>: stocks about 10% − 3% = 7% real. Plan in real returns, and every future dollar the tool shows is a today's dollar.</p>
+<p><b>Your assumption rule for this course:</b> 7% real for stocks, 1.5% real for bonds, 0% real for cash. They're estimates from the past, not promises. Test a lower number too.</p>`,
+ example:`<p><b>Worked example: $300 a month for 30 years.</b> The Pine Coast owner can invest $300 a month for retirement. Same deposits, three different homes, all in today's dollars:</p>
+<ul><li>Total deposited: $300 × 360 months = <b>$108,000</b>.</li>
+<li>Cash at 0.4% real: about <b>$114,727</b>. Barely more than went in.</li>
+<li>Bonds at 1.5% real: about <b>$136,289</b>.</li>
+<li>Stocks at 7% real: about <b>$365,991</b>. More than three times what went in.</li></ul>
+${VIZ.bars({title:"$300 a month for 30 years, in today's dollars", fmt:"$", rows:[["Deposited",108000],["Cash, 0.4% real",114727],["Bonds, 1.5% real",136289],["Stocks, 7% real",365991]]})}
+<p>The catch: in the stock version, some year will show a 30% to 40% drop. If the balance is $200,000, that's $60,000 to $80,000 gone on paper. The plan only works if the owner keeps buying through that year.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner is saving for a second cart in 3 years and for retirement in 30. They have $12,000 set aside for the cart.</p>
+<p>1) Where should the cart money go, and why? 2) A stock fund that falls 37% would leave how much of the $12,000? 3) For the retirement money, which assumption fits?</p>
+<details><summary>Check your answer</summary><p>1) <b>Cash or short-term bonds</b>: 3 years is too short to wait out a drop. 2) $12,000 × (1 − 0.37) = <b>$7,560</b>. That's a cart that doesn't get bought. 3) <b>7% real for stocks</b>, with a lower test number, because 30 years can ride out drops.</p></details>`,
+ exercise:{prompt:"Use the Compound growth tool to test your own plan. Use your real monthly amount and goal, or a careful estimate.<br>\n<i>Goal: ___. Years until I need it: ___. Monthly amount: $___. Where it goes (stocks, bonds, cash): ___. Assumed real return: ___% because ___. Result in today's dollars: $___. At a lower test return of ___%: $___. In a 37% drop near the end I'd see about $___ vanish on paper, and I would: ___.</i><br>\n<b>A strong answer has:</b> a time horizon that matches the choice (cash under 5 years), a real return no higher than 7% for stocks, a second, lower test, the drop in dollars, and a specific action for that year (keep buying, don't sell).", tool:"compound"},
+ quiz:[
+  {q:"From 1928 to 2025, about how often did the S&P 500 lose money in a year?", o:["Never","About 1 year in 4","Every other year","Once a decade"], a:1, why:"26 of 98 years, about 1 in 4."},
+  {q:"Stocks return 10% and inflation is 3%. The real return is about:", o:["13%","10%","7%","3%"], a:2, why:"Real return = return − inflation."},
+  {q:"Money you need in 2 years belongs in:", o:["A stock fund","Cash or short-term bonds","A single stock","Crypto"], a:1, why:"Two years is too short to wait out a stock drop."},
+  {q:"Diversification lowers risk by:", o:["Picking the best stock","Owning many things so one failure can't sink you","Timing the market","Holding only cash"], a:1, why:"Many holdings spread the risk."}
+ ],
+ practice:[
+  {t:"num", q:"A $20,000 stock fund falls 37%. What is it worth after the drop?", a:12600, unit:"$", why:"$20,000 × 0.63 = $12,600."},
+  {t:"num", q:"A savings account pays 4% while inflation is 3%. What is the real return?", a:1, tol:0.05, unit:"%", why:"4% − 3% = 1%."},
+  {t:"order", q:"Put these from lowest to highest long-run return (1928 to 2025).", items:["3-month Treasury bills","10-year Treasury bonds","Stocks (S&P 500)"], why:"3.37%, 4.54%, 10.02%."},
+  {t:"spot", q:"Which belief is the mistake?", steps:["Stocks have beaten bonds over long periods","Stocks fall hard in some years","With a 10% average, I'll get about 10% every year","Bonds fell in 2022 too"], a:2, why:"The average hides big swings, including 26 losing years."},
+  {t:"write", kind:"teach", q:"Teach a friend why a 25-year-old can hold mostly stocks for retirement but shouldn't keep a house down payment in stocks.", starter:"The difference is how long until you need the money ...", look:["Time horizon decides it","Stocks can drop 30% to 40% in a year","Long horizons give time to recover","Short-term money goes in cash or short bonds"]}
+ ],
+ sources:[["NYU Stern (Damodaran): Historical returns on stocks, bonds, and bills, 1928 to 2025","https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"],["SEC Investor.gov: Understanding fees and investing basics","https://www.investor.gov/investing-basics/guiding-principles/understanding-fees"],["Bureau of Labor Statistics: Consumer Price Index news release","https://www.bls.gov/news.release/cpi.nr0.htm"]]},
+
+"3.3": {title:"Index funds and fees", mins:45, split:[5,12,30], exMins:30, rw:true,
+ skill:"Read a fund's fee table, compare expense ratios and loads, and pick a low-cost index fund with evidence.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A fund that cost 1% didn't cost "1% once." It costs 1% of your <b>whole balance every year</b>, and it compounds. On a 25-year plan, 1% a year can eat a quarter of the ending balance.</p></div>
+<p>A <b>mutual fund</b> or <b>exchange-traded fund (ETF)</b> pools money from many people to buy many stocks or bonds at once. That's diversification in one purchase.</p>
+<ul><li>An <b>index fund</b> just buys everything in a list, like the S&P 500 or the whole American stock market. No one picks stocks, so costs are tiny.</li>
+<li>An <b>actively managed</b> fund pays people to pick stocks. It costs more and, after fees, most fall behind their index over long periods.</li>
+<li>A <b>target-date fund</b> holds stocks and bonds and slowly shifts to bonds as its year (like 2060) gets close. One fund, done. Check its fee: some charge 0.1%, some 0.7%.</li></ul>
+<h3>The fees to find</h3>
+<table class="t"><tr><th>Fee</th><th>Where to find it</th><th>Low-cost benchmark</th></tr>
+<tr><td>Expense ratio</td><td>Fee table at the front of the prospectus, or the fund's page</td><td>0.03% to 0.20% for a broad index fund</td></tr>
+<tr><td>Sales load</td><td>Fee table: "maximum sales charge (load)"</td><td>0%. Loads of up to 5.75% still exist.</td></tr>
+<tr><td>Account or advisory fee</td><td>The firm's Form CRS and fee schedule</td><td>$0 at major brokerages; advisers often charge about 1% a year</td></tr></table>
+<p>The SEC's own example: $100,000 growing at 4% for 20 years ends at about $208,000 with a 0.25% fee, $198,000 with 0.50%, and $179,000 with 1%. Same investments. The only difference is the fee.</p>
+<h3>How to read the fee table in 3 minutes</h3>
+${VIZ.flow({title:"Prospectus fee check", sub:"Every mutual fund and ETF has a summary prospectus with the same fee table near the front.", steps:[{tag:"1", t:"Find the fee table", d:"Search the prospectus for 'Fees and Expenses'."},{tag:"2", t:"Shareholder fees", d:"Any sales charge (load) or redemption fee? Want: none."},{tag:"3", t:"Total annual operating expenses", d:"That's the expense ratio. Write it down."},{tag:"4", t:"Example table", d:"Dollars you'd pay on $10,000 over 1, 3, 5, 10 years."},{tag:"5", t:"Compare 3 funds", d:"Same kind of fund, lowest total cost wins."}]})}
+<p>For the business side: a product seller with lumpy cash (Balsam Box) and a service owner (Pine Coast) use the same funds. The difference is only how often they buy: monthly from steady pay, or a few times a year after busy seasons.</p>`,
+ example:`<p><b>Worked example: three funds for the same plan.</b> Start with $10,000, add $300 a month for 25 years, 7% before fees.</p>
+<ul><li>Total stock market index fund, 0.04%: about <b>$298,176</b>.</li>
+<li>Actively managed stock fund, 0.75%: about <b>$263,596</b>.</li>
+<li>Same active fund through an adviser charging 1% more (1.75% total): about <b>$222,522</b>.</li></ul>
+${VIZ.bars({title:"Same deposits, same market, different fees", sub:"$10,000 + $300 a month for 25 years at 7% before fees.", fmt:"$", rows:[["0.04% index fund",298176],["0.75% active fund",263596],["1.75% active fund + adviser",222522]]})}
+<p>The cheap index fund ends <b>$75,654</b> ahead of the advised active fund. If that active fund also had a 5.75% load, $575 of the first $10,000 would never get invested at all.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner has $20,000 from three busy seasons to invest for 20 years. Assume 6% before fees. Fund X charges 0.05%. Fund Y charges 1.00%.</p>
+<p>About what does each end at, and what's the gap? (Use the Fund fee comparison or the formula: amount × (1 + return − fee)<sup>years</sup>.)</p>
+<details><summary>Check your answer</summary><p>Fund X: $20,000 × 1.0595<sup>20</sup> ≈ <b>$63,500</b> with yearly growth, about $65,500 with monthly. Fund Y: $20,000 × 1.05<sup>20</sup> ≈ <b>$53,100</b> yearly, about $54,300 monthly. The gap is about <b>$10,400 to $11,300</b>, roughly half of what was put in.</p></details>`,
+ exercise:{prompt:"Compare 3 real funds you could buy in your retirement account, using each fund's prospectus fee table, and enter them in the Fund fee comparison.<br>\n<i>Fund 1: ___ (ticker ___), expense ratio ___%, load ___%. Fund 2: ___. Fund 3: ___. My amount, monthly add, years, and return: ___. Ending values: $___, $___, $___. I pick ___ because ___. Where I found the fees: ___ (link).</i><br>\n<b>A strong answer has:</b> three funds of the same kind (for example three total-market funds), fees copied from the prospectus or fund page with links, the dollar gap over your horizon, and a choice that names the lowest total cost.", tool:"fees"},
+ quiz:[
+  {q:"An expense ratio of 0.75% means you pay:", o:["0.75% once when you buy","0.75% of your balance every year","$0.75 a year","0.75% of gains only"], a:1, why:"It comes out of the balance each year."},
+  {q:"Where do you find a fund's load and expense ratio?", o:["The fund's ads","The fee table in the prospectus","A social media post","Your bank statement"], a:1, why:"The prospectus fee table is the standard place."},
+  {q:"An index fund keeps costs low because:", o:["It only buys bonds","No one is paid to pick stocks","It's insured by the FDIC","It never falls"], a:1, why:"It just buys what's in the index."},
+  {q:"A 5.75% load on $10,000 means:", o:["$575 never gets invested","$57.50 a year","Nothing if you hold 5 years","The fund grows 5.75% faster"], a:0, why:"$10,000 × 5.75% = $575 taken off the top."}
+ ],
+ practice:[
+  {t:"num", q:"You invest $8,000 in a fund with a 5% load. How much actually gets invested?", a:7600, unit:"$", why:"$8,000 × 0.95 = $7,600."},
+  {t:"num", q:"Your balance is $50,000. How much does a 1% yearly fee cost this year?", a:500, unit:"$", why:"$50,000 × 1% = $500."},
+  {t:"num", q:"Your balance is $50,000. How much does a 0.04% fee cost this year?", a:20, unit:"$", why:"$50,000 × 0.04% = $20."},
+  {t:"spot", q:"Which step in this fund check is a mistake?", steps:["Find the fee table in the summary prospectus","Note any sales load","Pick the fund with the best return last year","Compare expense ratios of three similar funds"], a:2, why:"Last year's return doesn't predict next year's. Costs do carry forward."},
+  {t:"write", kind:"mistake", q:"A friend picked a fund because it 'returned 30% last year' and has a 1.2% fee and a 5% load. Explain the mistake and what to compare instead.", starter:"Last year's return ...", look:["Past returns don't predict future returns","The fee repeats every year and compounds","The load takes money off the top","Compare low-cost index funds of the same kind"]}
+ ],
+ sources:[["SEC Investor.gov: Understanding fees (the $100,000 example)","https://www.investor.gov/investing-basics/guiding-principles/understanding-fees"],["SEC: Investor bulletin, how fees and expenses affect your portfolio (PDF)","https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf"],["SEC Investor.gov: Form CRS, the relationship summary","https://www.investor.gov/crs"]]},
+
+"3.4": {title:"Asset allocation and rebalancing", mins:40, split:[4,12,25], exMins:25,
+ skill:"Set a stock, bond, and cash mix that fits your time horizon, and write a rebalancing rule you'll follow in a bad year.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Rebalancing means selling some of what went <b>up</b> and buying what went <b>down</b>. It feels wrong. That's why you write the rule before the market moves, not during.</p></div>
+<p><b>Asset allocation</b> is your split between stocks, bonds, and cash. It decides most of how bumpy your ride is. Fund choice (lesson 3.3) decides cost. Allocation decides risk.</p>
+<h3>Pick a mix by time horizon and by how you'll act</h3>
+${VIZ.stack({title:"Three starting mixes", sub:"Examples, not advice. Your real test is the 'drop' column below.", fmt:"%", pct:true, rows:[{label:"15+ years away", parts:[["Stocks",90],["Bonds",10]]},{label:"5 to 15 years", parts:[["Stocks",60],["Bonds",35],["Cash",5]]},{label:"Under 5 years", parts:[["Stocks",20],["Bonds",40],["Cash",40]]}]})}
+<p>Now the gut check. In 2008, stocks fell 36.55% and 10-year Treasuries rose 20.10%. A 70/30 stock/bond mix fell about <b>19.6%</b>. A 100% stock mix fell <b>36.6%</b>. Look at your balance and ask: could I watch that number fall by that much and keep buying? If not, pick the milder mix. A mix you abandon in a crash does worse than a milder one you keep.</p>
+<p>2022 was different: both fell about 18%. Bonds soften most drops, not all of them.</p>
+<h3>The rebalancing rule</h3>
+<p>Markets push your mix off target. That's called <b>drift</b>. Two common rules:</p>
+<ul><li><b>Calendar:</b> check once a year (pick a date, like your birthday) and reset to target.</li>
+<li><b>Band:</b> reset only when any part drifts more than 5 percentage points from target. Check it in your monthly review (lesson 2.6).</li></ul>
+<p>The cheapest way to rebalance: point <b>new money</b> at whatever is under target. In a retirement account, selling has no tax. In a regular (taxable) brokerage account, selling a winner can create a <b>capital gain</b> and a tax bill, so new money comes first there.</p>
+<p>For a seasonal storefront like Harbor Coffee Cart, the summer deposits are the natural rebalancing moment: big new money, pointed at what's under target.</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner's Roth IRA after a strong year.</b> Target: 70% stocks, 25% bonds, 5% cash. Band rule: 5 points.</p>
+<ul><li>Holdings: stocks $34,000, bonds $9,000, cash $2,000. Total <b>$45,000</b>.</li>
+<li>Stocks are $34,000 ÷ $45,000 = <b>75.6%</b>. That's 5.6 points over target, outside the band. Rebalance.</li>
+<li>Target dollars: stocks 70% × $45,000 = $31,500. Bonds 25% = $11,250. Cash 5% = $2,250.</li>
+<li>Trades: sell <b>$2,500</b> of stocks, buy <b>$2,250</b> of bonds, add <b>$250</b> to cash. It's a Roth IRA, so no tax.</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner targets 80% stocks, 20% bonds, with a 5-point band. After a bad year: stocks $12,000, bonds $6,000.</p>
+<p>1) What's the stock percent, and is it outside the band? 2) What trades bring it back? 3) If instead they add $3,000 of new money, all to stocks, is that enough?</p>
+<details><summary>Check your answer</summary><p>1) $12,000 ÷ $18,000 = <b>66.7%</b>, 13.3 points under target. Outside. 2) Target stocks 80% × $18,000 = $14,400: buy <b>$2,400</b> of stocks, sell <b>$2,400</b> of bonds. 3) New total $21,000; stocks $15,000 = <b>71.4%</b>. Still 8.6 points under, so not enough alone. Add a $1,800 shift from bonds to reach 80% ($16,800 of $21,000).</p></details>`,
+ exercise:{prompt:"Set your target mix and rebalancing rule, and test your current (or planned) holdings in the Allocation and rebalance tool.<br>\n<i>Time horizon: ___ years. Target: stocks ___%, bonds ___%, cash ___%. In a 2008-style year this mix falls about ___%, which on my balance is $___. I can live with that because ___. Rule: check on ___ (calendar) and whenever drift passes ___ points (band). New money goes to ___ first. Today's holdings: ___. Trades needed: ___.</i><br>\n<b>A strong answer has:</b> a mix that fits the horizon, the 2008 drop in dollars, a written calendar or band rule, new money used first in taxable accounts, and trades that add to zero.", tool:"alloc"},
+ quiz:[
+  {q:"Target is 60% stocks. After a rally, stocks are 68%. With a 5-point band you:", o:["Do nothing","Rebalance: sell stocks, buy bonds","Buy more stocks","Move everything to cash"], a:1, why:"8 points is outside the band."},
+  {q:"In 2008, a 70/30 stock/bond mix fell about:", o:["37%","20%","5%","It rose"], a:1, why:"0.7 × −36.55% + 0.3 × 20.10% ≈ −19.6%."},
+  {q:"The cheapest way to rebalance in a taxable account is:", o:["Sell winners","Point new money at what's under target","Wait for a crash","Switch funds every year"], a:1, why:"No sale, so no capital gain."},
+  {q:"Most of a portfolio's risk comes from:", o:["Which brokerage you use","Its stock/bond/cash mix","The day of the week you buy","The fund's ticker"], a:1, why:"Allocation drives the ride."}
+ ],
+ practice:[
+  {t:"num", q:"Stocks $40,000, bonds $10,000. What percent is stocks?", a:80, unit:"%", why:"$40,000 ÷ $50,000 = 80%."},
+  {t:"num", q:"Same $50,000. Target is 70% stocks. How much stock do you sell to rebalance?", a:5000, unit:"$", why:"Target $35,000; $40,000 − $35,000 = $5,000."},
+  {t:"num", q:"A 50/50 stock/bond mix in 2008 (stocks −36.55%, bonds +20.10%). About what percent did it fall?", a:8.2, tol:0.3, unit:"%", why:"0.5 × −36.55 + 0.5 × 20.10 = −8.2%."},
+  {t:"order", q:"Put the yearly rebalancing check in order.", items:["Add up each part's dollars","Compute each part's percent of the total","Compare to target and the band","Direct new money first, then sell only if still outside"], why:"Measure, compare, use new money, then trade."},
+  {t:"write", kind:"scenario", q:"Stocks just fell 30%. Your rule says buy stocks to get back to 70%. A coworker says wait until things calm down. Write what you'll do and why.", starter:"My rule was written for exactly this ...", look:["Follow the written rule","Rebalancing buys what's low","Waiting is market timing, which usually costs","The money's time horizon hasn't changed"]}
+ ],
+ sources:[["SEC Investor.gov: Beginner's guide to asset allocation, diversification, and rebalancing","https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset"],["NYU Stern (Damodaran): Annual returns 1928 to 2025 (2008 and 2022 figures)","https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"],["IRS Topic 409: Capital gains and losses","https://www.irs.gov/taxtopics/tc409"]]},
+
+"3.5": {title:"Investor protection: fees, conflicts, and scams", mins:55, split:[4,12,40], exMins:40, rw:true,
+ skill:"Check any adviser or offer on BrokerCheck and the SEC's adviser search, read a Form CRS for fees and conflicts, and spot investment fraud.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> "Financial advisor" is not a license. Anyone can use the title. What matters is whether the person is <b>registered</b>, what they're paid, and whether they must act in your best interest. You can check all three for free in about 10 minutes.</p></div>
+<h3>Who's who</h3>
+<table class="t"><tr><th>Type</th><th>Paid by</th><th>Duty</th><th>Look up on</th></tr>
+<tr><td>Broker (registered representative)</td><td>Commissions on what you buy, sometimes fees</td><td>"Best interest" when recommending (Regulation Best Interest)</td><td>FINRA BrokerCheck</td></tr>
+<tr><td>Registered investment adviser</td><td>Fees: % of assets, hourly, or flat</td><td><b>Fiduciary</b>: must put your interest first the whole time</td><td>SEC adviser search (adviserinfo.sec.gov); small advisers through the Maine Office of Securities</td></tr>
+<tr><td>Insurance agent</td><td>Commissions</td><td>Varies by product</td><td>Maine Bureau of Insurance license search</td></tr></table>
+<p>Every registered broker or adviser must hand you a <b>Form CRS</b> (relationship summary): services, fees, conflicts, discipline history, and questions to ask. It's 2 to 4 pages. Read the fees and conflicts sections first.</p>
+<h3>The 10-minute check</h3>
+${VIZ.flow({title:"Check before you hand anyone money", sub:"Free. The person isn't told you looked.", steps:[{tag:"1", t:"Search the name", d:"BrokerCheck and the SEC adviser search. Not registered? Stop."},{tag:"2", t:"Disclosures", d:"Complaints, fines, firings. Check former firms too."},{tag:"3", t:"Form CRS", d:"How are they paid? What conflicts do they list?"},{tag:"4", t:"Ask in writing", d:"\"What will I pay in total, in dollars, each year?\""},{tag:"5", t:"Compare", d:"Against a low-cost index fund you could buy yourself (lesson 3.3)."}]})}
+<h3>Red flags of investment fraud</h3>
+<ul><li><b>Guaranteed</b> high returns, or returns that never go down.</li>
+<li>Pressure to act now, or "keep this quiet."</li>
+<li>An unregistered seller or an unregistered product.</li>
+<li>Pitches through a group you belong to (church, club, business network). That's <b>affinity fraud</b>.</li>
+<li>Trouble getting your money out, or payouts that come from new investors' money (a <b>Ponzi scheme</b>).</li>
+<li>Payment by wire, gift card, or crypto to a person, not a registered firm.</li></ul>
+<p>Business owners get targeted with "invest your business cash" pitches, AI trading bots, and fake shares in companies "about to go public". Same checks apply. Report fraud to the SEC (sec.gov/tcr) and the Maine Office of Securities.</p>`,
+ example:`<p><b>Worked example: a pitch at a networking breakfast.</b> A fellow member tells the Pine Coast owner about a "private real estate fund" paying <b>2% a month, guaranteed</b>, minimum $10,000, "only a few spots left."</p>
+<ul><li>2% a month compounds to 1.02<sup>12</sup> − 1 = <b>26.8% a year</b>, guaranteed. Stocks averaged 10% with 26 losing years. A guaranteed 26.8% isn't real.</li>
+<li>BrokerCheck and the SEC adviser search: the person isn't listed. The fund isn't registered.</li>
+<li>Red flags: guaranteed return, urgency, affinity (same business group), unregistered.</li>
+<li>Action: decline in writing, don't send money, and report it to the Maine Office of Securities. Save the brochure.</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner sees an ad for an "AI crypto trading bot" that "made 1% a day for 90 days." To join, wire $5,000 to the founder. Customer reviews look great.</p>
+<p>1) What yearly return does 1% a day imply? 2) List at least three red flags. 3) What would you check first?</p>
+<details><summary>Check your answer</summary><p>1) 1.01<sup>365</sup> ≈ <b>37.8 times your money</b> in a year (3,678%). Impossible to sustain. 2) Unrealistic steady returns, wire to a person, no registered firm, reviews that can be faked, urgency. 3) Search the founder and firm on BrokerCheck and the SEC adviser search; check the SEC's and Maine's investor alerts. Don't wire.</p></details>`,
+ exercise:{prompt:"Check 2 real options you might use: an adviser or firm, and one product or brokerage. Record what you found in the Adviser check worksheet.<br>\n<i>Option 1: ___. Registered? ___ (BrokerCheck / SEC search link). Disclosures: ___. From Form CRS: paid by ___; total yearly cost on $___ is $___; conflicts listed: ___. Option 2: ___ (same items). Red flags found: ___. My decision: ___.</i><br>\n<b>A strong answer has:</b> a real lookup with what it showed, fees in dollars per year (not just %), at least one conflict quoted from a Form CRS, a comparison to a low-cost fund you could buy yourself, and a clear decision.", tool:"advcheck"},
+ quiz:[
+  {q:"\"Financial advisor\" on a business card means:", o:["They're a fiduciary","They're licensed by the SEC","Nothing by itself; check registration","They can't charge commissions"], a:2, why:"The title isn't a license."},
+  {q:"A registered investment adviser's duty to you is:", o:["None","Fiduciary: your interest first","Only to their firm","Only on insurance"], a:1, why:"Advisers owe a fiduciary duty."},
+  {q:"Which is the strongest sign of fraud?", o:["A 0.05% expense ratio","A guaranteed 2% a month","A Form CRS","A BrokerCheck listing"], a:1, why:"No real investment guarantees high returns."},
+  {q:"Where do you find a firm's fees and conflicts in 2 to 4 pages?", o:["Form CRS","Form W-9","A press release","Form 1099"], a:0, why:"The relationship summary must list them."}
+ ],
+ practice:[
+  {t:"num", q:"An adviser charges 1% a year on $80,000. How much is that per year?", a:800, unit:"$", why:"$80,000 × 1% = $800."},
+  {t:"num", q:"A pitch promises 3% a month. About what yearly return is that, compounded? (Round to the nearest whole %.)", a:43, tol:1, unit:"%", why:"1.03^12 − 1 ≈ 42.6%."},
+  {t:"order", q:"Put the adviser check in order.", items:["Search the name on BrokerCheck and the SEC adviser search","Read any disclosures","Read the Form CRS fees and conflicts","Ask for the total yearly cost in dollars, in writing"], why:"Registration first, then history, then costs."},
+  {t:"spot", q:"Which reason to trust this offer is a mistake?", steps:["The firm is listed on BrokerCheck","The Form CRS lists its fees","A friend from my business group vouched for it, so I skipped the lookup","I compared its cost to an index fund"], a:2, why:"Affinity fraud spreads through trusted groups. Check anyway."},
+  {t:"write", kind:"case", q:"Your uncle is about to put $25,000 into a 'guaranteed 15% a year' note sold by a man at his church. Write the message you'd send him.", starter:"Before you send anything, can we spend 10 minutes ...", look:["Guaranteed high return is a red flag","Affinity fraud uses trusted groups","Check registration of the seller and the product","Don't wire money; report if unregistered"]}
+ ],
+ sources:[["SEC: Investor alert, check out your financial professional","https://www.sec.gov/oiea/investor-alerts-bulletins/ia_checkfinpro.html"],["SEC Investor.gov: Form CRS","https://www.investor.gov/crs"],["FINRA: Ask and check","https://finra.org/investors/ask-and-check"],["SEC Investor.gov: Spotting and reporting investment scams","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/spotting-and-reporting-investment-scams-targeting-older-investors"]]},
+
+"3.6": {title:"Big purchases: car, home, and equipment", mins:45, split:[5,12,30], exMins:30, rw:true,
+ skill:"Compare big purchases by total cost of ownership, including Maine sales and excise tax, loan interest, running costs, and resale value.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> "Can I afford the monthly payment?" is the wrong question. A lower payment often means a longer loan and more interest. The right question: <b>what does it cost me per month, all in, for as long as I own it?</b></p></div>
+<h3>Total cost of ownership</h3>
+<p>Total cost of ownership = price + taxes and fees + loan interest + running costs − what you sell it for at the end. Divide by months owned for a monthly number you can put in your budget.</p>
+${VIZ.waterfall({title:"A $34,000 new car, kept 6 years in Maine", sub:"Worked example below. Resale value comes back at the end.", fmt:"$", rows:[["Price",34000,"total"],["Sales tax 5.5%",1870],["Loan interest",6483],["Excise tax, 6 years",2567],["Insurance, fuel, repairs",18000],["Resale value",-13000],["Total cost of ownership",49920,"total"]]})}
+<h3>The Maine pieces people forget</h3>
+<ul><li><b>Sales tax:</b> 5.5% of the price, paid when you register.</li>
+<li><b>Excise tax:</b> paid to your town every year before you register. It's the car's original MSRP × a rate that falls with age: 2.4% in year 1, 1.75% in year 2, 1.35%, 1.0%, 0.65%, then 0.4% from year 6 on. A used car's excise is based on its age, not when you bought it.</li></ul>
+<h3>Loans: the rate and the length both matter</h3>
+<p>The Fed's latest survey (Q3 2026) shows new-car loans at banks averaging <b>7.54%</b> for 60 months and 7.17% for 72 months. A 30-year mortgage averaged <b>7.21%</b> in Freddie Mac's survey on December 3, 2026. Get a quote from a credit union before the dealer's offer. If you're self-employed, lenders want two years of tax returns for a mortgage (lesson 4.3).</p>
+<h3>Business or personal?</h3>
+<p>If a vehicle or equipment is for the business, the business course decides how it's paid for and deducted (Business course 2.2 for startup costs, 2.7 for mileage). Here you decide whether the purchase fits your <b>personal</b> plan. Rule of thumb from this course: all car costs under 15% of take-home pay, and keep the emergency fund whole after the down payment.</p>`,
+ example:`<p><b>Worked example: new or 3-year-old car.</b> The Pine Coast owner needs a reliable car for client visits. Keep it 6 years, $4,000 down either way.</p>
+<table class="t"><tr><th></th><th>A: New</th><th>B: 3 years old</th></tr>
+<tr><td>Price (MSRP)</td><td>$34,000 ($34,000)</td><td>$22,000 ($33,000)</td></tr>
+<tr><td>Sales tax 5.5%</td><td>$1,870</td><td>$1,210</td></tr>
+<tr><td>Loan</td><td>$31,870 at 7.54%, 60 months: $639.22/mo</td><td>$19,210 at 9.5%, 48 months: $482.62/mo</td></tr>
+<tr><td>Interest</td><td>$6,483</td><td>$3,956</td></tr>
+<tr><td>Excise, 6 years</td><td>$2,567 (years 1 to 6)</td><td>$1,073 (years 4 to 9)</td></tr>
+<tr><td>Insurance, fuel, repairs</td><td>$250/mo = $18,000</td><td>$310/mo = $22,320</td></tr>
+<tr><td>Resale after 6 years</td><td>−$13,000</td><td>−$7,000</td></tr>
+<tr><td><b>Total / per month</b></td><td><b>$49,920 / $693</b></td><td><b>$43,558 / $605</b></td></tr></table>
+<p>B costs <b>$88 a month less</b> all in, even with a higher rate and more repairs. The 9.5% used-car rate is an example; get a real quote.</p>
+<p>Now the rule check. Take-home is $3,400, so 15% is $510. A is 20% and B is 18%: <b>both are over</b>. The owner shops for a $15,000 to $18,000 car instead, and logs business miles, since client visits are deductible (Business course 2.7).</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner compares a 5-year-old $16,000 used truck (MSRP $27,000) with a new $28,000 one. Kept 5 years. The tool gives these: new truck total <b>$39,170</b>; used truck total <b>$31,351</b>.</p>
+<p>1) What's each per month? 2) What's the used truck's excise for its first year with this owner (age 5)? 3) Which should they choose if their take-home is $3,200 a month?</p>
+<details><summary>Check your answer</summary><p>1) $39,170 ÷ 60 = <b>$653</b>; $31,351 ÷ 60 = <b>$523</b>. 2) $27,000 × 0.65% = <b>$175.50</b>. 3) 15% of $3,200 is $480. Both are over, the new one by a lot. The used truck is closer; a cheaper truck or a bigger down payment would bring it inside the rule.</p></details>`,
+ exercise:{prompt:"Run one real or planned big purchase through the Big purchase cost tool: two options side by side.<br>\n<i>What I'm buying and why: ___. Option A: ___ (price $___, rate ___% from ___, term ___). Option B: ___. Years kept: ___. Total cost: A $___, B $___. Per month: A $___, B $___. Share of take-home: ___%. Emergency fund after the down payment: $___. My choice: ___ because ___.</i><br>\n<b>A strong answer has:</b> a real rate quote with where it came from, Maine sales and excise tax included, running costs and resale value, per-month cost compared to take-home, and an emergency fund still whole.", tool:"buy"},
+ quiz:[
+  {q:"Total cost of ownership includes:", o:["Only the price","Price, taxes, interest, running costs, minus resale","Only the monthly payment","Only the down payment"], a:1, why:"All costs while you own it, less what you get back."},
+  {q:"Maine's vehicle excise tax is based on:", o:["What you paid","The original MSRP and the car's age","Your income","Miles driven"], a:1, why:"MSRP × a rate that falls with age."},
+  {q:"Stretching a car loan from 60 to 84 months usually:", o:["Lowers total cost","Lowers the payment but raises total interest","Removes excise tax","Raises resale value"], a:1, why:"Longer loans pay interest for longer."},
+  {q:"A good first step before the dealer's loan offer is:", o:["Accept it","Get a quote from a credit union or bank","Skip the down payment","Choose the longest term"], a:1, why:"A quote in hand gives you a number to beat."}
+ ],
+ practice:[
+  {t:"num", q:"A new car's MSRP is $30,000. What's the first-year Maine excise tax at 2.4%?", a:720, unit:"$", why:"$30,000 × 0.024 = $720."},
+  {t:"num", q:"Maine sales tax on a $20,000 car at 5.5%?", a:1100, unit:"$", why:"$20,000 × 0.055 = $1,100."},
+  {t:"num", q:"Total cost of ownership is $36,000 over 5 years. What is it per month?", a:600, unit:"$", why:"$36,000 ÷ 60 = $600."},
+  {t:"spot", q:"Which step in this car decision is a mistake?", steps:["Get a credit union quote first","Add Maine sales and excise tax","Pick the 84-month loan because the payment is lowest","Subtract resale value at the end"], a:2, why:"The lowest payment usually means the most interest."},
+  {t:"write", kind:"explain", q:"Explain why a 3-year-old car can cost less per month all in, even with a higher loan rate and more repairs.", starter:"The new car loses the most value ...", look:["The new car loses value fastest in the first years","Lower price means less sales tax and interest","Excise falls with age","Compare total per month, not the rate alone"]}
+ ],
+ sources:[["Maine Revenue Services: Excise tax (vehicle rates by year)","https://www.maine.gov/revenue/taxes/property-tax/excise-tax"],["Federal Reserve G.19 Consumer Credit, terms of credit (November 2026 release)","https://www.federalreserve.gov/releases/g19/20261106/default.htm"],["Freddie Mac Primary Mortgage Market Survey","https://www.freddiemac.com/pmms"],["CFPB: Auto loans, what to know before you buy","https://www.consumerfinance.gov/consumer-tools/auto-loans/"]]},
+
+"3.7": {title:"Your net worth growth plan", mins:45, split:[5,12,30], exMins:30,
+ skill:"Set 1, 5, and 10 year net worth targets, find the monthly saving that reaches them, and track progress every quarter.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Income isn't wealth. A business that brings in $100,000 and spends $100,000 builds nothing. <b>Net worth</b> (lesson 1.1) only grows from what you keep and invest. That's why the plan is built on your saving per month, not your revenue.</p></div>
+<p>This lesson pulls Level 3 together into the plan your capstone needs: a goal, a monthly amount, the accounts it goes into, and a way to check you're on track.</p>
+<h3>Three numbers drive it</h3>
+<ul><li><b>Starting net worth</b>, from your Net worth tracker. It can be negative.</li>
+<li><b>Monthly saving and debt payoff.</b> Paying down $100 of debt raises net worth $100, same as saving it.</li>
+<li><b>Real return</b> on what's invested (lesson 3.2: 5% is a cautious blend for a mostly-stock mix).</li></ul>
+<h3>Savings rate</h3>
+<p>Your <b>savings rate</b> = monthly saving and extra debt payoff ÷ take-home pay. It's the one lever you fully control. Owners with uneven income can set it as a % of the owner paycheck (lesson 2.1) so it rises and falls with pay.</p>
+<h3>Targets you can check</h3>
+<table class="t"><tr><th>When</th><th>What to set</th></tr>
+<tr><td>1 year</td><td>A dollar amount and one milestone (emergency fund full, card debt gone)</td></tr>
+<tr><td>5 years</td><td>A dollar amount and a savings rate</td></tr>
+<tr><td>10 years</td><td>A dollar amount tied to a life goal (a house, a second location, freedom to say no to a client)</td></tr></table>
+<p>Track it each quarter in your monthly review (lesson 2.6). Two quarters in a row below the line: raise saving, cut a cost, or move the target date. Don't raise the return assumption to make the chart look better.</p>
+<p>Seasonal owners (a product seller with a holiday peak, a summer storefront) should judge the trend over 4 quarters, not 1. A slow quarter is expected; a slow year is a signal.</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner's year-2 plan.</b> Net worth today: <b>−$3,600</b> (the Level 1 example). With 8 clients, they can save and pay down $800 a month. Assume 5% real on the positive balance.</p>
+<ul><li>1 year: about <b>$6,082</b>. Milestone: card debt gone, emergency fund at 3 months.</li>
+<li>5 years: about <b>$49,838</b>.</li>
+<li>10 years: about <b>$118,365</b>.</li>
+<li>Monthly saving needed to reach $100,000 in 10 years: about <b>$682</b>. So $800 a month has room for a bad stretch.</li>
+<li>Savings rate: $800 ÷ $3,400 take-home = <b>23.5%</b>.</li></ul>
+${VIZ.line({title:"Pine Coast owner: net worth path", sub:"$800 a month, 5% real return on the positive balance. In today's dollars.", h:200, x:{t:"Year", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Plan", pts:[[0,-3600],[1,6082],[2,16217],[3,26869],[4,38067],[5,49838],[6,62211],[7,75217],[8,88888],[9,103259],[10,118365]]}]})}
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner has $2,000 net worth and can save $350 a month (averaged over the season). Same 5% real return. The tool shows about $6,400 at 1 year, $26,369 at 5 years, and $57,643 at 10 years.</p>
+<p>1) Their 10-year goal is $75,000. Will $350 a month get there? 2) The tool says $462 a month is needed. What's the gap per month? 3) Name two ways to close it.</p>
+<details><summary>Check your answer</summary><p>1) No: $57,643 is about $17,400 short. 2) $462 − $350 = <b>$112 a month</b>. 3) Any two: raise prices or add a winter revenue line (Business course), cut a cost, put summer peak money in at a higher rate, or move the goal to year 12. Not: assume a higher return.</p></details>`,
+ exercise:{prompt:"Build your net worth growth plan in the Net worth plan tool, using your Net worth tracker's latest total.<br>\n<i>Net worth today: $___. Monthly saving and extra debt payoff: $___. Take-home: $___. Savings rate: ___%. Real return assumed: ___%. Targets: 1 year $___ (milestone: ___), 5 years $___, 10 years $___ for ___. Needed per month for the 10-year goal: $___. Accounts it goes to, in order: ___. I check on: ___. If I'm under the line two quarters in a row, I will: ___.</i><br>\n<b>A strong answer has:</b> a real starting number from the tracker, a savings rate, a return no higher than 7% real (5% is cautious), targets for 1, 5, and 10 years with one tied to a life goal, the account order from lessons 3.1 to 3.4, and a specific fix rule.", tool:"nwplan"},
+ quiz:[
+  {q:"Paying $200 off a credit card changes net worth by:", o:["$0","+$200","−$200","Only after the card is closed"], a:1, why:"Debt goes down by $200, so net worth goes up by $200."},
+  {q:"Take-home is $4,000 and you save $600. Savings rate is:", o:["6%","15%","60%","24%"], a:1, why:"$600 ÷ $4,000 = 15%."},
+  {q:"You're under your plan two quarters in a row. Which fix is NOT okay?", o:["Raise monthly saving","Cut a cost","Raise the return assumption","Move the target date"], a:2, why:"Changing the assumption hides the gap; it doesn't close it."},
+  {q:"Net worth grows from:", o:["Revenue","What you keep, pay down, and invest","Your credit limit","Your business's sales"], a:1, why:"Income only counts once it's kept."}
+ ],
+ practice:[
+  {t:"num", q:"Take-home is $3,500. You save $500 and pay $200 extra on debt. What is your savings rate?", a:20, unit:"%", why:"$700 ÷ $3,500 = 20%."},
+  {t:"num", q:"Net worth is −$5,000. You save and pay down $1,000 a month for 12 months with no return. Where do you end?", a:7000, unit:"$", why:"−$5,000 + $12,000 = $7,000."},
+  {t:"order", q:"Put the quarterly check in order.", items:["Update the Net worth tracker","Compare to the plan line","Decide: on track, or apply the fix rule","Write one decision in the review log"], why:"Measure, compare, decide, record."},
+  {t:"spot", q:"Which part of this plan is a mistake?", steps:["Start from the tracker's real number","Count extra debt payoff as saving","Assume 12% real so the 10-year goal is reached","Check each quarter in the monthly review"], a:2, why:"12% real is far above history. Use 7% or less."},
+  {t:"write", kind:"explain", q:"Explain to a new business owner why a $120,000-revenue year can leave net worth unchanged.", starter:"Revenue is what comes in, but net worth ...", look:["Net worth changes only by what's kept","Costs, owner spending, and taxes can use it all","Savings rate is the lever","Track net worth, not revenue, for wealth"]}
+ ],
+ sources:[["SEC Investor.gov: Compound interest calculator","https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"],["Federal Reserve: Survey of Consumer Finances (net worth data)","https://www.federalreserve.gov/econres/scfindex.htm"]]},
+
+"AI3": {title:"AI for monitoring: drift alerts, trends, and research checks", mins:45, split:[4,10,30], exMins:30, rw:true, ai:true,
+ skill:"Set up AI help that watches your plan and alerts you, with no ability to trade or move money, and verify every research answer against a primary source.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> An AI that "manages your investments" isn't safer because it's fast. Most of the value in this level comes from <b>not acting</b>: holding through drops and rebalancing once a year. The right job for AI here is to <b>watch and warn</b>, never to buy or sell.</p></div>
+<p>In AI1 and AI2 you used the autonomy ladder: Ask, Draft, Alert, Act. For investing, stop at <b>Alert</b>.</p>
+${VIZ.flow({title:"Three monitoring jobs that fit", sub:"Each one reads totals you give it. None can log in or trade.", steps:[{tag:"1", t:"Drift alert", d:"Monthly: you paste holding totals; it computes % vs target and flags anything past your band."},{tag:"2", t:"Trend summary", d:"Quarterly: net worth and savings rate vs the plan line, in plain words."},{tag:"3", t:"Research assistant", d:"Answers questions, but every number must link to a primary source you then open."}]})}
+<h3>Guardrails</h3>
+<ul><li><b>Totals only.</b> Paste "stocks $34,000, bonds $9,000." Never account numbers, logins, or statement files. Same rule as the rest of this course.</li>
+<li><b>No trading access.</b> Don't connect any AI tool to a brokerage login. Some apps offer it. Decline.</li>
+<li><b>Show the math.</b> Ask for the formula with each result, and spot-check one number with the Allocation and rebalance tool.</li>
+<li><b>Primary sources.</b> For any limit, rate, or rule, the AI must link IRS, SEC, FINRA, or the fund's prospectus. If it can't, treat the answer as a guess.</li>
+<li><b>Dated.</b> Limits change every year. Ask, "What year is this number for?"</li></ul>
+<h3>Common AI mistakes in this area</h3>
+<p>Last year's contribution limits. Mixing up the SEP's 25% (for employees) with the self-employed 20%. Saying a SEP lowers self-employment tax. "Average return" quoted as if it were guaranteed. You now know enough to catch each one.</p>`,
+ example:`<p><b>Worked example: a monthly drift alert prompt.</b> The Pine Coast owner writes this once, saves it, and pastes new totals each month:</p>
+<pre class="note">My target: 70% stocks, 25% bonds, 5% cash. Band: 5 points.
+This month's totals: stocks $34,000, bonds $9,000, cash $2,000.
+1) Show each % with the math. 2) Say if any part is outside the band.
+3) If so, list trades that use new money first. 4) Don't suggest
+any other changes or products. 5) End with: "Check with your rule."</pre>
+<p>AI's answer: stocks 75.6%, bonds 20.0%, cash 4.4%. Stocks are outside the band. Suggested: put the next $2,500 of contributions into bonds.</p>
+<p><b>Verify:</b> the Allocation and rebalance tool shows the same percentages. But the owner's next $2,500 of contributions is 5 months away. Their rule says rebalance now inside the Roth IRA, with no tax. So they sell $2,500 of stocks themselves. The AI alerted; the human decided and acted.</p>
+<h3>Your turn: finish this one</h3>
+<p>An AI research assistant tells Balsam Box's owner: "As a self-employed person you can put 25% of profit in a SEP, so on $18,000 that's $4,500, and it lowers your self-employment tax too."</p>
+<p>Find the two errors and the correct number.</p>
+<details><summary>Check your answer</summary><p>Error 1: self-employed owners use about <b>20% of net SE earnings</b>, not 25% of profit. Net SE earnings: $18,000 − $1,272 = $16,728; × 20% = <b>$3,346</b>. Error 2: a SEP <b>doesn't lower SE tax</b>. Source to cite: IRS Publication 560, chapter 5.</p></details>`,
+ exercise:{prompt:"Set up one AI monitoring job in the AI monitoring setup tool, run it once with real totals (no account numbers), and verify it.<br>\n<i>Job: ___. How often: ___. What I paste: ___. What it must return: ___. What it may not do: ___. First run result: ___. My check (tool or source): ___. Did they match? ___. One thing it got wrong or left out: ___. Decision I made myself: ___.</i><br>\n<b>A strong answer has:</b> a job at the Alert rung, totals only, a written list of what it can't do (no trading, no logins), one run with the output checked against a course tool or primary source, and a human decision.", tool:"aimonitor"},
+ quiz:[
+  {q:"The right autonomy rung for AI in investing is:", o:["Act: let it trade","Alert: watch and warn","None: never use AI","Draft: let it pick funds"], a:1, why:"Watch and warn; you decide and trade."},
+  {q:"What should you paste into an AI drift check?", o:["Brokerage login","Statement PDFs","Holding totals by type","Account numbers"], a:2, why:"Totals only."},
+  {q:"An AI says the 2026 IRA limit is $7,000. You should:", o:["Trust it","Ask what year it's for and check the IRS page","Use $7,000","Ignore IRAs"], a:1, why:"Limits change each year; 2026 is $7,500."},
+  {q:"An AI says a SEP lowers SE tax. That's:", o:["True","False","True for LLCs only","True above $50,000"], a:1, why:"Retirement contributions don't lower SE tax."}
+ ],
+ practice:[
+  {t:"num", q:"The AI reports stocks at 72%. Your totals: stocks $36,000, bonds $14,000. What is the right stock percent?", a:72, unit:"%", why:"$36,000 ÷ $50,000 = 72%. It matched."},
+  {t:"spot", q:"Which part of this AI setup breaks the guardrails?", steps:["Paste holding totals monthly","Ask for the math with each result","Connect it to the brokerage so it can rebalance automatically","Check one number with the course tool"], a:2, why:"No trading access. Stop at Alert."},
+  {t:"order", q:"Put a safe AI research check in order.", items:["Ask the question and require a primary source","Ask what year the number applies to","Open the source and find the number","Use it only if they match"], why:"Ask, date it, verify, then use."},
+  {t:"write", kind:"mistake", q:"An AI tells you: 'Stocks average 10%, so plan on 10% a year.' Explain what's wrong and how you'd rewrite the assumption.", starter:"The 10% is a long-run average before inflation ...", look:["10% is before inflation; about 7% real","Many years are negative","Use a real return and test a lower number","Cite the data source"]}
+ ],
+ sources:[["SEC Investor.gov: Artificial intelligence and investment fraud","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud"],["FINRA: Ask and check","https://finra.org/investors/ask-and-check"],["IRS Publication 560 (SEP rate for the self-employed)","https://www.irs.gov/publications/p560"]]}
 },
 
 outlines: {
@@ -652,14 +996,14 @@ outlines: {
 "2.6":["Your monthly money review","One-hour review that ties out and ends in one decision.","Two reviews"],
 "2.7":["Fraud, identity theft, and credit freezes","Lock down credit and tax identity; spot owner-targeted scams.","Identity protection plan"],
 "AI2":["AI for money admin","Documents, deadlines, and bill changes with checks.","One real AI run, verified"],
-"3.1":["How investing works","Risk, return, diversification, inflation, and compounding from primary data.","Explain 5 investing claims with evidence"],
-"3.2":["Index funds and fees","Read a prospectus, compare expense ratios, avoid high-fee traps (SEC Investor.gov).","Fund comparison of 3 options"],
-"3.3":["Retirement accounts for the self-employed","Roth IRA, traditional IRA, SEP IRA, Solo 401(k) with current limits.","Account choice memo with contribution plan"],
+"3.1":["Retirement accounts for the self-employed","Roth IRA, traditional IRA, SEP-IRA, Solo 401(k): what each saves you, and the April 2027 deadline.","Account choice with contribution plan"],
+"3.2":["How investing works","Risk, return, diversification, and inflation from a century of data.","Your return assumption, tested"],
+"3.3":["Index funds and fees","Read a prospectus fee table and compare expense ratios and loads.","Fund comparison of 3 real options"],
 "3.4":["Asset allocation and rebalancing","Match stocks and bonds to time horizon and risk; set a rebalancing rule.","Allocation and rebalancing rule"],
 "3.5":["Investor protection: fees, conflicts, and scams","Check an adviser on FINRA BrokerCheck and the SEC, read a fee disclosure, and spot investment fraud.","Adviser and product check on 2 real options"],
 "3.6":["Big purchases: car, home, equipment","Total cost of ownership, mortgages, buy vs lease.","Decision analysis for one big purchase"],
 "3.7":["Your net worth growth plan","Set 1, 5, and 10 year targets and the savings rate to hit them.","Net worth plan with projection"],
-"AI3":["AI for monitoring and rebalancing alerts","Drift alerts, spending trend summaries, research assistants with source checks.","AI monitoring setup with guardrails"],
+"AI3":["AI for monitoring","Drift alerts, trend summaries, and research checks, with no trading access.","One AI monitoring job, run and verified"],
 "4.1":["Entity choice and S corp election","When an S corp's reasonable salary plus distributions lowers tax, and what it costs.","Entity memo comparing total tax"],
 "4.2":["Tax-advantaged account strategy","Asset location, Roth conversions, HSAs.","Account location plan"],
 "4.3":["Borrowing when you're self-employed","What lenders want from owners (two years of returns), personal guarantees, and mortgages. Pairs with Business course lesson 4.3.","Loan readiness file and guarantee review"],
@@ -681,9 +1025,9 @@ diagnostic: [
  {q:"Self-employment tax is roughly:", o:["0% if you're small","15.3% of most of your net profit","7.65% of revenue","Only charged by Maine"], a:1, lesson:"1.7"},
  {q:"Federal estimated tax payments are due:", o:["Only April 15","April 15, June 15, September 15, January 15","Every month","When you file"], a:1, lesson:"1.7"},
  {q:"Which money task is safest to give an AI agent?", o:["Moving money between accounts","Categorizing exported transactions for your review","Applying for loans","Filing taxes"], a:1, lesson:"AI1"},
- {q:"$10,000 earning 7% a year for 30 years grows to about:", o:["$31,000","$76,000","$210,000","$17,000"], a:1, lesson:"3.1"},
- {q:"An index fund's expense ratio is:", o:["Its yearly return","The yearly % of your money it charges in fees","Its risk score","Its tax rate"], a:1, lesson:"3.2"},
- {q:"With a Roth IRA, you generally:", o:["Deduct now, pay tax later","Pay tax now, withdraw tax-free in retirement","Never pay tax on anything","Can't withdraw until 80"], a:1, lesson:"3.3"},
+ {q:"$10,000 earning 7% a year for 30 years grows to about:", o:["$31,000","$76,000","$210,000","$17,000"], a:1, lesson:"3.2"},
+ {q:"An index fund's expense ratio is:", o:["Its yearly return","The yearly % of your money it charges in fees","Its risk score","Its tax rate"], a:1, lesson:"3.3"},
+ {q:"With a Roth IRA, you generally:", o:["Deduct now, pay tax later","Pay tax now, withdraw tax-free in retirement","Never pay tax on anything","Can't withdraw until 80"], a:1, lesson:"3.1"},
  {q:"An S corp election can lower taxes because:", o:["S corps pay no tax at all","Profit above a reasonable salary avoids self-employment tax","It removes Maine tax","It doubles the standard deduction"], a:1, lesson:"4.1"}
 ],
 habits: [
@@ -694,7 +1038,7 @@ habits: [
  ["My business money is in its own account","1.5"],
  ["I've pulled my credit reports in the last 12 months","1.6"],
  ["I set aside a % of business income for taxes","1.7"],
- ["I contribute to a retirement account","3.3"],
- ["I have a will and named beneficiaries","4.3"]
+ ["I contribute to a retirement account","3.1"],
+ ["I have a will and named beneficiaries","4.4"]
 ]
 };

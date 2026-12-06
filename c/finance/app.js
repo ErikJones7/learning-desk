@@ -57,7 +57,8 @@ function skimSet() {
 const TOOLS = [
  ["networth","Net worth tracker"],["audit","Spending audit"],["budget","Zero-based budget"],["efund","Emergency and sinking funds"],
  ["accounts","Account map"],["debt","Debt payoff"],["compound","Compound growth"],["tax","Tax set-aside planner"],["aimoney","AI money planner"],
- ["payme","Owner pay planner"],["health","Health plan cost"],["dispute","Dispute letter"],["refi","Balance transfer vs loan"],["review","Monthly review checklist"],["protect","Identity protection plan"]];
+ ["payme","Owner pay planner"],["health","Health plan cost"],["dispute","Dispute letter"],["refi","Balance transfer vs loan"],["review","Monthly review checklist"],["protect","Identity protection plan"],
+ ["retire","Retirement account chooser"],["fees","Fund fee comparison"],["alloc","Allocation and rebalance"],["advcheck","Adviser check worksheet"],["buy","Big purchase cost"],["nwplan","Net worth plan"],["aimonitor","AI monitoring setup"]];
 const BIZLINKS = [["Business course: financial statements (3.1)"],["Business course: profit vs cash (3.3)"],["Business course: 13-week cash forecast tool"],["Business course: three-statement model tool"]];
 
 function rail(active) {
@@ -348,7 +349,7 @@ const FT = {
  compound: {title:"Compound growth", lede:"What steady saving grows to, and how much of it is growth rather than your own deposits.",
   f:[["start","Starting amount ($)",1000],["add","Added each month ($)",250],["rate","Yearly return (%)",7],["yrs","Years",30],["inf","Inflation (%)",3]],
   c:v => { const r = v.rate / 1200, n = Math.round(v.yrs * 12); let b = v.start; for (let i = 0; i < n; i++) b = b * (1 + r) + v.add; const dep = v.start + v.add * n, real = b / (1 + v.inf / 100) ** v.yrs;
-   return {label:`Value after ${num(v.yrs,0)} years`, big:money(b), rows:[["Your deposits",money(dep)],["Growth",money(b - dep)],["In today's dollars",money(real)],["Rule of 72: doubles every",v.rate>0?num(72/v.rate,1)+" years":"–"]], note:"Use 22% to see what card debt 'earns' for the lender. Investing returns aren't guaranteed; Level 3 covers realistic assumptions from historical data."}; }},
+   return {label:`Value after ${num(v.yrs,0)} years`, big:money(b), rows:[["Your deposits",money(dep)],["Growth",money(b - dep)],["In today's dollars",money(real)],["A 37% drop near the end (today's dollars)","−" + money(real * .37)],["Rule of 72: doubles every",v.rate>0?num(72/v.rate,1)+" years":"–"]], note:"Lesson 3.2 assumptions: stocks about 10% before inflation (7% real), bonds 4.5%, cash 3.4%, inflation 3%. Run a lower return too. Use 22% to see what card debt 'earns' for the lender."}; }},
  payme: {title:"Owner pay planner", lede:"Split real revenue into profit, owner pay, tax, and operating money, and set a steady paycheck from a slow month (lesson 2.1).",
   f:[["dep","Average monthly deposits, last 3 months ($)",3200],["pass","Pass-through costs: materials, subcontractors ($/mo)",800],["low","Deposits in your slowest recent month ($)",2400],["lowpass","Pass-through costs in that month ($)",600],["opex","Actual operating costs per month ($)",496],["pP","Profit (%)",5],["oP","Owner pay (%)",50],["tP","Tax (%)",15]],
   c:v => { const rr = v.dep - v.pass, rl = v.low - v.lowpass, xP = 100 - v.pP - v.oP - v.tP, opx = rr * xP / 100, pay = rl * v.oP / 100;
@@ -366,7 +367,42 @@ const FT = {
    const cur = run(v.bal, () => v.apr, v.pay), btBal = v.bal * (1 + v.fee / 100), bt = run(btBal, m => m <= v.promo ? 0 : v.after, v.pay), L = v.bal / (1 - v.lfee / 100), r = v.lapr / 1200, n = Math.max(1, Math.round(v.lterm)), lp = r ? L * r / (1 - (1 + r) ** -n) : L / n, lcost = lp * n - v.bal;
    const opts = [["Keep paying", cur.stuck ? Infinity : cur.i],["Balance transfer", bt.stuck ? Infinity : btBal - v.bal + bt.i],["Loan", lcost]], best = opts.slice().sort((a, b) => a[1] - b[1])[0];
    return {label:"Lowest total cost", big:best[0], rows:[["Keep paying: months / cost",cur.stuck ? "Never at this payment" : cur.m + " / " + money(cur.i)],["Transfer: months / cost",bt.stuck ? "Never" : bt.m + " / " + money(btBal - v.bal + bt.i)],["Transfer paid off inside promo?",bt.m <= v.promo ? "Yes" : "No: " + money(Math.max(0, btBal - v.pay * v.promo)) + " left at promo end"],["Loan: payment / months",money(lp, 2) + " / " + n],["Loan: total interest and fee",money(lcost)],["You'd borrow (to net the balance)",money(L)]],
-    note:"Applying is a hard inquiry: compare first, apply once. None of these works if the old card fills back up."}; }}
+    note:"Applying is a hard inquiry: compare first, apply once. None of these works if the old card fills back up."}; }},
+ retire: {title:"Retirement account chooser", lede:"What each account allows for 2026 and what a traditional (pre-tax) contribution actually saves you (lesson 3.1). Uses the same 2026 federal + Maine math as the Tax set-aside planner.",
+  f:[["profit","2026 business profit ($)",48000],["wages","W-2 wages from a job, if any ($)",0],["age","Your age at the end of 2026",34],["amt","Amount you plan to put in this year ($)",6000],["sehi","Health insurance premiums deducted ($)",0]],
+  c:v => { const base = taxCalc({profit:v.profit, wages:v.wages, sehi:v.sehi}), nse = Math.max(0, v.profit - base.half), old = v.age >= 50, er = Math.min(.2 * nse, 72000);
+   const def = Math.min(nse, 24500 + (old ? 8000 : 0)), solo = Math.min(nse, def + er, 72000 + (old ? 8000 : 0)), irL = 7500 + (old ? 1100 : 0), magi = base.agi, rothF = magi <= 153000 ? 1 : magi >= 168000 ? 0 : (168000 - magi) / 15000, roth = Math.min(nse + v.wages, irL * rothF);
+   const amt = Math.max(0, Math.min(v.amt, solo)), w = taxCalc({profit:v.profit, wages:v.wages, sehi:v.sehi, ret:amt}), saved = base.total - w.total, r = amt > 0 ? saved / amt : 0;
+   const pick = amt <= 0 ? "–" : r < .12 ? "Roth IRA" : r < .2 ? "Either: Roth or split" : "Traditional: SEP or Solo 401(k)";
+   return {label:"Rule-of-thumb pick", big:pick, rows:[["Net self-employment earnings",money(nse)],["SEP-IRA most (20%)",money(er)],["Solo 401(k) most",money(solo)],["Roth IRA most" + (rothF < 1 ? " (phasing out)" : ""),money(roth)],["Total tax with no contribution",money(base.total)],["Total tax with " + money(amt) + " traditional",money(w.total)],["Tax saved",money(saved) + " (" + pct(r, 1) + ")"],["Deadline for 2026","IRAs and a new Solo 401(k): April 15, 2027. SEP: filing deadline with extensions."]],
+    note:"Saved under 12%: Roth. 20% or more: traditional. Contributions never lower SE tax. If you also have a 401(k) at a job, your employee deferrals there share the $24,500 limit. 2026 limits from the IRS; single filer."}; }},
+ fees: {title:"Fund fee comparison", lede:"Ending values for the same plan in three funds, using expense ratios and loads from each prospectus fee table (lesson 3.3).",
+  f:[["amt","Starting amount ($)",10000],["add","Added each month ($)",300],["yrs","Years",25],["ret","Return before fees (%)",7],["e1","Fund 1 expense ratio (%)",0.04],["l1","Fund 1 sales load (%)",0],["e2","Fund 2 expense ratio (%)",0.75],["l2","Fund 2 sales load (%)",0],["e3","Fund 3 expense ratio + adviser fee (%)",1.75],["l3","Fund 3 sales load (%)",0]],
+  c:v => { const end = (e, l) => { let b = v.amt * (1 - l / 100); const n = Math.round(v.yrs * 12); for (let m = 0; m < n; m++) b = b * (1 + (v.ret - e) / 1200) + v.add * (1 - l / 100); return b; };
+   const E = [end(v.e1, v.l1), end(v.e2, v.l2), end(v.e3, v.l3)], hi = Math.max(...E), best = E.indexOf(hi) + 1, dep = v.amt + v.add * Math.round(v.yrs * 12);
+   return {label:"Lowest total cost", big:"Fund " + best, rows:[["You deposit",money(dep)],["Fund 1 ends at",money(E[0])],["Fund 2 ends at",money(E[1])],["Fund 3 ends at",money(E[2])],["Fund 2 costs you vs the best",money(hi - E[1])],["Fund 3 costs you vs the best",money(hi - E[2])],["First-year fee on " + money(v.amt) + ", fund 1 / 2 / 3",[v.e1, v.e2, v.e3].map(e => money(v.amt * e / 100)).join(" / ")]],
+    note:"Loads come off each deposit. Fees are taken monthly here; real funds take them daily, so results differ slightly. Returns aren't guaranteed; fees are."}; }},
+ alloc: {title:"Allocation and rebalance", lede:"Your mix today against your target, whether you're outside your band, and the trades that fix it, new money first (lesson 3.4). Enter totals only.",
+  f:[["s","Stocks today ($)",34000],["b","Bonds today ($)",9000],["c","Cash today ($)",2000],["ts","Target stocks (%)",70],["tb","Target bonds (%)",25],["band","Band (percentage points)",5],["nm","New money coming before you'd trade ($)",0]],
+  c:v => { const tc = 100 - v.ts - v.tb, T = v.s + v.b + v.c, T2 = T + v.nm, P = [v.s, v.b, v.c].map(x => T ? x / T * 100 : 0), tg = [v.ts, v.tb, tc], out = P.some((p, i) => Math.abs(p - tg[i]) > v.band);
+   const need = tg.map((t, i) => T2 * t / 100 - [v.s, v.b, v.c][i]), nmSplit = (() => { const pos = need.map(x => Math.max(0, x)), sp = pos.reduce((a, b) => a + b, 0); return pos.map(x => sp ? Math.min(x, v.nm * x / sp) : 0); })();
+   const after = [v.s, v.b, v.c].map((x, i) => x + nmSplit[i]), P2 = after.map(x => T2 ? x / T2 * 100 : 0), out2 = P2.some((p, i) => Math.abs(p - tg[i]) > v.band), trade = tg.map((t, i) => T2 * t / 100 - after[i]);
+   const f = x => (x >= 0 ? "buy " : "sell ") + money(Math.abs(x));
+   return {label: tc < 0 ? "Check targets" : "Verdict", big: tc < 0 ? "Targets add to more than 100%" : !out ? "Inside your band" : v.nm > 0 && !out2 ? "Fix it with new money" : "Rebalance", bad: tc < 0,
+    rows:[["Total",money(T)],["Stocks / bonds / cash now",P.map(p => num(p, 1) + "%").join(" / ")],["Target",tg.map(t => num(t, 1) + "%").join(" / ")],["Drift from target (points)",P.map((p, i) => (p - tg[i] >= 0 ? "+" : "") + num(p - tg[i], 1)).join(" / ")],["New money goes to stocks / bonds / cash",v.nm > 0 ? nmSplit.map(x => money(x)).join(" / ") : "No new money entered"],["Trades after new money: stocks",f(trade[0])],["Bonds",f(trade[1])],["Cash",f(trade[2])]],
+    note:"Selling in a taxable brokerage account can create a capital gain; inside an IRA or 401(k) it doesn't. Trades add to zero."}; }},
+ buy: {title:"Big purchase cost", lede:"Two options by total cost of ownership, with Maine 5.5% sales tax and town excise tax by vehicle age (lesson 3.6). Set MSRP to 0 for things with no excise, like equipment.",
+  f:[["keep","Years you'll keep it",6],["take","Your monthly take-home pay ($)",3400],["aP","A: price ($)",34000],["aM","A: original MSRP ($)",34000],["aAge","A: vehicle age in year 1 of ownership (1 = new)",1],["aD","A: down payment ($)",4000],["aR","A: loan APR (%)",7.54],["aT","A: loan months",60],["aRun","A: insurance, fuel, repairs ($/mo)",250],["aV","A: resale value at the end ($)",13000],["bP","B: price ($)",22000],["bM","B: original MSRP ($)",33000],["bAge","B: vehicle age in year 1 of ownership",4],["bD","B: down payment ($)",4000],["bR","B: loan APR (%)",9.5],["bT","B: loan months",48],["bRun","B: insurance, fuel, repairs ($/mo)",310],["bV","B: resale value at the end ($)",7000]],
+  c:v => { const EX = [.024, .0175, .0135, .01, .0065, .004], one = (P, M, age, D, R, T, run, V) => { const tax = P * .055, loan = Math.max(0, P + tax - D), r = R / 1200, n = Math.max(1, Math.round(T)), pay = loan ? (r ? loan * r / (1 - (1 + r) ** -n) : loan / n) : 0, int = pay * n - loan; let ex = 0; for (let y = 0; y < Math.round(v.keep); y++) ex += M * EX[Math.min(5, Math.max(1, Math.round(age)) - 1 + y)]; const tot = P + tax + int + ex + run * 12 * v.keep - V; return {tax, pay, int, ex, tot, mo: tot / (v.keep * 12)}; };
+   const A = one(v.aP, v.aM, v.aAge, v.aD, v.aR, v.aT, v.aRun, v.aV), B = one(v.bP, v.bM, v.bAge, v.bD, v.bR, v.bT, v.bRun, v.bV), w = A.tot <= B.tot ? "A" : "B";
+   return {label:"Lower cost per month, all in", big:"Option " + w + ": " + money(Math.abs(A.mo - B.mo)) + " a month less", rows:[["Loan payment: A / B",money(A.pay, 2) + " / " + money(B.pay, 2)],["Sales tax: A / B",money(A.tax) + " / " + money(B.tax)],["Loan interest: A / B",money(A.int) + " / " + money(B.int)],["Excise tax over the years kept: A / B",money(A.ex) + " / " + money(B.ex)],["Total cost of ownership: A / B",money(A.tot) + " / " + money(B.tot)],["Per month: A / B",money(A.mo) + " / " + money(B.mo)],["Share of take-home: A / B",pct(A.mo / v.take) + " / " + pct(B.mo / v.take)]],
+    note:"Course rule of thumb: all car costs under 15% of take-home, and the emergency fund still whole after the down payment. Excise rates from Maine Revenue Services; check your town's bill."}; }},
+ nwplan: {title:"Net worth plan", lede:"Where steady saving takes your net worth in 1, 5, and 10 years, and the monthly amount a goal needs (lesson 3.7). Today's dollars.",
+  f:[["nw","Net worth today ($)",-3600],["pm","Saved plus extra debt payoff per month ($)",800],["ret","Real return on what's invested (%)",5],["goal","10-year goal ($)",100000],["take","Monthly take-home pay ($)",3400]],
+  c:v => { const proj = (pm, y) => { let b = v.nw; for (let m = 0; m < y * 12; m++) b = b * (b > 0 ? 1 + v.ret / 1200 : 1) + pm; return b; }; let lo = 0, hi = Math.max(1000, v.goal); for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; proj(m, 10) < v.goal ? lo = m : hi = m; }
+   const y10 = proj(v.pm, 10);
+   return {label:"In 10 years", big:money(y10), bad: y10 < v.goal, rows:[["In 1 year",money(proj(v.pm, 1))],["In 5 years",money(proj(v.pm, 5))],["In 10 years",money(y10)],["Needed per month for the 10-year goal",money(hi)],["Gap per month",y10 >= v.goal ? "On track" : money(hi - v.pm)],["Savings rate",v.take > 0 ? pct(v.pm / v.take, 1) : "–"]],
+    note:"Return counts only once net worth is above zero; debt interest is in your budget. Don't raise the return to close a gap: raise saving, cut a cost, or move the date."}; }}
 };
 function fVals(id) { const st = S.tools[id] || {}; const v = {}; for (const [k,,d] of FT[id].f) v[k] = +(st[k] ?? d); return v; }
 function vFormTool(id) {
@@ -389,6 +425,12 @@ const FTVIZ = {
  refi: v => { const bal = v.bal; if (!(bal > 0) || !(v.pay > 0)) return ""; const path = (b, aprAt) => { const a = [[0, b]]; for (let m = 1; m <= 60 && b > 0.005; m++) { b += b * aprAt(m) / 1200; b -= Math.min(v.pay, b); a.push([m, b]); } return a; };
   const L = bal / (1 - v.lfee / 100), r = v.lapr / 1200, n = Math.max(1, Math.round(v.lterm)), lp = r ? L * r / (1 - (1 + r) ** -n) : L / n; let lb = L; const la = [[0, L]]; for (let m = 1; m <= Math.min(n, 60); m++) { lb = lb * (1 + r) - lp; la.push([m, Math.max(0, lb)]); }
   return VIZ.line({title:"Balance owed by month", h:200, x:{t:"Month", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Keep paying", pts:path(bal, () => v.apr)},{n:"Transfer", pts:path(bal * (1 + v.fee / 100), m => m <= v.promo ? 0 : v.after)},{n:"Loan", pts:la}], marks:[{x:v.promo, t:"Promo ends"}]}); },
+ fees: v => { const n = Math.round(v.yrs * 12); if (!(n > 0) || n > 1200) return ""; const path = (e, l) => { let b = v.amt * (1 - l / 100); const a = [[0, b]]; for (let m = 1; m <= n; m++) { b = b * (1 + (v.ret - e) / 1200) + v.add * (1 - l / 100); if (m % 12 === 0 || m === n) a.push([m / 12, b]); } return a; };
+  return VIZ.line({title:"Same deposits, different fees", h:220, x:{t:"Year", fmt:"n1"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Fund 1", pts:path(v.e1, v.l1)},{n:"Fund 2", pts:path(v.e2, v.l2)},{n:"Fund 3", pts:path(v.e3, v.l3)}]}); },
+ alloc: v => { const tc = 100 - v.ts - v.tb, T = v.s + v.b + v.c; if (!(T > 0) || tc < 0) return "";
+  return VIZ.stack({title:"Your mix vs target", fmt:"%", pct:true, rows:[{label:"Now", parts:[["Stocks", v.s / T * 100],["Bonds", v.b / T * 100],["Cash", v.c / T * 100]]},{label:"Target", parts:[["Stocks", v.ts],["Bonds", v.tb],["Cash", tc]]}]}); },
+ nwplan: v => { const a = []; let b = v.nw; a.push([0, b]); for (let m = 1; m <= 120; m++) { b = b * (b > 0 ? 1 + v.ret / 1200 : 1) + v.pm; if (m % 12 === 0) a.push([m / 12, b]); }
+  return VIZ.line({title:"Net worth path, today's dollars", h:200, x:{t:"Year", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Plan", pts:a},{n:"10-year goal", pts:[[0, v.goal],[10, v.goal]]}]}); },
  compound: v => { const r = v.rate / 1200, n = Math.round(v.yrs * 12); if (!(n > 0) || n > 1200) return ""; let b = v.start; const a = [[0, b]], d = [[0, v.start]];
   for (let i = 1; i <= n; i++) { b = b * (1 + r) + v.add; if (i % 12 === 0 || i === n) { a.push([i / 12, b]); d.push([i / 12, v.start + v.add * i]); } }
   return VIZ.line({title:"Balance vs your own deposits", sub:"The gap between the lines is growth.", h:220, x:{t:"Year", fmt:"n1"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Balance", pts:a},{n:"Your deposits", pts:d}]}); }
@@ -511,7 +553,43 @@ IF SOMETHING HAPPENS
 1. Call the bank or card fraud line from the number on the card
 2. IdentityTheft.gov for a recovery plan and report
 3. Keep freezes on and add a fraud alert
-4. Tax identity theft: follow the IRS identity theft steps`}
+4. Tax identity theft: follow the IRS identity theft steps`},
+ advcheck: {title:"Adviser check worksheet", lede:"Record what you found when you checked a person, firm, or product (lesson 3.5). Free lookups: FINRA BrokerCheck, adviserinfo.sec.gov, and the firm's Form CRS at investor.gov/crs.",
+  f:[["who","Person or firm, and product","Jane Example, Example Wealth LLC: managed account"],["reg","Registered? Where you checked (paste link)","Yes: SEC adviser search, adviserinfo.sec.gov/..."],["disc","Disclosures found","None / 1 customer complaint in 2019, settled"],["paid","How they're paid (from Form CRS)","1% of assets a year, plus fund expense ratios"],["cost","Total yearly cost in dollars on your amount","$25,000 × (1% + 0.6%) = $400 a year"],["conf","Conflicts quoted from Form CRS","\"We earn more when you keep more assets with us\""],["alt","Do-it-yourself comparison","Total market index fund at 0.04% = $10 a year"],["flags","Red flags","None found / guaranteed return, urgency, unregistered"],["dec","Decision and why","Not now: $390 a year more than doing it myself for a simple plan"]],
+  g:v => `ADVISER / PRODUCT CHECK · ${today()}
+
+WHO: ${v.who}
+REGISTERED: ${v.reg}
+DISCLOSURES: ${v.disc}
+
+HOW THEY'RE PAID: ${v.paid}
+TOTAL YEARLY COST: ${v.cost}
+CONFLICTS (from Form CRS): ${v.conf}
+DO-IT-YOURSELF COMPARISON: ${v.alt}
+
+RED FLAGS: ${v.flags}
+
+DECISION: ${v.dec}
+
+Checklist: [ ] BrokerCheck  [ ] SEC adviser search  [ ] Form CRS read  [ ] Cost asked in writing
+Report suspected fraud: sec.gov/tcr and the Maine Office of Securities.`},
+ aimonitor: {title:"AI monitoring setup", lede:"Write one AI monitoring job at the Alert rung: it watches and warns, you decide and act (lesson AI3). Totals only; never account numbers or logins.",
+  f:[["job","Job","Monthly drift alert for my Roth IRA"],["freq","How often","3rd of each month, during my monthly review"],["paste","What I paste (totals only)","Stocks $____, bonds $____, cash $____"],["ret","What it must return","Each % with the math; flag anything past my 5-point band; trades using new money first"],["not","What it may not do","Trade, log in, suggest new products, change my targets"],["chk","How I verify","Allocation and rebalance tool; one number by hand"]],
+  g:v => `AI MONITORING JOB · ${today()}
+Rung: ALERT (watch and warn only)
+
+JOB: ${v.job}
+WHEN: ${v.freq}
+
+PROMPT TO SAVE:
+"${v.job}. Here are this period's totals: ${v.paste}.
+Return: ${v.ret}.
+Do not: ${v.not}.
+Show the math for every number, say what year any limit or rule is for, and link a primary source (IRS, SEC, FINRA, or the fund's prospectus) for any fact. End with: Check with your rule."
+
+VERIFY EVERY RUN: ${v.chk}
+
+RUN LOG: date | result | matched my check? | my decision`}
 };
 function vGen(id) {
   const T = GEN[id], st = S.tools[id] || {};

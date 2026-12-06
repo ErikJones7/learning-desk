@@ -233,6 +233,34 @@ window.DASH_META = [
    [
     "protect",
     "Identity protection plan"
+   ],
+   [
+    "retire",
+    "Retirement account chooser"
+   ],
+   [
+    "fees",
+    "Fund fee comparison"
+   ],
+   [
+    "alloc",
+    "Allocation and rebalance"
+   ],
+   [
+    "advcheck",
+    "Adviser check worksheet"
+   ],
+   [
+    "buy",
+    "Big purchase cost"
+   ],
+   [
+    "nwplan",
+    "Net worth plan"
+   ],
+   [
+    "aimonitor",
+    "AI monitoring setup"
    ]
   ],
   "crit": [
@@ -251,7 +279,15 @@ window.DASH_META = [
    "1.7",
    "AI1",
    "2.1",
-   "2.5"
+   "2.5",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5",
+   "3.6",
+   "3.7",
+   "AI3"
   ]
  },
  {
