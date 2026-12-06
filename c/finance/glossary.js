@@ -1197,7 +1197,7 @@ window.GLOSSARY = [
 ],
 [
 "trigger",
-"The event that starts an automation, like a missed call or a new row in a sheet.",
+"An event that starts something. In automation: what starts a workflow, like a missed call or a new row in a sheet. In sales outreach: a real, current reason to contact a prospect, like a new location or a telling review.",
 {
 "alias": [
 "triggers"
@@ -1662,8 +1662,180 @@ window.GLOSSARY = [
 {
 "cs": true,
 "alias": [
-"Form W-4"
+"Form W-4",
+"W-4ME"
 ]
+}
+],
+[
+"H1",
+"The main heading on a web page. Use one per page, saying plainly what the page is about.",
+{
+"cs": true
+}
+],
+[
+"SPF",
+"Sender Policy Framework: a DNS record that lists which servers may send email for your domain, so receivers trust it.",
+{
+"cs": true
+}
+],
+[
+"DKIM",
+"DomainKeys Identified Mail: a digital signature on your emails that proves they really came from your domain.",
+{
+"cs": true
+}
+],
+[
+"DMARC",
+"A DNS record that tells inboxes what to do with email that fails SPF or DKIM checks. Required for senders of 5,000+ emails a day to Gmail.",
+{
+"cs": true
+}
+],
+[
+"BCC",
+"Blind carbon copy: sending one email to many people without showing their addresses. Don't use it for marketing lists.",
+{
+"cs": true
+}
+],
+[
+"map pack",
+"The map and top three local businesses Google shows for searches like \"plumber near me\"."
+],
+[
+"Search Console",
+"Google's free tool that shows which searches your site appears for, how often it's clicked, and its average position.",
+{
+"alias": [
+"Google Search Console"
+]
+}
+],
+[
+"Keyword Planner",
+"A free tool inside Google Ads that estimates how many people search for a word or phrase each month."
+],
+[
+"title element",
+"The page title in your site's code. Google often shows it as the blue link in search results.",
+{
+"alias": [
+"title tag"
+]
+}
+],
+[
+"search intent",
+"What the searcher wants: to buy, to compare, or to learn."
+],
+[
+"Do Not Call Registry",
+"The national list of phone numbers that telemarketers may not call. Most calls to businesses are exempt.",
+{
+"alias": [
+"Do Not Call",
+"National Do Not Call Registry"
+]
+}
+],
+[
+"news hook",
+"The reason a story is news now: something new, local, surprising, or tied to the season."
+],
+[
+"source pack",
+"A bundle of your real facts, customer words, proof, and rules that you give AI so its drafts are accurate."
+],
+[
+"scaled content abuse",
+"Google's spam policy against making many pages, often with AI, that add no value for readers."
+],
+[
+"welcome sequence",
+"A short series of automatic emails sent to new subscribers, from delivering the signup offer to the first offer."
+],
+[
+"wholesale",
+"Selling to shops at a lower price so they can resell your product to their customers at retail price."
+],
+[
+"SEC",
+"Securities and Exchange Commission: the US agency that oversees public companies and stock markets. Public companies file their reports with it.",
+{
+"cs": true
+}
+],
+[
+"EDGAR",
+"The SEC's free online database of company filings, including every public company's yearly 10-K.",
+{
+"cs": true
+}
+],
+[
+"FICA",
+"Social Security and Medicare taxes on wages: 7.65% from the employee's pay plus 7.65% from the employer.",
+{
+"cs": true
+}
+],
+[
+"FUTA",
+"Federal unemployment tax, paid only by employers: usually 0.6% of the first $7,000 of each worker's pay after the state credit.",
+{
+"cs": true
+}
+],
+[
+"Maine UC",
+"Maine unemployment insurance contributions, paid by employers on the first $12,000 of each worker's pay. Reported quarterly on Form ME UC-1.",
+{
+"cs": true,
+"alias": [
+"UC",
+"UC-1",
+"ME UC-1"
+]
+}
+],
+[
+"W-2",
+"The yearly form an employer gives each employee, and the government, showing wages paid and taxes withheld. Due January 31. Form W-3 sums them up.",
+{
+"cs": true,
+"alias": [
+"W-3",
+"Form W-2",
+"Forms W-2"
+]
+}
+],
+[
+"I-9",
+"The federal form that confirms a new employee can legally work in the US. Must be completed by their third day of work.",
+{
+"cs": true,
+"alias": [
+"Form I-9"
+]
+}
+],
+[
+"SEO",
+"Search engine optimization: improving a website so it shows up higher in Google search results without paying for ads.",
+{
+"cs": true
+}
+],
+[
+"FDA",
+"Food and Drug Administration: the federal agency whose Food Code sets the food-safety rules Maine uses.",
+{
+"cs": true
 }
 ]
 ];
