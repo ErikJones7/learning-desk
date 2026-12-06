@@ -1364,6 +1364,25 @@ window.GLOSSARY = [
 }
 ],
 [
+"EIN",
+"Employer Identification Number: a free federal tax ID for a business, issued by the IRS. Sole proprietors without employees often don't have one yet.",
+{
+"alias": [
+"EINs"
+]
+}
+],
+[
+"Account SID",
+"Your Twilio account's ID, shown on the Console home page. It pairs with the Auth Token, which is a password: keep both in credential managers only.",
+{
+"alias": [
+"SID"
+],
+"cs": true
+}
+],
+[
 "A2P",
 "Application-to-person: texts sent by software, not typed by a person on a phone."
 ],

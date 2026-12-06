@@ -31,7 +31,7 @@ lessons: {
 <table class="t"><tr><th>Number</th><th>Question it answers</th><th>Formula</th></tr>
 <tr><td><b>Net worth</b></td><td>Where do I stand today?</td><td>What you own (assets) − what you owe (liabilities)</td></tr>
 <tr><td><b>Cash flow</b></td><td>Which direction am I moving each month?</td><td>Money in − money out</td></tr></table>
-<p>Net worth is your personal <b>balance sheet</b>. Monthly cash flow is your personal <b>income statement</b>. Your business has the same two statements (the business course teaches them in lesson 3.1), and early on the two blur: money you leave in the business, or debt you take on for it, shows up in both.</p>
+<p>Net worth is your personal <b>balance sheet</b>. Monthly cash flow is your personal <b>income statement</b>. Your business has the same two statements (the <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 3.1</a> teaches you to read them; lesson 3.2 links them in a model), and early on the two blur: money you leave in the business, or debt you take on for it, shows up in both.</p>
 <p><b>Rules a pro follows when listing assets</b></p>
 <ul><li>Use the balance on the latest statement, not memory.</li>
 <li>Value a car at what it would sell for today (a pricing guide's private-party value), not what you paid.</li>
@@ -70,7 +70,7 @@ ${VIZ.waterfall({title:"From what you own to net worth", sub:"Start with total a
  ],
  sources:[["CFPB Your Money, Your Goals toolkit (net worth and cash flow tools)","https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/"]]},
 
-"1.2": {title:"Read your raw statements: the 90-day spending audit", mins:45, split:[2,12,30], exMins:30, rw:true,
+"1.2": {title:"Read your raw statements: the 90-day spending audit", mins:45, split:[4,12,30], exMins:30, rw:true,
  skill:"Turn 90 days of bank and card statements into category totals and find your three biggest leaks.",
  core:`<p>Budgets built from memory miss 20 to 30% of spending in practice, mostly small card purchases and annual bills. Pros skip the guessing and go to the <b>raw material</b>: the last 90 days of every bank and card statement.</p>
 <p><b>The audit, step by step</b></p>
@@ -80,6 +80,17 @@ ${VIZ.waterfall({title:"From what you own to net worth", sub:"Start with total a
 <li>Total each category per month, then average the three months.</li>
 <li>Mark each category <b>need</b>, <b>want</b>, or <b>save/debt</b>.</li>
 <li>Scan for subscriptions you forgot, fees (overdraft, late, foreign transaction), and any business costs paid from personal accounts.</li></ol>
+<div class="card lime"><p><b>How to: merge your statements and total them in Google Sheets</b> (Excel works the same way)</p>
+<ol><li><b>Download.</b> On each bank and card website, open the account's activity, choose the last 3 full months, and pick Download or Export as CSV.</li>
+<li><b>Import.</b> In a blank Google Sheet: File, Import, Upload, choose the CSV, then "Insert new sheet". Repeat for each file. (Excel: Data, From Text/CSV.)</li>
+<li><b>Combine.</b> Make a tab called All with six columns: Date, Description, Amount, Account, Category, Month. Paste each file's rows in, and type the account name (Checking, Card A) in the Account column. Delete any column that shows an account number.</li>
+<li><b>Make signs match.</b> Banks often show spending as negative and card companies as positive. Pick one: spending positive. To flip a column, put =-c2 in a spare column (Sheets capitalizes formulas for you), fill it down, then copy and paste "values only" back over Amount.</li>
+<li><b>Remove double counts.</b> Data, Create a filter. Filter Description for words like "payment", "transfer" and "autopay", and delete the card payments and moves between your own accounts.</li>
+<li><b>Add the month.</b> In the first row of the Month column type =text(a2,"yyyy-mm") and fill it down.</li>
+<li><b>Tag categories.</b> Sort by Description so the same store sits together, type the category once, and fill it down. This is the slow step: about 30 to 45 minutes for 3 months.</li>
+<li><b>Total.</b> Insert, Pivot table. Rows: Category. Columns: Month. Values: Amount, summarized by sum. Or use a formula: =sumifs(c:c, e:e, "Groceries", f:f, "2026-10") adds Amount wherever Category is Groceries and Month is October 2026.</li>
+<li><b>Check it ties.</b> The pivot's grand total for each month should equal the purchases on that month's statements, minus what you deleted in step 5. If it's off by more than a few dollars, look for a missing file or a row with the wrong sign.</li></ol>
+<p class="note" style="margin-bottom:0">Type each category's three monthly totals into the Spending audit tool. The spreadsheet stays in your own account; don't share it.</p></div>
 <p><b>Privacy rule for this course:</b> never paste statements, account numbers, or logins into this app, the tutor, or any chat. Type only category totals. Lesson AI1 covers the safe way to let an AI help.</p>
 <p><b>Other raw sources</b> to read once a year: pay stubs (what's withheld and why), last year's tax return (your real tax rate), and loan agreements (true APR, fees, prepayment rules).</p>`,
  example:`<p><b>Worked example (illustrative).</b> Three months of eating out came to $310, $265, and $380. Average $318, which the person had guessed at "about $150". Subscriptions totaled $94 a month across 11 services, 4 unused. Two $35 late fees on Card B. One $129 design-software charge was a business cost on a personal card.</p>
@@ -110,7 +121,7 @@ ${VIZ.waterfall({title:"From what you own to net worth", sub:"Start with total a
 <li>Extra debt payments on the most expensive debt (lesson 1.6).</li>
 <li>Wants, with a set amount, not "whatever's left".</li>
 <li>A small buffer line for the unexpected.</li></ol>
-<p><b>Uneven income (business owners):</b> budget on a <b>baseline</b>: your lowest month of the last 6, or what the business pays you on a fixed schedule. Any month you earn more, the extra goes in a fixed order: tax set-aside first, then emergency fund, then debt. Better still, pay yourself the same amount every two weeks from the business account, so your personal budget sees a steady paycheck. The business course covers owner pay in Level 2.</p>
+<p><b>Uneven income (business owners):</b> budget on a <b>baseline</b>: your lowest month of the last 6, or what the business pays you on a fixed schedule. Any month you earn more, the extra goes in a fixed order: tax set-aside first, then emergency fund, then debt. Better still, pay yourself the same amount every two weeks from the business account, so your personal budget sees a steady paycheck. The <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.5</a> puts owner pay into your 13-week cash forecast. Money lesson 2.7, coming in Level 2, turns it into a written owner pay policy; until then, put your owner pay on the baseline income line of the Zero-based budget tool.</p>
 <p>Review weekly for 10 minutes. At month end, compare plan vs actual, and adjust next month's plan, not your goals.</p>`,
  example:`<p><b>Worked example (illustrative).</b> Baseline take-home: $4,000 a month (steady owner pay plus part-time wages). From the audit:</p>
 <table class="t"><tr><th>Line</th><th>Plan</th></tr>
@@ -144,7 +155,7 @@ ${VIZ.stack({title:"This budget vs the 50/30/20 guide", sub:"Same $4,000 a month
 <ol><li>Starter: one month of essentials.</li><li>Stable: 3 months.</li><li>Full: 6 months (business owners).</li></ol>
 <p><b>Where to keep it:</b> safe, easy to reach, and a little out of sight. An FDIC-insured bank or NCUA-insured credit union savings account, ideally a high-yield one at a different bank from your checking, fits. Not in stocks: emergencies and market drops often arrive together.</p>
 <p><b>Sinking fund math:</b> annual cost ÷ months until due = monthly amount. Keep them in labeled savings "buckets" (many banks offer these).</p>
-<p><b>Business note:</b> your business needs its own cash reserve too; the business course covers this in its cash flow lessons. Don't let one fund quietly cover the other.</p>`,
+<p><b>Business note:</b> your business needs its own cash reserve too; the <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.5</a> builds it with a 13-week cash forecast, and lesson 2.2 sizes the startup cushion. Don't let one fund quietly cover the other.</p>`,
  example:`<p><b>Worked example (illustrative, from the budget in 1.3).</b> Essentials: rent and utilities $1,380 + groceries $420 + car $210 + health $180 + debt minimums $526 = <b>$2,716 a month</b>.</p>
 <ul><li>Starter goal: $2,716. Stable: $8,148. Full (6 months): $16,296.</li>
 <li>At $250 a month plus the $1,200 already saved, the starter goal is reached in month 7 ($1,516 to go ÷ $250 = 6.1 months). Adding one $1,000 good business month gets there in month 3.</li></ul>
@@ -180,7 +191,7 @@ ${VIZ.line({title:"Emergency fund growth at $250 a month", sub:"Starting from $1
 <p><b>Why separate business money?</b> The IRS requires records that support every business expense, and mixing makes that painful. Separate accounts make bookkeeping fast, deductions provable, and, if you form an LLC, they help keep its liability protection intact.</p>
 <p><b>Automate on payday:</b> owner pay moves to personal checking on a fixed schedule; the same day, transfers move to savings and sinking funds; bills autopay at least the minimum; you review once a week.</p>
 <p><b>Deposit insurance:</b> FDIC (banks) and NCUA (credit unions) insure up to $250,000 per depositor, per institution, per ownership category. Check the bank is insured before opening.</p>
-<p>The business course teaches the full business setup (Level 2) and the Profit First allocation method comes in Level 2 here.</p>`,
+<p>The <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.1</a> walks through registering the business and opening its bank account, and lesson 2.4 sets up the books. The Profit First allocation method is Money lesson 2.5, coming in Level 2; until then, write your percentages into the Account map tool.</p>`,
  example:`<p><b>Worked example (illustrative).</b> A client pays $800 into business checking. On the 1st and 15th: 25% of deposits since last transfer moves to business tax savings; $1,000 owner pay moves to personal checking. On the 2nd and 16th: $125 to emergency savings, $107 to sinking funds, $100 extra to Card A. Rent, phone, and insurance autopay on the 3rd.</p>
 ${VIZ.tree({title:"Where each dollar goes, automatically", sub:"Step 1, on the 1st and 15th: business checking splits.", q:"Client pays $800 → Business checking (all business income and costs)",
  br:[{w:"25% of deposits", t:"Business tax savings", d:"For quarterly estimated taxes (lesson 1.7)", tone:"wait"},{w:"$1,000 on the 1st and 15th", t:"Owner pay → personal checking", tone:"good"},{w:"As they come", t:"Business costs", d:"Software, insurance, contractors"}]})}
@@ -248,7 +259,7 @@ ${VIZ.line({title:"Total debt: minimums only vs $200 extra (avalanche)", sub:"Fr
 <p><b>Quarterly estimated payments.</b> If you expect to owe $1,000 or more beyond withholding, the IRS wants payments by <b>April 15, June 15, September 15, and January 15</b>. Maine uses the same dates (Form 1040ES-ME). Your next one is <b>January 15, 2027</b>, for September to December 2026 income.</p>
 ${VIZ.timeline({title:"2027 estimated tax due dates (federal and Maine)", sub:"Each payment covers the months before it.", items:[{w:"Jan 15, 2027", t:"Q4 2026", d:"Sep to Dec 2026 income", hot:1},{w:"Apr 15, 2027", t:"Q1 2027", d:"Jan to Mar"},{w:"Jun 15, 2027", t:"Q2 2027", d:"Apr and May"},{w:"Sep 15, 2027", t:"Q3 2027", d:"Jun to Aug"},{w:"Jan 18, 2028", t:"Q4 2027", d:"Sep to Dec"}]})}
 <p><b>Safe harbor:</b> you avoid the federal underpayment penalty if you pay at least 90% of this year's tax or 100% of last year's total tax (110% if last year's AGI was over $150,000). Paying last year's tax ÷ 4 each quarter is the simplest safe plan once you have a prior-year return.</p>
-<p><b>The habit:</b> move a fixed % of every business deposit to tax savings (lesson 1.5). Use the Tax set-aside planner to find your %. This is an estimate to plan with, not tax advice; confirm with a CPA or enrolled agent when your income settles. The business course lesson 2.7 covers deductions and records.</p>
+<p><b>The habit:</b> move a fixed % of every business deposit to tax savings (lesson 1.5). Use the Tax set-aside planner to find your %. This is an estimate to plan with, not tax advice; confirm with a CPA or enrolled agent when your income settles. The <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.7</a> covers deductions and the tax side of owner draws, and lesson 2.4 covers the records that prove them.</p>
 <h3>How the pieces fit, in plain words</h3>
 <ul><li><b>A deduction</b> lowers the income that tax is figured on. It doesn't come off your tax bill dollar for dollar. A $1,000 deduction at a 10% rate saves $100.</li>
 <li><b>AGI</b> (adjusted gross income) is your income after a few adjustments, like half of self-employment tax. Many rules start from it.</li>
@@ -291,7 +302,7 @@ ${VIZ.flow({title:"The money autonomy ladder", sub:"Nothing on any rung moves mo
 <li>Agents never move money, pay bills, apply for credit, or file taxes on their own.</li>
 <li>Check the agent's totals against the statement each month; if they don't tie, find out why.</li>
 <li>Treat any message asking you to "verify" an account or move money as a scam until proven otherwise.</li></ul>
-<p><b>Good first jobs:</b> categorizing exported transactions, a weekly "what changed" summary, a bill and tax-date calendar with reminders, and a subscription audit every quarter. Accounting software like QuickBooks or Wave already includes AI categorization for the business side (Level 2).</p>`,
+<p><b>Good first jobs:</b> categorizing exported transactions, a weekly "what changed" summary, a bill and tax-date calendar with reminders, and a subscription audit every quarter. Accounting software like QuickBooks or Wave already includes AI categorization for the business side. The <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.4</a> sets up the books now; Money lesson 2.4, coming in Level 2, adds the monthly close.</p>`,
  example:`<p><b>Worked example.</b> Once a month, export each account's CSV, delete account numbers, and give the agent this instruction: "Categorize these transactions into my budget categories, total each one, compare to my plan, list anything over plan by more than 10%, any new recurring charge, and any fee. Don't recommend investments."</p>
 <p>Ten minutes of review replaces about two hours of manual sorting. Then a calendar agent sends reminders 7 days before each card due date and each tax deadline (next: January 15, 2027). Both are rung 2 and 3: nothing moves without you.</p>`,
  exercise:{prompt:"In the AI money planner, list 8 recurring money tasks with minutes per month and rate them. Pick your top 2. For each, write the rung you'll start on, exactly what data it gets (and what it never gets), and how you'll check its work.", tool:"aimoney"},
