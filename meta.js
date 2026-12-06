@@ -261,6 +261,38 @@ window.DASH_META = [
    [
     "aimonitor",
     "AI monitoring setup"
+   ],
+   [
+    "scorp",
+    "S corp comparison"
+   ],
+   [
+    "convert",
+    "Roth conversion planner"
+   ],
+   [
+    "loanready",
+    "Loan readiness"
+   ],
+   [
+    "estate",
+    "Estate checklist"
+   ],
+   [
+    "riskcheck",
+    "Personal risk check"
+   ],
+   [
+    "fi",
+    "Financial independence calculator"
+   ],
+   [
+    "team",
+    "Team builder"
+   ],
+   [
+    "aigov",
+    "AI governance policy"
    ]
   ],
   "crit": [
@@ -287,7 +319,13 @@ window.DASH_META = [
    "3.5",
    "3.6",
    "3.7",
-   "AI3"
+   "AI3",
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.5",
+   "4.6",
+   "AI4"
   ]
  },
  {

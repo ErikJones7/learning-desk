@@ -58,7 +58,8 @@ const TOOLS = [
  ["networth","Net worth tracker"],["audit","Spending audit"],["budget","Zero-based budget"],["efund","Emergency and sinking funds"],
  ["accounts","Account map"],["debt","Debt payoff"],["compound","Compound growth"],["tax","Tax set-aside planner"],["aimoney","AI money planner"],
  ["payme","Owner pay planner"],["health","Health plan cost"],["dispute","Dispute letter"],["refi","Balance transfer vs loan"],["review","Monthly review checklist"],["protect","Identity protection plan"],
- ["retire","Retirement account chooser"],["fees","Fund fee comparison"],["alloc","Allocation and rebalance"],["advcheck","Adviser check worksheet"],["buy","Big purchase cost"],["nwplan","Net worth plan"],["aimonitor","AI monitoring setup"]];
+ ["retire","Retirement account chooser"],["fees","Fund fee comparison"],["alloc","Allocation and rebalance"],["advcheck","Adviser check worksheet"],["buy","Big purchase cost"],["nwplan","Net worth plan"],["aimonitor","AI monitoring setup"],
+ ["scorp","S corp comparison"],["convert","Roth conversion planner"],["loanready","Loan readiness"],["estate","Estate checklist"],["riskcheck","Personal risk check"],["fi","Financial independence calculator"],["team","Team builder"],["aigov","AI governance policy"]];
 const BIZLINKS = [["Business course: financial statements (3.1)"],["Business course: profit vs cash (3.3)"],["Business course: 13-week cash forecast tool"],["Business course: three-statement model tool"]];
 
 function rail(active) {
@@ -402,7 +403,36 @@ const FT = {
   c:v => { const proj = (pm, y) => { let b = v.nw; for (let m = 0; m < y * 12; m++) b = b * (b > 0 ? 1 + v.ret / 1200 : 1) + pm; return b; }; let lo = 0, hi = Math.max(1000, v.goal); for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; proj(m, 10) < v.goal ? lo = m : hi = m; }
    const y10 = proj(v.pm, 10);
    return {label:"In 10 years", big:money(y10), bad: y10 < v.goal, rows:[["In 1 year",money(proj(v.pm, 1))],["In 5 years",money(proj(v.pm, 5))],["In 10 years",money(y10)],["Needed per month for the 10-year goal",money(hi)],["Gap per month",y10 >= v.goal ? "On track" : money(hi - v.pm)],["Savings rate",v.take > 0 ? pct(v.pm / v.take, 1) : "–"]],
-    note:"Return counts only once net worth is above zero; debt interest is in your budget. Don't raise the return to close a gap: raise saving, cut a cost, or move the date."}; }}
+    note:"Return counts only once net worth is above zero; debt interest is in your budget. Don't raise the return to close a gap: raise saving, cut a cost, or move the date."}; }},
+ scorp: {title:"S corp comparison", lede:"Total 2026 tax as a sole proprietor vs an S corporation paying you a reasonable salary, including the extra costs (lesson 4.1). Single filer, federal + Maine. Have a CPA check it before you file Form 2553.",
+  f:[["profit","Business profit before your salary ($)",90000],["sal","Reasonable salary ($)",50000],["extra","Extra yearly costs: payroll service + business return ($)",2100],["uc","Maine unemployment tax applies? (1 = yes, 0 = no)",1]],
+  c:v => { const sp = taxCalc({profit:v.profit}), sal = Math.max(0, Math.min(v.sal, v.profit)), fica = Math.min(sal, TAX.ssBase) * .124 + sal * .029, er = fica / 2, futa = sal > 0 ? Math.min(sal, 7000) * .006 : 0, uc = v.uc ? Math.min(sal, 12000) * .0254 : 0;
+   const k1 = v.profit - sal - er - futa - uc - v.extra, agi = sal + k1, ti0 = Math.max(0, agi - TAX.fedStd), qbi = .2 * Math.min(Math.max(0, k1), ti0), fed = brk(ti0 - qbi, TAX.fed), me = brk(Math.max(0, agi - TAX.meStd - TAX.meEx), TAX.me), tot = fica + futa + uc + v.extra + fed + me, save = sp.total - tot;
+   const nse = v.profit - sp.half, soloSP = Math.min(nse, 24500 + .2 * nse, 72000), soloS = Math.min(sal, 24500) + Math.min(.25 * sal, 72000 - Math.min(sal, 24500));
+   return {label:"S corp saves per year", big:money(save), bad: save < 0, rows:[["Sole proprietor: SE tax / income tax",money(sp.se) + " / " + money(sp.fed + sp.me)],["Sole proprietor total",money(sp.total)],["S corp: payroll tax on salary",money(fica)],["S corp: unemployment taxes",money(futa + uc)],["S corp: extra costs",money(v.extra)],["S corp: federal / Maine income tax",money(fed) + " / " + money(me)],["S corp total",money(tot)],["Solo 401(k) room: sole prop / S corp",money(soloSP) + " / " + money(soloS)],["Social Security earnings counted: sole prop / S corp",money(Math.min(v.profit * .9235, TAX.ssBase)) + " / " + money(sal)]],
+    note: save < 0 ? "At this profit the S corp costs more than it saves. Re-check when profit grows." : "Saving is after extra costs. Election deadline for 2027: March 15, 2027. Salary must be defensible with wage data. A CPA review lesson."}; }},
+ convert: {title:"Roth conversion planner", lede:"Extra 2026 tax from moving money out of a traditional IRA or SEP into a Roth IRA, and how much fits at 0% (lesson 4.2). Same federal + Maine math as the Tax set-aside planner.",
+  f:[["profit","Business profit this year ($)",14000],["wages","Other wages ($)",0],["amt","Amount to convert ($)",15000]],
+  c:v => { const base = taxCalc({profit:v.profit, wages:v.wages}), x = a => taxCalc({profit:v.profit, wages:v.wages + a}).total - base.total, find = test => { let lo = 0, hi = 400000; for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; test(m) ? lo = m : hi = m; } return lo; };
+   const zero = find(a => x(a) <= 1), to12 = find(a => taxCalc({profit:v.profit, wages:v.wages + a}).ti <= 50400), ex = x(v.amt);
+   return {label:"Extra tax on this conversion", big:money(ex) + (v.amt > 0 ? " (" + pct(ex / v.amt, 1) + ")" : ""), rows:[["Converts with no extra tax",money(zero)],["Room before the 22% federal bracket",money(to12)],["Extra federal / Maine tax",money(taxCalc({profit:v.profit, wages:v.wages + v.amt}).fed - base.fed) + " / " + money(taxCalc({profit:v.profit, wages:v.wages + v.amt}).me - base.me)],["Compare: rate on the same amount at $48,000 profit",v.amt > 0 ? pct((taxCalc({profit:48000, wages:v.amt}).total - taxCalc({profit:48000}).total) / v.amt, 1) : "–"]],
+    note:"Conversions can't be undone. Pay the tax from savings, not the IRA. Report on Form 8606. Single filer, 2026 rules; have a CPA check large conversions."}; }},
+ loanready: {title:"Loan readiness", lede:"What a lender will likely count as your income, and the loan it supports (lesson 4.3). Use net profit from your tax returns, not revenue.",
+  f:[["y1","Profit on the older return ($)",22848],["y2","Profit on the most recent return ($)",48000],["add","Add-backs the lender allows, per year, like depreciation ($)",0],["debts","Other monthly debt payments ($)",482.62],["dti","Debt-to-income limit (%)",45],["ti","Property tax + insurance per month ($)",350],["rate","Loan rate (%)",7.21],["yrs","Loan years",30],["goal","Loan you want ($)",250000]],
+  c:v => { const dec = v.y2 < v.y1, inc = dec ? (v.y2 + v.add) / 12 : (v.y1 + v.y2 + 2 * v.add) / 24, room = inc * v.dti / 100 - v.debts, pi = room - v.ti, r = v.rate / 1200, n = v.yrs * 12, loan = pi > 0 ? (r ? pi * (1 - (1 + r) ** -n) / r : pi * n) : 0;
+   return {label:"Loan this supports", big:money(loan), bad: loan < v.goal, rows:[["Qualifying income per month" + (dec ? " (recent year: income fell)" : " (2-year average)"),money(inc, 2)],["All debts allowed at " + num(v.dti, 1) + "%",money(inc * v.dti / 100, 2)],["Room for housing after other debts",money(room, 2)],["Room for the loan payment",money(pi, 2)],["Gap to the loan you want",loan >= v.goal ? "None" : money(v.goal - loan)],["Profit per year needed for that loan",(() => { const p = v.goal * (r ? r / (1 - (1 + r) ** -n) : 1 / n); return money(((p + v.ti + v.debts) / (v.dti / 100)) * 12); })()]],
+    note:"Lenders vary. A dip in income usually needs a written explanation. Paying off other debts raises room the fastest."}; }},
+ riskcheck: {title:"Personal risk check", lede:"Life need, disability gap, and whether to price an umbrella policy (lesson 4.5). Personal coverage only; business insurance is in the Business course.",
+  f:[["debts","Debts to pay off at death ($)",15000],["sup","Yearly support your family would need ($)",12000],["yrs","Years of support",17],["goals","Other goals, like education ($)",40000],["fin","Final costs ($)",15000],["sav","Savings and investments ($)",60000],["have","Life coverage you have ($)",0],["inc","Your yearly income ($)",60000],["ben","Disability benefit (% of income)",60],["ess","Essential costs per month ($)",4200],["other","Other household income per month ($)",0],["nw","Net worth ($)",110000],["auto","Auto liability limit ($)",300000]],
+  c:v => { const need = Math.max(0, v.debts + v.sup * v.yrs + v.goals + v.fin - v.sav), gap = Math.max(0, need - v.have), dis = v.inc / 12 * v.ben / 100, dgap = Math.max(0, v.ess - dis - v.other), exp = v.nw + v.inc * 3;
+   return {label:"Life insurance gap", big:money(gap), rows:[["Life insurance need",money(need)],["Coverage you have",money(v.have)],["Disability benefit per month",money(dis)],["Disability gap per month",money(dgap)],["Savings needed to carry a 90-day wait",money(v.ess * 3)],["Net worth + 3 years of income vs auto limit",money(exp) + " vs " + money(v.auto)],["Umbrella",exp > v.auto * .9 ? "Price a $1 million umbrella" : "Not yet; re-check yearly"]],
+    note:"No dependents? Set yearly support to 0: you may need little life insurance. Term life fits most needs. Quotes vary; get two."}; }},
+ fi: {title:"Financial independence calculator", lede:"Your FI number, years to reach it, and how long the money lasts if markets fall right after you start withdrawing (lesson 4.6). Today's dollars.",
+  f:[["spend","Yearly spending ($)",42000],["ss","Social Security per year, from ssa.gov ($)",0],["inv","Invested today ($)",20000],["save","Saved per year ($)",14000],["ret","Real return (%)",5],["wr","Withdrawal rate (%)",4]],
+  c:v => { const need = Math.max(0, v.spend - v.ss), fiN = v.wr > 0 ? need / (v.wr / 100) : 0, r = v.ret / 100; let y = 0, b = v.inv; while (b < fiN && y < 100) { b = b * (1 + r) + v.save; y++; }
+   const last = seq => { let x = fiN; for (let k = 0; k < 60; k++) { x = x * (1 + (seq[k] ?? r)) - need; if (x <= 0) return k + 1; } return 60; }, inc = v.spend + v.save;
+   return {label:"Years to FI", big:y >= 100 ? "100+" : y + " years", rows:[["FI number",money(fiN)],["Savings rate",inc > 0 ? pct(v.save / inc, 1) : "–"],["Lasts with no bad years",last([]) >= 60 ? "60+ years" : last([]) + " years"],["Lasts if −30% then −10% come first",last([-.3, -.1]) >= 60 ? "60+ years" : last([-.3, -.1]) + " years"],["Lasts if those come in years 11 and 12",(() => { const q = Array(10).fill(r).concat([-.3, -.1]); const n = last(q); return n >= 60 ? "60+ years" : n + " years"; })()]],
+    note:"Social Security usually starts at 62 to 70; if you stop work earlier, add the years before it starts at full spending. 4% comes from Bengen's 1994 study; history doesn't promise the future."}; }}
 };
 function fVals(id) { const st = S.tools[id] || {}; const v = {}; for (const [k,,d] of FT[id].f) v[k] = +(st[k] ?? d); return v; }
 function vFormTool(id) {
@@ -425,6 +455,10 @@ const FTVIZ = {
  refi: v => { const bal = v.bal; if (!(bal > 0) || !(v.pay > 0)) return ""; const path = (b, aprAt) => { const a = [[0, b]]; for (let m = 1; m <= 60 && b > 0.005; m++) { b += b * aprAt(m) / 1200; b -= Math.min(v.pay, b); a.push([m, b]); } return a; };
   const L = bal / (1 - v.lfee / 100), r = v.lapr / 1200, n = Math.max(1, Math.round(v.lterm)), lp = r ? L * r / (1 - (1 + r) ** -n) : L / n; let lb = L; const la = [[0, L]]; for (let m = 1; m <= Math.min(n, 60); m++) { lb = lb * (1 + r) - lp; la.push([m, Math.max(0, lb)]); }
   return VIZ.line({title:"Balance owed by month", h:200, x:{t:"Month", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Keep paying", pts:path(bal, () => v.apr)},{n:"Transfer", pts:path(bal * (1 + v.fee / 100), m => m <= v.promo ? 0 : v.after)},{n:"Loan", pts:la}], marks:[{x:v.promo, t:"Promo ends"}]}); },
+ scorp: v => { const sp = taxCalc({profit:v.profit}), pts = [30000, 45000, 60000, 75000, 90000, 105000, 120000, 150000].map(p => { const s = Math.min(v.sal / Math.max(1, v.profit), 1) * p, a = taxCalc({profit:p}).total, fica = Math.min(s, TAX.ssBase) * .124 + s * .029, uc = (v.uc ? Math.min(s, 12000) * .0254 : 0) + Math.min(s, 7000) * .006, k1 = p - s - fica / 2 - uc - v.extra, agi = s + k1, ti0 = Math.max(0, agi - TAX.fedStd), q = .2 * Math.min(Math.max(0, k1), ti0); return [p, a - (fica + uc + v.extra + brk(ti0 - q, TAX.fed) + brk(Math.max(0, agi - TAX.meStd - TAX.meEx), TAX.me))]; });
+  return VIZ.line({title:"S corp saving by profit level", sub:"Salary kept at the same share of profit as yours. Below zero, the S corp costs more.", h:200, x:{t:"Profit", fmt:"$k"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Yearly saving", pts}]}); },
+ fi: v => { const need = Math.max(0, v.spend - v.ss), fiN = v.wr > 0 ? need / (v.wr / 100) : 0, r = v.ret / 100; if (!(fiN > 0)) return ""; const path = seq => { let x = fiN; const a = [[0, x]]; for (let k = 0; k < 40 && x > 0; k++) { x = Math.max(0, x * (1 + (seq[k] ?? r)) - need); a.push([k + 1, x]); } return a; };
+  return VIZ.line({title:"After you start withdrawing", sub:"Same average years, different order.", h:200, x:{t:"Years into retirement", fmt:"n"}, y:{fmt:"$", tick:"$k"}, series:[{n:"No bad years", pts:path([])},{n:"Bad years first", pts:path([-.3, -.1])},{n:"Bad years 11 and 12", pts:path(Array(10).fill(r).concat([-.3, -.1]))}]}); },
  fees: v => { const n = Math.round(v.yrs * 12); if (!(n > 0) || n > 1200) return ""; const path = (e, l) => { let b = v.amt * (1 - l / 100); const a = [[0, b]]; for (let m = 1; m <= n; m++) { b = b * (1 + (v.ret - e) / 1200) + v.add * (1 - l / 100); if (m % 12 === 0 || m === n) a.push([m / 12, b]); } return a; };
   return VIZ.line({title:"Same deposits, different fees", h:220, x:{t:"Year", fmt:"n1"}, y:{fmt:"$", tick:"$k"}, series:[{n:"Fund 1", pts:path(v.e1, v.l1)},{n:"Fund 2", pts:path(v.e2, v.l2)},{n:"Fund 3", pts:path(v.e3, v.l3)}]}); },
  alloc: v => { const tc = 100 - v.ts - v.tb, T = v.s + v.b + v.c; if (!(T > 0) || tc < 0) return "";
@@ -589,7 +623,89 @@ Show the math for every number, say what year any limit or rule is for, and link
 
 VERIFY EVERY RUN: ${v.chk}
 
-RUN LOG: date | result | matched my check? | my decision`}
+RUN LOG: date | result | matched my check? | my decision`},
+ estate: {title:"Estate checklist", lede:"Your five estate documents and every beneficiary in one list (lesson 4.4). Names and dates only: never account numbers or passwords. Finish with a Maine attorney.",
+  f:[["will","Will (date signed, two witnesses, where kept)","Not yet: attorney appointment Jan 20"],["ben","Beneficiaries, account by account (primary / backup)","Roth IRA: spouse / child's trust\nSEP-IRA: spouse / child's trust\nHSA: spouse / sibling\nTerm life: spouse / child's trust"],["poa","Financial power of attorney (agent / backup)","Spouse / sibling"],["hc","Health care directive (agent, copies given to)","Spouse; copies to spouse and doctor"],["guard","Guardian for children, if any","Sibling and partner"],["biz","Business continuity note","Client list in the shared drive; pause-service email drafted; spouse can access business checking; operating agreement says the LLC is wound down and clients referred"],["guar","Personal guarantees and debts to settle","None / SBA microloan $7,500"],["dig","Digital access (password manager emergency access with)","Spouse"],["next","Next step and date","Update SEP form this week; attorney Jan 20"]],
+  g:v => `ESTATE CHECKLIST · ${today()}
+
+1. WILL
+${v.will}
+
+2. BENEFICIARIES (these override the will)
+${v.ben}
+
+3. FINANCIAL POWER OF ATTORNEY
+${v.poa}
+
+4. HEALTH CARE DIRECTIVE
+${v.hc}
+
+5. GUARDIAN FOR CHILDREN
+${v.guard}
+
+BUSINESS CONTINUITY
+${v.biz}
+
+GUARANTEES AND DEBTS
+${v.guar}
+
+DIGITAL ACCESS
+${v.dig}
+
+NEXT STEP
+${v.next}
+
+Review after: marriage, divorce, a birth, a move, a new account, or every 3 years.`},
+ team: {title:"Team builder", lede:"Your professional team: who, verified where, what it costs, and what you'll bring them (lesson 4.7).",
+  f:[["tax","Tax pro (name, CPA or EA, verified at)","Example CPA, Maine Board of Accountancy search: active"],["taxfee","Tax pro fee quote and what it covers","$1,800 flat: personal return + S corp review, engagement letter signed"],["two","Second pro (attorney, planner, or SBDC; verified at)","Example Law, flat-fee wills; Board of Overseers of the Bar: active"],["twofee","Second pro fee","$1,200 for will, POAs, health directive (couple)"],["qs","Questions asked and answers","How are you paid? Flat fee.\nHow many one-owner S corps? About 40.\nWho does the work? Partner reviews, staff prepares."],["bring","What I'll bring","Entity memo (4.1), Tax set-aside planner results, account location plan (4.2)"],["date","Review booked for","Feb 10, 2027"]],
+  g:v => `MY PROFESSIONAL TEAM · ${today()}
+
+TAX PRO
+${v.tax}
+Fee: ${v.taxfee}
+
+SECOND PRO
+${v.two}
+Fee: ${v.twofee}
+
+QUESTIONS AND ANSWERS
+${v.qs}
+
+WHAT I'M BRINGING
+${v.bring}
+
+REVIEW DATE: ${v.date}
+
+Verify: Maine Board of Accountancy · IRS directory of preparers · SEC adviser search · CFP Board · BrokerCheck`},
+ aigov: {title:"AI governance policy", lede:"Rules for a multi-agent money workflow: who does what, what nobody can do, where you approve, what gets logged, and whether it pays (lesson AI4).",
+  f:[["flow","Workflow","Month-end money review"],["agents","Agents and their jobs","Agent 1: gather exported totals\nAgent 2: tie out and flag\nAgent 3: draft transfers and summary"],["read","What they can read","Exported CSV totals and saved bills in one folder"],["never","What none can do","Log in to any bank, card, brokerage, IRS or Maine account; move money; file anything; message a lender or agency"],["appr","My approval points","Every transfer, payment, filing, and outside message"],["log","Log fields","Date, agent, input file, output, check result, my decision"],["fail","Fail-closed rule","If totals don't tie out within $1, stop and tell me"],["hrs","Hours saved per month",".9"],["val","My hourly value ($)","60"],["cost","Tool cost per month ($)","20"],["setup","Setup hours (once)","6"]],
+  g:v => { const h = +v.hrs || 0, val = +v.val || 0, c = +v.cost || 0, su = (+v.setup || 0) * val / 12, b = h * val, r1 = c + su ? (b - c - su) / (c + su) : 0, r2 = c ? (b - c) / c : 0;
+   return `AI GOVERNANCE POLICY · ${today()}
+Workflow: ${v.flow}
+
+AGENTS
+${v.agents}
+
+READ ACCESS (only)
+${v.read}
+
+NEVER
+${v.never}
+
+HUMAN APPROVAL REQUIRED FOR
+${v.appr}
+
+LOG (keep 1 year)
+${v.log}
+
+FAIL CLOSED
+${v.fail}
+
+ROI
+Benefit: ${h} hours × $${val} = $${b.toFixed(0)} a month
+Year 1 ROI (setup spread over 12 months): ${(r1 * 100).toFixed(0)}%
+Year 2 ROI: ${(r2 * 100).toFixed(0)}%
+Quarterly review: cut any agent that doesn't earn its place.`; }}
 };
 function vGen(id) {
   const T = GEN[id], st = S.tools[id] || {};

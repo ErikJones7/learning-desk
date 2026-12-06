@@ -17,10 +17,10 @@ levels: [
   capstone:"Investment Policy Statement: goals and time horizons, the retirement account you chose and why (with the tax it saves), a stated real-return assumption tested at a lower rate, a target mix with the 2008-style drop in dollars, three funds compared from prospectus fee tables, a written rebalancing rule, an adviser or product check, one big-purchase decision by total cost, a 1/5/10-year net worth plan, an AI monitoring job at the Alert rung, and what you will not do in a market drop.",
   checks:["Account choice uses the tax actually saved from the Retirement account chooser, not a guessed bracket","Return assumption is 7% real or less for stocks, with a lower test, and the mix is justified by time horizon and the drop in dollars","Funds are compared by expense ratio and load copied from prospectuses, with links","Rebalancing and market-drop rules are specific enough that someone else could follow them"],
   proof:"A full 3 to 6 month emergency fund, all debt above 8% APR gone, automatic retirement contributions for 6 months straight, and net worth up two quarters in a row on your statements."},
- {id:"L4", n:4, title:"Optimize", sub:"Advanced tax, entity, estate, and independence planning with professionals.",
+ {id:"L4", n:4, title:"Optimize", sub:"Advanced tax, borrowing, estate, insurance, and independence planning, checked by professionals.",
   lessons:["4.1","4.2","4.3","4.4","4.5","4.6","4.7","AI4"],
-  capstone:"Long-Range Financial Plan: entity and tax strategy memo, account location plan, estate checklist, risk review, financial independence projection, and your professional team.",
-  checks:["Entity analysis compares total tax under 2 structures with real numbers","Every account has a named beneficiary","FI projection tests a bad-market scenario"],
+  capstone:"Long-Range Financial Plan: an entity memo comparing total tax as a sole proprietor and an S corp, an account location plan with a Roth conversion test, a loan readiness file with every personal guarantee listed, an estate checklist with every beneficiary named, a personal coverage review, a financial independence projection with a bad-market test, an AI governance policy with ROI, and your professional team with one review booked.",
+  checks:["Entity memo compares total tax under both with a salary backed by wage data and extra costs included","Every account has a primary and backup beneficiary, and the five estate documents are done or dated","FI projection uses spending, a real return of 7% or less, and a bad-market test with a protection plan","Each tax or legal decision names the professional who reviewed it, or the date it will be reviewed"],
   proof:"A CPA-reviewed tax strategy, a signed will with beneficiary forms on file, verified insurance coverage, and a review by a fee-only fiduciary planner."}
 ],
 
@@ -984,7 +984,330 @@ any other changes or products. 5) End with: "Check with your rule."</pre>
   {t:"order", q:"Put a safe AI research check in order.", items:["Ask the question and require a primary source","Ask what year the number applies to","Open the source and find the number","Use it only if they match"], why:"Ask, date it, verify, then use."},
   {t:"write", kind:"mistake", q:"An AI tells you: 'Stocks average 10%, so plan on 10% a year.' Explain what's wrong and how you'd rewrite the assumption.", starter:"The 10% is a long-run average before inflation ...", look:["10% is before inflation; about 7% real","Many years are negative","Use a real return and test a lower number","Cite the data source"]}
  ],
- sources:[["SEC Investor.gov: Artificial intelligence and investment fraud","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud"],["FINRA: Ask and check","https://finra.org/investors/ask-and-check"],["IRS Publication 560 (SEP rate for the self-employed)","https://www.irs.gov/publications/p560"]]}
+ sources:[["SEC Investor.gov: Artificial intelligence and investment fraud","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud"],["FINRA: Ask and check","https://finra.org/investors/ask-and-check"],["IRS Publication 560 (SEP rate for the self-employed)","https://www.irs.gov/publications/p560"]]},
+
+"4.1": {title:"Entity choice and the S corp election", mins:50, split:[7,12,30], exMins:30, rw:true,
+ skill:"Compare your total tax as a sole proprietor and as an S corporation with a reasonable salary, including the extra costs, and decide whether and when to elect.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> An S corp doesn't make profit tax-free. You still pay income tax on all of it. It can only save the self-employment-style tax (15.3%) on the part of profit <b>above a reasonable salary</b>, and you pay new costs to get that: payroll, a separate business tax return, and more of your time.</p></div>
+<p>Your Business Owner Course set up the legal entity (Business course 2.1). This lesson is the tax question that comes after: once profit grows, should your one-owner LLC be taxed as an S corporation? It's usually the first big tax decision a profitable owner faces, often in year 2 or 3.</p>
+<h3>How the money flows in each</h3>
+${VIZ.flow({title:"Sole proprietor (default one-owner LLC)", sub:"All profit gets SE tax.", steps:[{tag:"1", t:"Profit", d:"Schedule C."},{tag:"2", t:"SE tax", d:"15.3% on 92.35% of profit (lesson 2.5)."},{tag:"3", t:"Income tax", d:"On profit minus half the SE tax, minus QBI."}]})}
+${VIZ.flow({title:"S corporation", sub:"Only the salary gets payroll tax.", steps:[{tag:"1", t:"Salary (W-2)", d:"A reasonable wage for your work. 15.3% payroll tax, split between you and the company."},{tag:"2", t:"Rest of profit", d:"Passes to you on a K-1. No payroll or SE tax."},{tag:"3", t:"Income tax", d:"On salary + K-1 profit. QBI applies to the K-1 part only."}]})}
+<h3>What "reasonable salary" means</h3>
+<p>The IRS says pay for your personal services must be wages. It looks at your training, duties, hours, and what comparable businesses pay for the same work. A salary of $0 or a token amount invites an audit and back taxes. Use real wage data for your role and region, and keep a one-page memo of how you chose the number.</p>
+<h3>The costs people leave out</h3>
+<ul><li>Payroll service and quarterly payroll filings (federal 941, Maine 941ME): estimate about $600 a year.</li>
+<li>Business return: Form 1120-S and Maine 1120S-ME, due March 15. A CPA might charge about $1,500 more than for Schedule C. Both are estimates; get quotes.</li>
+<li>Federal unemployment tax (about $42) and possibly Maine unemployment tax on your wages. Ask the Maine Department of Labor or your CPA whether it applies to you.</li>
+<li>Smaller retirement room: the Solo 401(k) employer part becomes 25% of salary, not 20% of all net earnings.</li>
+<li>Lower Social Security credit: future benefits are based on the salary, not total profit.</li></ul>
+<h3>Timing</h3>
+<p>File <b>Form 2553</b> within 2 months and 15 days of the start of the tax year it should apply to: <b>March 15, 2027</b> for 2027. There's relief for late elections, but don't plan on it. This is a <b>CPA review lesson</b>: run your numbers in the tool, then have a CPA or enrolled agent check them before you file.</p>`,
+ example:`<p><b>Worked example: Pine Coast, year 3, $90,000 profit.</b> Single, 2026 rates, no other income.</p>
+<table class="t"><tr><th></th><th>Sole proprietor</th><th>S corp, $50,000 salary</th></tr>
+<tr><td>SE or payroll tax</td><td>$12,717</td><td>$7,650</td></tr>
+<tr><td>Unemployment taxes</td><td>$0</td><td>$347</td></tr>
+<tr><td>Payroll service + extra return</td><td>$0</td><td>$2,100</td></tr>
+<tr><td>Federal income tax</td><td>$6,599</td><td>$8,106</td></tr>
+<tr><td>Maine income tax</td><td>$3,968</td><td>$3,974</td></tr>
+<tr><td><b>Total</b></td><td><b>$23,284</b></td><td><b>$22,177</b></td></tr></table>
+<p>The S corp saves <b>$1,107</b> a year. Federal income tax goes <i>up</i> because the sole proprietor's deduction for half of SE tax disappears. And the Solo 401(k) room drops from $41,228 to $37,000.</p>
+<p>Decision: $1,107 isn't worth the extra paperwork and risk yet. The owner sets a trigger: re-run the numbers when profit passes $110,000, or by February each year, before the March 15 deadline.</p>
+${VIZ.bars({title:"S corp savings by profit level", sub:"After $2,100 of extra costs and unemployment taxes. Salary set at about 50% to 67% of profit.", fmt:"$", rows:[["$45,000 profit, $30,000 salary",-772],["$60,000 profit, $40,000 salary",-456],["$90,000 profit, $50,000 salary",1107],["$120,000 profit, $60,000 salary",3040]]})}
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box grows to <b>$120,000</b> of profit. A reasonable salary for the work is $60,000. The tool shows: sole proprietor total tax <b>$34,414</b>; S corp total <b>$31,374</b> including $2,100 of extra costs.</p>
+<p>1) What's the yearly saving? 2) What's the payroll tax on the salary? 3) What would you check before filing Form 2553?</p>
+<details><summary>Check your answer</summary><p>1) $34,414 − $31,374 = <b>$3,040</b>. 2) $60,000 × 15.3% = <b>$9,180</b>, half paid by the company. 3) That $60,000 is defensible with wage data for the role, real quotes for payroll and the 1120-S, whether Maine unemployment tax applies, the lower Solo 401(k) room, and a CPA review. File by March 15.</p></details>`,
+ exercise:{prompt:"Run your practice business's expected profit through the S corp comparison at a reasonable salary, then write a one-page entity memo.<br>\n<i>Expected profit: $___. Reasonable salary: $___, based on ___ (wage data source). Total tax as sole proprietor: $___. As S corp: $___ (extra costs used: $___, from quotes or estimates). Saving: $___. Retirement room change: ___. Decision: elect / don't elect / re-check when profit reaches $___. Deadline: ___. Questions for my CPA: ___.</i><br>\n<b>A strong answer has:</b> a salary backed by a named wage source, extra costs included, total tax compared under both, the retirement and Social Security trade-offs named, a decision with a profit trigger or a filing date, and at least two questions for a CPA.", tool:"scorp"},
+ quiz:[
+  {q:"An S corp election lowers tax mainly by:", o:["Making profit tax-free","Taking profit above a reasonable salary out of payroll and SE tax","Removing Maine income tax","Doubling the standard deduction"], a:1, why:"Only the self-employment-style tax on profit above salary is saved."},
+  {q:"The deadline to elect S corp status for 2027 (calendar year) is:", o:["December 31, 2026","March 15, 2027","April 15, 2027","Any time in 2027"], a:1, why:"2 months and 15 days after the year starts."},
+  {q:"Paying yourself a $0 salary from an S corp:", o:["Is the best strategy","Invites an audit and back payroll taxes","Is required","Raises Social Security benefits"], a:1, why:"Pay for your services must be reasonable wages."},
+  {q:"Why can federal income tax go up after an S corp election?", o:["S corps pay a 21% tax","The deduction for half of SE tax goes away","QBI doubles","Maine adds a surtax"], a:1, why:"No SE tax means no half-SE-tax deduction."}
+ ],
+ practice:[
+  {t:"num", q:"Salary is $40,000. What's the total payroll tax (employer + employee) at 15.3%?", a:6120, unit:"$", why:"$40,000 × 0.153 = $6,120."},
+  {t:"num", q:"Sole proprietor tax is $18,500. S corp tax is $17,200 before $2,100 of extra costs. What's the real saving?", a:-800, unit:"$", why:"$18,500 − ($17,200 + $2,100) = −$800. It costs more."},
+  {t:"spot", q:"Which step in this S corp plan is a mistake?", steps:["Compare total tax under both with real quotes","Set salary at $10,000 on $100,000 of profit to save the most","File Form 2553 by March 15","Have a CPA review the numbers first"], a:1, why:"A token salary isn't reasonable compensation."},
+  {t:"order", q:"Put the S corp decision in order.", items:["Estimate next year's profit","Choose a reasonable salary with wage data","Compare total tax including extra costs","Decide and file Form 2553 by March 15 if it pays"], why:"Profit, salary, comparison, then deadline."},
+  {t:"write", kind:"explain", q:"Explain to a friend with $45,000 of profit why an S corp might cost them money.", starter:"The S corp only saves tax on profit above your salary ...", look:["Only profit above a reasonable salary avoids payroll tax","At $45,000 that slice is small","Payroll, the extra return, and unemployment tax cost more than it saves","Federal income tax can rise too"]}
+ ],
+ sources:[["IRS: S corporation compensation and medical insurance issues (reasonable compensation)","https://www.irs.gov/businesses/small-businesses-self-employed/S-Corporation-Compensation-and-Medical-Insurance-Issues"],["IRS: Instructions for Form 2553","https://www.irs.gov/instructions/i2553/ch01.html"],["IRS: Late election relief","https://www.irs.gov/businesses/small-businesses-self-employed/late-election-relief"],["Business Owner Course, lesson 2.1: legal setup", window.BIZ]]},
+
+"4.2": {title:"Tax-advantaged account strategy: HSAs, Roth conversions, and asset location", mins:40, split:[4,12,25], exMins:25,
+ skill:"Choose the order to fill your accounts, use a slow business year for a cheap Roth conversion, and place investments where they're taxed least.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A slow business year isn't only bad news. When your income drops, your tax rate drops too, and that makes it the cheapest year to move money from a traditional (pre-tax) account into a Roth. Owners with uneven income get chances salaried people rarely do.</p></div>
+<h3>The order to fill accounts</h3>
+${VIZ.flow({title:"Where each new savings dollar goes", sub:"After the emergency fund is full and debt above 8% is gone (Levels 1 and 2).", steps:[{tag:"1", t:"HSA", d:"If your health plan is HSA-eligible: up to $4,400 (2026, self-only)."},{tag:"2", t:"Roth or traditional IRA", d:"$7,500. Lesson 3.1's rule picks which."},{tag:"3", t:"Solo 401(k) or SEP", d:"For bigger amounts."},{tag:"4", t:"Regular brokerage account", d:"No limit and no tax break, but no rules on withdrawals."}]})}
+<h3>The HSA: three tax breaks</h3>
+<p>A <b>health savings account</b> is deducted going in (income tax only for the self-employed, not SE tax), grows tax-free, and comes out tax-free for medical costs. From 2026, bronze and catastrophic Marketplace plans count as HSA-eligible. Pay small medical bills from your budget, keep the receipts, and let the HSA grow.</p>
+<h3>Roth conversions in a slow year</h3>
+<p>A <b>Roth conversion</b> moves money from a traditional IRA or SEP-IRA into a Roth IRA. You pay income tax on the amount now; after that it grows tax-free. The trick is converting only up to the top of a low bracket. Report it on Form 8606. You can't undo a conversion, so run the numbers first.</p>
+<h3>Asset location</h3>
+<p>Same mix (lesson 3.4), placed smartly:</p>
+<ul><li><b>Bonds</b> go in traditional accounts (SEP, Solo 401(k), traditional IRA). Their interest would be taxed every year anywhere else.</li>
+<li><b>Stocks</b> go in the Roth first (highest expected growth, all tax-free), then a regular brokerage account, where long-held gains get lower tax rates.</li></ul>
+<p>Seasonal businesses (a holiday product seller, a summer storefront) can time the year's HSA and IRA deposits after the peak, as long as they land by April 15 of the next year.</p>
+<p>This is a <b>CPA review lesson</b> for any conversion over a few thousand dollars.</p>`,
+ example:`<p><b>Worked example: Pine Coast, a slow year 4.</b> Three clients leave; profit falls to <b>$14,000</b>. The owner has $15,000 in a SEP-IRA from good years. From the Tax set-aside planner, income tax is already $0.</p>
+<ul><li>Convert about <b>$3,100</b>: extra tax <b>$0</b>. It fits under the standard deduction.</li>
+<li>Convert <b>$8,000</b>: extra tax <b>$394</b>, a 4.9% rate.</li>
+<li>Convert all <b>$15,000</b>: extra tax <b>$1,360</b>, a 9.1% rate.</li>
+<li>Compare: converting $10,000 in a normal $48,000 year would cost <b>$1,599</b>, a 16% rate.</li></ul>
+<p>Decision: convert the whole $15,000 at 9.1%. That money will likely be taxed at 15% or more if left until retirement. Pay the $1,360 from savings, not from the IRA.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner switches to a bronze plan for 2027, and it's HSA-eligible. They can save $4,000 more this year. Their Retirement account chooser says a traditional contribution saves about 9%.</p>
+<p>1) Where should the $4,000 go first, and why? 2) They hold a bond fund and a stock fund. Which goes in the Roth IRA?</p>
+<details><summary>Check your answer</summary><p>1) The <b>HSA</b> (up to $4,400): it's deducted going in, grows tax-free, and is tax-free for medical costs, the only account with all three. 2) The <b>stock fund</b> goes in the Roth, where its higher expected growth is never taxed. Bonds belong in a traditional account if they have one.</p></details>`,
+ exercise:{prompt:"Write your account location plan, and test one Roth conversion amount in the Roth conversion planner (use a real traditional balance if you have one, or a planned one).<br>\n<i>My accounts in fill order: 1) ___ 2) ___ 3) ___ 4) ___. Yearly amount for each: ___. HSA-eligible plan? ___. What goes where: bonds in ___, stocks in ___. Conversion test: profit $___, convert $___, extra tax $___ (___%). Convert this year? ___ because ___. My trigger for a future conversion: profit under $___.</i><br>\n<b>A strong answer has:</b> a fill order that starts after the emergency fund, the HSA used only if the plan qualifies, bonds placed in traditional accounts, a conversion test with the actual rate from the tool, and a profit trigger for slow years.", tool:"convert"},
+ quiz:[
+  {q:"The HSA's three tax breaks are:", o:["Deduct, grow, withdraw tax-free for medical","Deduct, lower SE tax, grow","Grow, no limit, no rules","None for the self-employed"], a:0, why:"In, growth, and medical withdrawals are all tax-free."},
+  {q:"The best year for a Roth conversion is usually:", o:["Your highest-profit year","A slow year with low taxable income","Any year, it doesn't matter","The year you retire, always"], a:1, why:"Low income means a low rate on the converted amount."},
+  {q:"Where do bonds usually belong?", o:["Roth IRA","Regular brokerage account","Traditional or SEP account","HSA only"], a:2, why:"Their yearly interest is sheltered there."},
+  {q:"A Roth conversion can be undone if markets fall.", o:["True","False"], a:1, why:"Conversions are permanent."}
+ ],
+ practice:[
+  {t:"num", q:"Converting $12,000 adds $1,080 of tax. What rate is that?", a:9, unit:"%", why:"$1,080 ÷ $12,000 = 9%."},
+  {t:"num", q:"The 2026 HSA limit for self-only coverage is $4,400. You've put in $2,600. How much more can you add?", a:1800, unit:"$", why:"$4,400 − $2,600 = $1,800."},
+  {t:"order", q:"Put a new savings dollar's path in order.", items:["Full emergency fund and no debt above 8%","HSA if eligible","Roth or traditional IRA","Solo 401(k) or SEP","Regular brokerage account"], why:"Safety first, then the best tax breaks."},
+  {t:"spot", q:"Which step in this conversion plan is a mistake?", steps:["Wait until profit for the year is mostly known","Convert up to the top of the 12% bracket","Pay the tax out of the IRA being converted","Report it on Form 8606"], a:2, why:"Paying from the IRA shrinks what grows tax-free. Pay from savings."},
+  {t:"write", kind:"scenario", q:"Your business had a bad year: profit $15,000 instead of $60,000. Write what you'd do with your $20,000 traditional IRA and why.", starter:"A bad year means my tax rate is low, so ...", look:["Low income makes a conversion cheap","Run the tool to find the rate","Convert up to a low bracket","Pay tax from savings, not the IRA"]}
+ ],
+ sources:[["IRS Publication 969: Health Savings Accounts","https://www.irs.gov/publications/p969"],["IRS Publication 590-A: Contributions to IRAs (conversions)","https://www.irs.gov/publications/p590a"],["IRS: 401(k) and IRA limits for 2026","https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"]]},
+
+"4.3": {title:"Borrowing when you're self-employed", mins:45, split:[4,12,30], exMins:30,
+ skill:"Build a loan-ready file, estimate what a lender will count as your income, and understand what a personal guarantee puts at risk.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A lender doesn't count your revenue, or even what you feel you earn. It counts the <b>net profit on your tax returns</b>, usually averaged over two years. Every deduction that lowers your tax also lowers the income a lender sees.</p></div>
+<h3>What a mortgage lender wants from an owner</h3>
+<ul><li><b>Two years</b> of signed personal tax returns (and business returns if you have them). One year can work only if the business is 5+ years old, or if you just moved from a job doing the same work at the same or higher pay.</li>
+<li>Your income is typically the <b>average</b> of those two years. If the recent year is lower, expect the lender to use the lower number or ask why.</li>
+<li>Your <b>debt-to-income ratio</b>: all monthly debt payments, including the new housing payment, ÷ monthly income. Often 36% to 45%, sometimes up to 50% with automated approval.</li>
+<li>Some non-cash deductions, like depreciation, can be added back. Ask the lender.</li></ul>
+<h3>Plan it a year ahead</h3>
+${VIZ.timeline({title:"Getting loan-ready", sub:"The returns that count are already filed by the time you apply.", items:[{w:"24 months out", t:"Clean books", d:"Business course 2.4. Separate accounts, every deduction real and documented."},{w:"12 months out", t:"Check the trend", d:"Will this year's return be equal or higher? Hold off on optional big deductions."},{w:"6 months out", t:"Credit and cash", d:"Utilization under 10%, no new accounts (lesson 2.3). Down payment in savings."},{w:"Apply", t:"Loan file", d:"Two returns, year-to-date profit and loss, statements, a letter explaining any dip."}]})}
+<h3>Personal guarantees</h3>
+<p>Business loans aren't really separate from you. For SBA loans, owners of 20% or more generally must sign a <b>personal guarantee</b>. That means if the business can't pay, the lender can come after your personal savings and property. The LLC doesn't protect you from a debt you guaranteed. Your Business Owner Course covers choosing business financing (Business course 4.3); here, count any guarantee as a possible personal debt in your net worth plan.</p>
+<p>This works the same for a service, a product seller, or a storefront. A storefront with equipment loans and a lease often has <b>more</b> guarantees, so list them all.</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner applies for a mortgage in year 3.</b> Schedule C profit: year 1 $22,848, year 2 $48,000. Car payment $482.62. Taxes and insurance on the house about $350 a month. Rate 7.21% for 30 years (Freddie Mac, December 2026).</p>
+<ul><li>Qualifying income: ($22,848 + $48,000) ÷ 24 = <b>$2,952 a month</b>.</li>
+<li>At 45% debt-to-income: $2,952 × 0.45 = $1,328 for all debts.</li>
+<li>Minus the car: $1,328 − $483 = $846 for housing. Minus taxes and insurance: <b>$496</b> for the loan payment.</li>
+<li>That supports a loan of only about <b>$72,966</b>.</li></ul>
+<p>Year 2 alone was $4,000 a month, but the lender averages. The plan: apply after year 3's return is filed (two strong years), pay off the car first, and keep deductions honest but not inflated.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner made $30,000 in year 1 and $24,000 in year 2 (fewer holiday orders). No other debts. Lender's limit: 45%.</p>
+<p>1) What's the two-year average per month? 2) Since income dropped, the lender uses year 2 alone. What's that per month? 3) What's the most for all debts, including housing?</p>
+<details><summary>Check your answer</summary><p>1) $54,000 ÷ 24 = <b>$2,250</b>. 2) $24,000 ÷ 12 = <b>$2,000</b>. 3) $2,000 × 0.45 = <b>$900 a month</b>. A letter explaining the dip, and a stronger year 3, would help most.</p></details>`,
+ exercise:{prompt:"Build your loan-ready check in the Loan readiness tool for a loan you might want in the next 3 years (home, car, or business), then list your guarantees.<br>\n<i>Loan I'm planning: ___, about $___, in ___. Profit on my returns: year 1 $___, year 2 $___ (or planned). Qualifying income: $___/month. Other debts: $___/month. Debt-to-income limit used: ___%. Room for the new payment: $___. Loan it supports: $___. Gap to my goal: $___. Personal guarantees I've signed or would sign: ___. Three things I'll do before applying: ___.</i><br>\n<b>A strong answer has:</b> income from tax-return profit, not revenue, a two-year average with a note on any decline, all monthly debts counted, a loan amount from the tool, every guarantee listed, and three dated actions.", tool:"loanready"},
+ quiz:[
+  {q:"For a self-employed borrower, lenders usually count:", o:["Revenue","Net profit on your tax returns, averaged over two years","What you expect next year","Your bank balance"], a:1, why:"Returns are the proof of income."},
+  {q:"Income was $40,000, then $50,000. Qualifying income per month is about:", o:["$4,167","$3,750","$3,333","$4,500"], a:1, why:"$90,000 ÷ 24 = $3,750."},
+  {q:"A personal guarantee on a business loan means:", o:["The LLC protects you","The lender can collect from you personally","It's only a formality","Only the bank is at risk"], a:1, why:"You're personally on the hook."},
+  {q:"A year before applying, the pro move is to:", o:["Max out every deduction","Keep deductions real and avoid shrinking that year's profit","Open new cards","Skip filing"], a:1, why:"That year's return becomes your income proof."}
+ ],
+ practice:[
+  {t:"num", q:"Monthly income $5,000, debts $600, new housing payment $1,400. What is your debt-to-income ratio?", a:40, unit:"%", why:"($600 + $1,400) ÷ $5,000 = 40%."},
+  {t:"num", q:"Two years of profit: $36,000 and $42,000. What is qualifying income per month?", a:3250, unit:"$", why:"$78,000 ÷ 24 = $3,250."},
+  {t:"order", q:"Put the loan-ready steps in order.", items:["Clean, separate books","Check that this year's profit holds up","Lower card utilization and avoid new credit","Apply with two returns and a year-to-date profit and loss"], why:"Records, income, credit, then the application."},
+  {t:"spot", q:"Which belief is the mistake?", steps:["Lenders average two years of profit","Depreciation can sometimes be added back","My LLC protects me from a loan I personally guaranteed","A drop in income needs an explanation"], a:2, why:"A guarantee makes it your personal debt."},
+  {t:"write", kind:"case", q:"A friend plans to buy a home next spring and is about to buy a $15,000 work truck mostly to cut this year's taxes. Write your advice.", starter:"This year's return is the one your lender will see, so ...", look:["Lenders use profit from the returns","A big deduction shrinks qualifying income","Weigh the tax saved against borrowing power","Time the purchase after closing if possible"]}
+ ],
+ sources:[["Fannie Mae Selling Guide B3-3.2-01: Self-employed borrowers","https://selling-guide.fanniemae.com/sel/b3-3.2-01/underwriting-factors-and-documentation-self-employed-borrower"],["13 CFR 120.160: SBA loan guarantees by owners of 20% or more","https://www.ecfr.gov/current/title-13/chapter-I/part-120/subpart-A/subject-group-ECFRa096ec067b9c6cf/section-120.160"],["Freddie Mac Primary Mortgage Market Survey","https://www.freddiemac.com/pmms"],["Business Owner Course, lesson 4.3: financing growth", window.BIZ]]},
+
+"4.4": {title:"Estate basics: will, beneficiaries, and powers of attorney", mins:55, split:[4,10,40], exMins:40, rw:true,
+ skill:"Put a valid Maine will, current beneficiary forms, powers of attorney, and a business continuity note in place, and know where each is.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Your will doesn't control everything. Retirement accounts, HSAs, life insurance, and accounts marked "payable on death" go to whoever is on the <b>beneficiary form</b>, no matter what your will says. An old form can send money to an ex.</p></div>
+<p>Estate planning isn't only for the rich. It answers three questions: who gets what, who decides for you if you can't, and who keeps the business running or closes it cleanly. You've opened accounts in Level 3. Each one asked for a beneficiary. This lesson makes sure those answers are right.</p>
+<h3>The five documents</h3>
+<table class="t"><tr><th>Document</th><th>What it does</th><th>Maine notes</th></tr>
+<tr><td>Will</td><td>Says who gets property in your name alone and who manages it (the personal representative). Names a guardian for minor children.</td><td>Must be written, signed by you, and signed by two witnesses. A handwritten will is also valid if the signature and key parts are in your handwriting.</td></tr>
+<tr><td>Beneficiary forms</td><td>Direct retirement accounts, HSAs, life insurance, and payable-on-death accounts.</td><td>Update after marriage, divorce, or a birth. Name a backup.</td></tr>
+<tr><td>Financial power of attorney</td><td>Lets someone you choose pay your bills and run your money if you can't.</td><td>Maine has a statutory form; have it notarized.</td></tr>
+<tr><td>Health care directive</td><td>Names who decides on your medical care and states your wishes.</td><td>Maine has a standard advance directive form.</td></tr>
+<tr><td>Business continuity note</td><td>Who can access business accounts, how to reach clients, and what to do with the business.</td><td>Pair it with your LLC operating agreement (Business course 4.7).</td></tr></table>
+<h3>Estate tax: probably not you</h3>
+<p>The federal estate tax only applies above <b>$15 million</b> (2026). Maine's starts above <b>$7.16 million</b> for 2026. For most owners, the real risks are delays, family fights, and a business nobody can log into, not tax.</p>
+<h3>Digital access</h3>
+<p>List where your password manager's emergency access is set up, and who has it. Never write passwords in the will: wills become public in probate.</p>
+<p>This is a lesson to finish with a <b>Maine attorney</b>, especially with children, a blended family, real estate, or a business with value.</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner's estate checklist.</b> Age 36, just married, one child on the way, an LLC, a Roth IRA, a SEP-IRA, an HSA, and a $250,000 term life policy.</p>
+<ul><li>Beneficiary forms: Roth IRA and SEP named their brother 4 years ago. <b>Updated</b> to spouse first, a trust for the child second.</li>
+<li>Will: none. Booked a Maine attorney: will naming spouse as personal representative and a guardian, about $500 to $1,500 (an estimate; get quotes).</li>
+<li>Financial power of attorney: spouse, with a sibling as backup.</li>
+<li>Health care directive: Maine form, copies to spouse and doctor.</li>
+<li>Business continuity note: client list location, how to send a "pausing service" email, who can access the business account, and the operating agreement's rule for what happens to the LLC.</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner is single with no children. Their will (from 2019) leaves everything to their sister. Their SEP-IRA names an ex-partner. Their cart has a $7,500 SBA microloan they personally guaranteed.</p>
+<p>1) Who gets the SEP-IRA if they die tomorrow? 2) What's the one fix to make this week? 3) What happens to the microloan?</p>
+<details><summary>Check your answer</summary><p>1) The <b>ex-partner</b>: the beneficiary form wins over the will. 2) <b>Update the SEP beneficiary form</b> (sister, with a backup). 3) The debt doesn't vanish. The lender can claim it from the estate because of the guarantee, so the continuity note should say how the cart gets sold to pay it.</p></details>`,
+ exercise:{prompt:"Complete your estate checklist in the Estate checklist tool. Record names and dates only; never account numbers or passwords.<br>\n<i>Will: ___ (date, witnesses, where kept). Beneficiaries, account by account (primary and backup): ___. Financial power of attorney: ___. Health care directive: ___. Guardian for children, if any: ___. Business continuity note: ___. Digital access set up with: ___. Next step and date: ___.</i><br>\n<b>A strong answer has:</b> every account listed with a primary and backup beneficiary, each of the five documents marked done or dated, the business note covering clients, accounts, and the LLC's next step, guarantees noted, and an attorney appointment if needed.", tool:"estate"},
+ quiz:[
+  {q:"Your will says your spouse gets everything; your IRA form names your brother. Who gets the IRA?", o:["Your spouse","Your brother","Split 50/50","The state"], a:1, why:"Beneficiary forms override the will."},
+  {q:"A witnessed Maine will needs:", o:["One witness","Two witnesses","A judge","No signature"], a:1, why:"Signed by you and two witnesses."},
+  {q:"Maine's estate tax starts above about (2026):", o:["$100,000","$1 million","$7.16 million","$15 million"], a:2, why:"$7,160,000 for 2026 deaths."},
+  {q:"Who handles your money if you're in a coma?", o:["Your will's personal representative","The person named in your financial power of attorney","Your bank","Nobody"], a:1, why:"A will only works after death; a power of attorney works while you're alive."}
+ ],
+ practice:[
+  {t:"num", q:"How many witnesses does a typed Maine will need?", a:2, unit:"", why:"Two witnesses (18-C §2-502)."},
+  {t:"order", q:"Put this week's estate steps in order, most urgent first.", items:["Check every beneficiary form","Name a financial power of attorney","Write the business continuity note","Book an attorney for the will"], why:"Forms are free and fast; they move the most money."},
+  {t:"spot", q:"Which estate step is a mistake?", steps:["Name a backup beneficiary on each account","List my passwords in my will","Give my health care agent a copy of my directive","Update forms after a divorce"], a:1, why:"Wills become public in probate. Use a password manager's emergency access."},
+  {t:"write", kind:"teach", q:"Teach a new business owner the difference between a will and a financial power of attorney.", starter:"A will only works after you die, while ...", look:["A will works after death","A power of attorney works while you're alive but unable","Both name someone you trust","Business owners need both so bills and the business keep running"]}
+ ],
+ sources:[["Maine Revised Statutes, Title 18-C §2-502: Execution of wills","https://legislature.maine.gov/statutes/18-c/title18-csec2-502.html"],["Maine Revenue Services: Estate tax (Form 706ME), exclusion amounts","https://www1.maine.gov/revenue/taxes/income-estate-tax/estate-tax-706me"],["CFPB: Managing someone else's money (powers of attorney)","https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/"],["Business Owner Course, lesson 4.7: valuation and exit", window.BIZ]]},
+
+"4.5": {title:"Personal risk as you grow: umbrella, disability, and life", mins:45, split:[4,10,30], exMins:30, rw:true,
+ skill:"Re-size your life and disability insurance as income and family change, and add umbrella liability coverage when your assets outgrow your auto and home limits.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Your LLC protects personal assets from many business debts. It does not protect them from a lawsuit about <b>you</b>: a car crash, a guest hurt at your home, your dog. That's personal liability, and it's what an umbrella policy is for.</p></div>
+<p>Lesson 2.2 made your first disability and life decisions. Those were sized for a new business. Now the numbers have changed: more income to replace, more savings to protect, maybe a family. Business insurance stays in your Business Owner Course (Business course 4.5 risk register); this lesson is the personal side.</p>
+<h3>Umbrella liability</h3>
+<p>An <b>umbrella policy</b> pays after your auto or home liability limit runs out. $1 million of coverage averaged about <b>$383 a year</b> in one industry survey (one home, two cars). Insurers usually require higher limits on your auto and home policies first. Rule of thumb: once your net worth plus a few years of income is more than your auto liability limit, price an umbrella.</p>
+<h3>Disability: re-check the benefit</h3>
+<p>Long-term disability usually pays about <b>60%</b> of income after a waiting period (often 90 days). Re-check as income grows: is the monthly benefit still enough to cover your essential costs with the emergency fund carrying the wait? Look for "own occupation" wording and a policy you own personally.</p>
+<h3>Life: a needs number, not a guess</h3>
+${VIZ.waterfall({title:"Sizing term life insurance", sub:"Worked example below. Needs minus what's already there.", fmt:"$", rows:[["Debts to pay off",15000,"total"],["Years of family support",204000],["Child's education goal",40000],["Final costs",15000],["Savings and investments",-60000],["Coverage needed",214000,"total"]]})}
+<p>No one depends on your income? You may need little or no life insurance. Disability and umbrella usually matter more for a single owner.</p>
+<p>This applies the same to a service, product seller, or storefront owner. The storefront usually has the most public contact, so the umbrella question comes up sooner.</p>`,
+ example:`<p><b>Worked example: Pine Coast owner, year 3.</b> Married, one child age 1. Income $60,000; essential costs $4,200 a month. Net worth $110,000. Auto liability limit $300,000.</p>
+<ul><li><b>Life:</b> car loan $15,000 + support $12,000 × 17 years ($204,000) + education $40,000 + final costs $15,000 − investments $60,000 = <b>$214,000</b>. Buy a $250,000, 20-year term policy.</li>
+<li><b>Disability:</b> $60,000 ÷ 12 = $5,000 a month. 60% = <b>$3,000</b>. Essentials are $4,200, so the gap is <b>$1,200 a month</b>. The spouse's income covers it; the emergency fund carries the 90-day wait.</li>
+<li><b>Umbrella:</b> net worth $110,000 + 3 years of income $180,000 = $290,000, close to the $300,000 auto limit, and growing. Price a $1 million umbrella (about $383 a year).</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner is single, no dependents. Income $36,000; essentials $2,400 a month. Disability policy pays 60%. Net worth $40,000; auto limit $100,000.</p>
+<p>1) How much life insurance do they need? 2) What's the monthly disability gap? 3) Umbrella now?</p>
+<details><summary>Check your answer</summary><p>1) Little or none: no one depends on the income. Maybe enough for final costs and the guaranteed microloan. 2) $3,000 × 60% = $1,800; gap = $2,400 − $1,800 = <b>$600 a month</b>. 3) $40,000 + $108,000 = $148,000, over the $100,000 auto limit. Raise the auto limit first, then price an umbrella.</p></details>`,
+ exercise:{prompt:"Run your personal coverage review in the Personal risk check, using your real income, costs, and policies (or the ones you plan).<br>\n<i>Dependents: ___. Life need: $___; coverage today: $___; gap: $___. Disability: income $___/month, benefit ___%, essentials $___, gap $___/month, waiting period ___ days covered by $___ of savings. Net worth $___ + 3 years of income $___ vs auto limit $___: umbrella needed? ___. Quotes or costs: ___. Changes I'll make: ___.</i><br>\n<b>A strong answer has:</b> a needs-based life number (or a reason for none), a disability gap in dollars with the wait covered, an umbrella decision tied to limits, at least one real quote or a dated plan to get one, and business coverage left to the Business course.", tool:"riskcheck"},
+ quiz:[
+  {q:"Your LLC protects you from:", o:["A car crash lawsuit","Many business debts, not personal liability","Every lawsuit","Nothing"], a:1, why:"Personal liability needs personal insurance."},
+  {q:"An umbrella policy pays:", o:["Before your auto policy","After your auto or home liability limit runs out","Only for business claims","Medical bills only"], a:1, why:"It sits on top of other liability coverage."},
+  {q:"A single owner with no dependents usually needs the most:", o:["Large life insurance","Disability insurance","Whole life insurance","Nothing"], a:1, why:"Their income is the risk; no one else depends on it."},
+  {q:"Income $6,000/month, benefit 60%, essentials $4,500. The disability gap is:", o:["$900","$1,500","$2,400","$0"], a:0, why:"$4,500 − $3,600 = $900."}
+ ],
+ practice:[
+  {t:"num", q:"Income is $72,000 a year. What is a 60% disability benefit per month?", a:3600, unit:"$", why:"$72,000 ÷ 12 × 0.6 = $3,600."},
+  {t:"num", q:"Needs: debts $20,000, support $180,000, final costs $15,000. Savings $40,000. What is the life insurance need?", a:175000, unit:"$", why:"$215,000 − $40,000 = $175,000."},
+  {t:"spot", q:"Which step in this review is a mistake?", steps:["Re-size disability as income grows","Rely on my LLC for a car crash lawsuit","Price an umbrella once assets pass my auto limit","Use a needs number for life insurance"], a:1, why:"An LLC doesn't cover personal liability."},
+  {t:"write", kind:"scenario", q:"A friend just had a baby and says, 'I'll get life insurance later, when we can afford it.' Write your advice with a rough number method.", starter:"Term life is cheapest while you're young and healthy, and ...", look:["A dependent creates the need now","Needs = debts + years of support + goals + final costs − savings","Term insurance is usually affordable","Disability matters too"]}
+ ],
+ sources:[["Maine Bureau of Insurance: consumer guides","https://www.maine.gov/pfr/insurance/"],["Progressive: Umbrella insurance cost (cites ACE Private Risk Services survey)","https://www.progressive.com/answers/umbrella-insurance-cost"],["Business Owner Course, lesson 4.5: risk register", window.BIZ]]},
+
+"4.6": {title:"Financial independence math", mins:45, split:[5,12,30], exMins:30,
+ skill:"Find your financial independence number, how your savings rate sets the timeline, and how a bad market early in retirement changes the plan.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Financial independence isn't a salary-sized number. It's set by your <b>spending</b>, not your income. Someone spending $30,000 a year needs far less than someone earning $100,000 and spending it all.</p></div>
+<h3>The FI number</h3>
+<p>A common starting point is the <b>4% rule</b>: in a 1994 study of American market history, William Bengen found that withdrawing 4% of a mixed portfolio in year one, then adjusting for inflation, lasted at least 30 years in every period tested. So:</p>
+<p><b>FI number = yearly spending you need from investments × 25.</b></p>
+<p>Social Security lowers it: subtract your estimated benefit from spending first. Find your estimate in your <i>my Social Security</i> account at ssa.gov. As a self-employed person, your SE tax is what earns those credits: in 2026, each $1,890 of earnings is one credit, up to 4 a year, and you need 40 to qualify. An S corp salary that's too low (lesson 4.1) shrinks this.</p>
+<h3>Savings rate sets the clock</h3>
+${VIZ.bars({title:"Years to financial independence, starting from $0", sub:"5% real return. Spending = income − savings. FI number = spending × 25.", fmt:"n", rows:[["Save 10%",52],["Save 20%",37],["Save 30%",28],["Save 50%",17]]})}
+<h3>Sequence risk</h3>
+<p>The order of returns matters once you're withdrawing. A crash in the first years of retirement does far more damage than the same crash 10 years in, because you're selling low to live. Test it: run your plan with two bad years at the start. Fixes: a lower withdrawal rate, a cash buffer of 1 to 2 years, or flexible spending in down years.</p>
+<p>For business owners, FI can mean "work-optional": the business becomes a choice. A service owner can cut clients, a product seller can go seasonal, a storefront owner can sell (Business course 4.7).</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner at 35.</b> Spends $42,000 a year, saves $14,000 a year, has $20,000 invested. Social Security estimate at 67: $18,000 a year (an example; get your own). 5% real return.</p>
+<ul><li>FI number with no Social Security: $42,000 × 25 = <b>$1,050,000</b>. Reached in about <b>31 years</b> (age 66).</li>
+<li>After 67, Social Security covers $18,000: ($42,000 − $18,000) × 25 = <b>$600,000</b>. But if they stop work earlier, the years before 67 need full spending. Stopping at 58 adds about 9 × $18,000 = $162,000: target <b>$762,000</b>, reached in about <b>26 years</b> (age 61).</li></ul>
+${VIZ.bars({title:"Sequence test: $600,000, withdrawing $24,000 a year", sub:"5% real in normal years. Bad years: −30% then −10%.", fmt:"n", rows:[["No bad years: lasts 60+ years",60],["Bad years in year 11 and 12: lasts 45 years",45],["Bad years first: lasts 27 years",27]]})}
+<p>Same average, very different result. The owner plans a 2-year cash buffer and will cut spending 10% after any down year.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart's owner spends $30,000 a year and has $10,000 invested. They can save $8,000 a year, or $12,000 if they add a winter catering line. 5% real.</p>
+<p>1) FI number (no Social Security)? 2) The tool shows 35 years at $8,000 and 29 at $12,000. How many years does the catering line save? 3) Name one way to test the plan for bad timing.</p>
+<details><summary>Check your answer</summary><p>1) $30,000 × 25 = <b>$750,000</b>. 2) 35 − 29 = <b>6 years</b>. 3) Run it with two bad years at the start of withdrawals, or use a 3.5% withdrawal rate, or plan a 1 to 2 year cash buffer.</p></details>`,
+ exercise:{prompt:"Build your FI projection in the Financial independence calculator, including a bad-market test.<br>\n<i>Yearly spending in today's dollars: $___. Social Security estimate (from ssa.gov): $___ at age ___. FI number: $___. Invested today: $___. Saving per year: $___ (savings rate ___%). Years to FI: ___. Bad-market test result: lasts ___ years vs ___. My protection plan: ___. One change that would cut the most years: ___.</i><br>\n<b>A strong answer has:</b> spending (not income) as the base, a Social Security estimate from your own account or marked as a guess, a real return of 5% to 7%, a bad-market test with the result, and a specific protection plan.", tool:"fi"},
+ quiz:[
+  {q:"You need $36,000 a year from investments. Your FI number at 4% is:", o:["$360,000","$900,000","$1,440,000","$144,000"], a:1, why:"$36,000 × 25 = $900,000."},
+  {q:"What sets your FI number most?", o:["Income","Spending","Credit score","Business revenue"], a:1, why:"It's spending × 25."},
+  {q:"Sequence risk is worst when a crash happens:", o:["20 years before retiring","In the first years of withdrawals","After you die","It doesn't matter when"], a:1, why:"You're selling low early, with less time to recover."},
+  {q:"In 2026, one Social Security credit takes:", o:["$1,890 of earnings","$500","$10,000","One month of work"], a:0, why:"Up to 4 credits a year; 40 to qualify."}
+ ],
+ practice:[
+  {t:"num", q:"Spending $50,000, Social Security $20,000. What is the FI number at 4%?", a:750000, unit:"$", why:"($50,000 − $20,000) × 25 = $750,000."},
+  {t:"num", q:"A $900,000 portfolio at a 4% withdrawal rate gives how much the first year?", a:36000, unit:"$", why:"$900,000 × 0.04 = $36,000."},
+  {t:"order", q:"Put these savings rates from slowest to fastest FI.", items:["10%","20%","30%","50%"], why:"52, 37, 28, and 17 years at 5% real."},
+  {t:"spot", q:"Which step in this FI plan is a mistake?", steps:["Base the number on spending","Subtract a Social Security estimate","Assume 10% real returns to shorten the timeline","Test two bad years at the start"], a:2, why:"10% real is well above history. Use 5% to 7%."},
+  {t:"write", kind:"explain", q:"Explain why two people with the same average return can run out of money at very different times.", starter:"When you're withdrawing, the order of returns ...", look:["Withdrawals turn early losses permanent","Bad years first leave less to recover","Same average, different order","A buffer or flexible spending helps"]}
+ ],
+ sources:[["Bengen (1994), Determining Withdrawal Rates Using Historical Data, Journal of Financial Planning","https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf"],["SSA: Quarter of coverage amounts ($1,890 in 2026)","https://www.ssa.gov/oact/COLA/QC.html"],["SSA: my Social Security, get your benefit estimate","https://www.ssa.gov/prepare/get-benefits-estimate"]]},
+
+"4.7": {title:"Working with professionals: CPA, enrolled agent, attorney, and planner", mins:60, split:[4,10,45], exMins:45, rw:true,
+ skill:"Pick the right professional for each job, verify credentials, ask the right questions, and get your long-range plan reviewed.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Hiring a pro isn't handing off responsibility. You still sign your tax return and own your decisions. The pro is most valuable when you show up with your numbers organized and specific questions, which is exactly what this course has trained you to do.</p></div>
+<h3>Who does what</h3>
+<table class="t"><tr><th>Pro</th><th>Best for</th><th>Verify at</th></tr>
+<tr><td>Certified public accountant (CPA)</td><td>Tax returns, S corp setup and payroll, tax strategy, reviewing your books</td><td>Maine Board of Accountancy license search</td></tr>
+<tr><td>Enrolled agent</td><td>Tax returns and IRS problems; licensed by the IRS itself</td><td>IRS directory of tax return preparers</td></tr>
+<tr><td>Attorney</td><td>Wills, contracts, entity documents, disputes</td><td>Maine Board of Overseers of the Bar</td></tr>
+<tr><td>Fee-only financial planner (fiduciary)</td><td>Whole-picture plan, investing, insurance; no commissions</td><td>SEC adviser search, CFP Board verification</td></tr>
+<tr><td>Maine SBDC advisor</td><td>Business plans, loans, cash flow; free</td><td>mainesbdc.org</td></tr></table>
+<p>CPAs, enrolled agents, and attorneys can all represent you before the IRS in an audit. Unlicensed preparers can't do that the same way.</p>
+<h3>Questions to ask before hiring</h3>
+<ul><li>How are you paid, and what will this cost in total? Get it in writing (an engagement letter).</li>
+<li>How many one-owner businesses (or S corps, or Maine estates) do you work with?</li>
+<li>Who does the work, you or staff? How fast do you answer questions in tax season?</li>
+<li>For planners: are you a fiduciary at all times? May I see your Form CRS?</li></ul>
+<h3>Show up ready</h3>
+<p>Bring your capstone outputs: the Tax set-aside planner results, your entity memo (4.1), account location plan (4.2), estate checklist (4.4), risk review (4.5), and FI projection (4.6). A one-hour review of an organized file costs far less than paying someone to build it from scratch.</p>
+<p>Which lessons to bring to whom: tax and entity (2.5, 3.1, 4.1, 4.2) to a CPA or enrolled agent; estate (4.4) to an attorney; the investing and FI plan (3.4, 4.6) to a fee-only planner; the business plan and loans (4.3, Business course 2.9) to the SBDC.</p>`,
+ example:`<p><b>Worked example: the Pine Coast owner builds a team in year 3.</b></p>
+<ul><li><b>CPA:</b> found two through referrals and a Maine CPA society list. Verified both licenses on the Maine board search. Asked about S corp experience and the total fee for a 1120-S, payroll setup, and personal return. Picked the one with a flat quote and a written engagement letter.</li>
+<li><b>Attorney:</b> flat-fee will, powers of attorney, and health care directive for a couple. Checked bar status.</li>
+<li><b>Planner:</b> wanted a one-time review, not ongoing management. Found an hourly fee-only planner, checked the SEC adviser search (no disclosures) and read the Form CRS. Two-hour review of the FI plan.</li>
+<li><b>SBDC:</b> free review of the loan file before the mortgage application.</li></ul>
+<p>Total cost was planned in the budget's sinking fund (lesson 1.4) instead of being a surprise.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner wants help with: an IRS notice about a missing 1099-K, a will, and whether to keep an old variable annuity with a 2.4% yearly fee. A friend recommends their "financial advisor" who sells insurance.</p>
+<p>1) Who should handle each job? 2) What would you check about the friend's advisor?</p>
+<details><summary>Check your answer</summary><p>1) IRS notice: <b>CPA or enrolled agent</b>. Will: <b>Maine attorney</b>. Annuity: <b>fee-only fiduciary planner</b>, who doesn't earn a commission for selling a replacement. 2) Registration on BrokerCheck and the SEC adviser search, how they're paid (likely commissions), their Form CRS conflicts, and the insurance license on the Maine Bureau of Insurance search.</p></details>`,
+ exercise:{prompt:"Build your professional team list in the Team builder: at least a tax pro and one other, each verified, with questions asked. Then book one review of a capstone piece.<br>\n<i>Tax pro: ___ (CPA or enrolled agent), verified at ___, fee quote $___, questions asked and answers: ___. Second pro: ___ (attorney/planner/SBDC), verified at ___, fee $___. What I'll bring them: ___. Review booked for: ___ (date). What I want to leave with: ___.</i><br>\n<b>A strong answer has:</b> two real professionals with credential checks you ran, fees in dollars, at least three questions with their answers, the specific capstone pieces you'll bring, and a booked date. This is the Level 4 real-world proof.", tool:"team"},
+ quiz:[
+  {q:"Who is licensed directly by the IRS?", o:["CPA","Enrolled agent","Attorney","CFP"], a:1, why:"Enrolled agents pass the IRS's own exam."},
+  {q:"For a will, you should see:", o:["An enrolled agent","A Maine attorney","A tax preparer","An insurance agent"], a:1, why:"Wills are legal documents."},
+  {q:"A fee-only planner is paid:", o:["By commissions on products","Only by you, with fees","By the fund companies","Nothing"], a:1, why:"No commissions removes a big conflict."},
+  {q:"The best way to lower a pro's bill is to:", o:["Bring organized numbers and specific questions","Ask them to start from scratch","Skip the engagement letter","Pay commissions instead"], a:0, why:"Less time sorting, more time advising."}
+ ],
+ practice:[
+  {t:"num", q:"A planner charges $250 an hour. A review takes 2.5 hours. What does it cost?", a:625, unit:"$", why:"$250 × 2.5 = $625."},
+  {t:"order", q:"Put the hiring steps in order.", items:["Pick the right type of pro for the job","Verify the license or registration","Ask fee and experience questions","Sign an engagement letter with the total cost"], why:"Type, verify, ask, then agree in writing."},
+  {t:"spot", q:"Which hiring step is a mistake?", steps:["Check the Maine board license search","Ask for the fee in writing","Skip the check because a friend recommended them","Read the planner's Form CRS"], a:2, why:"Check everyone, even referrals."},
+  {t:"write", kind:"scenario", q:"Write the email you'd send a CPA to set up a one-hour S corp review, including what you'll bring and three questions.", starter:"Hi, I run a one-owner LLC in Maine with about $___ of profit ...", look:["Says the business type and profit","Lists what you'll bring (tax comparison, salary basis)","Three specific questions","Asks for the fee in writing"]}
+ ],
+ sources:[["IRS: Understanding tax return preparer credentials and qualifications","https://www.irs.gov/tax-professionals/understanding-tax-return-preparer-credentials-and-qualifications"],["Maine Board of Accountancy","https://www1.maine.gov/pfr/professionallicensing/professions/accountancy"],["CFP Board: Verify a CFP professional","https://www.cfp.net/verify-a-cfp-professional"],["SEC: Check out your financial professional","https://www.sec.gov/oiea/investor-alerts-bulletins/ia_checkfinpro.html"]]},
+
+"AI4": {title:"Multi-agent money operations: approvals, audit logs, and ROI", mins:45, split:[4,10,30], exMins:30, rw:true, ai:true,
+ skill:"Design a money workflow where AI agents hand off tasks, every money-moving step needs your approval, every action is logged, and the setup proves it saves more than it costs.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> More agents doesn't mean less oversight. Each hand-off between agents is a new place for a mistake to hide. The more agents you run, the more you need written rules, a log, and checkpoints where a human says yes.</p></div>
+<p>AI1 to AI3 used single assistants at the Ask, Draft, and Alert rungs. Here you design a small team: one agent gathers, one checks, one drafts, and <b>you approve</b>. Your Automation course teaches building agents; this lesson sets the money rules any build must follow.</p>
+${VIZ.flow({title:"A month-end money workflow", sub:"Agents prepare. You approve anything that moves money or files anything.", steps:[{tag:"Agent 1", t:"Gather", d:"Reads exported totals and bills you saved to one folder."},{tag:"Agent 2", t:"Check", d:"Ties totals out, flags anything over your look-at rule (lesson 2.6)."},{tag:"Agent 3", t:"Draft", d:"Drafts the tax transfer, owner pay, and review summary."},{tag:"You", t:"Approve", d:"Read, compare to one source, then move the money yourself."},{tag:"Log", t:"Record", d:"Who did what, when, with what result."}]})}
+<h3>The governance policy, in five rules</h3>
+<ol><li><b>Least access:</b> agents read exported files only. No bank, card, brokerage, or IRS logins.</li>
+<li><b>Human approval:</b> any money movement, filing, or message to a lender, the IRS, or Maine Revenue Services is done by you.</li>
+<li><b>Audit log:</b> date, agent, input, output, check result, your decision. Keep a year.</li>
+<li><b>Fail closed:</b> if a check fails or numbers don't tie out, the workflow stops and tells you. It never guesses.</li>
+<li><b>Review:</b> each quarter, measure time saved and errors caught vs cost. Cut agents that don't earn their place.</li></ol>
+<h3>ROI</h3>
+<p>Return on investment = (hours saved × your hourly value − tool costs) ÷ tool costs. Count setup hours too. Count errors caught as a benefit only if a human would have missed them.</p>`,
+ example:`<p><b>Worked example: Pine Coast's month-end, after 3 months.</b></p>
+<ul><li>Before: the monthly review (lesson 2.6) took 90 minutes. Now: 35 minutes of checking and approving. Saved <b>55 minutes a month</b>.</li>
+<li>Owner's hourly value: $60 (what a client hour earns). 55 minutes = $55 a month.</li>
+<li>Tool costs: $20 a month. Setup: 6 hours once ($360), spread over 12 months = $30 a month.</li>
+<li>ROI: ($55 − $20 − $30) ÷ $50 = <b>10%</b> in year 1. In year 2, with no setup cost: ($55 − $20) ÷ $20 = <b>175%</b>.</li>
+<li>Log check: in month 2, Agent 2 flagged a $96 duplicate software charge. The owner confirmed it on the card website and got a refund.</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner set up a 3-agent workflow for holiday order reconciliation. It saves 3 hours a month in November and December, and 30 minutes in other months. Hourly value $40. Tools $35 a month. No setup cost left.</p>
+<p>1) Yearly time saved? 2) Yearly ROI? 3) What should the policy say about Agent 3, which wants to "auto-pay supplier invoices under $500"?</p>
+<details><summary>Check your answer</summary><p>1) 2 × 3 + 10 × 0.5 = <b>11 hours</b>. 2) Benefit 11 × $40 = $440; cost 12 × $35 = $420; ROI = $20 ÷ $420 ≈ <b>5%</b>. Barely positive: consider running it only in Q4. 3) <b>No</b>: paying money needs human approval. The agent can draft the payment list; the owner pays.</p></details>`,
+ exercise:{prompt:"Write your AI governance policy in the AI governance policy tool for one real or planned multi-step money workflow, and estimate its ROI.<br>\n<i>Workflow: ___. Agents and their jobs: ___. What each can read: ___. What none can do: ___. Approval points (me): ___. Log fields: ___. Fail-closed rule: ___. Hours saved per month: ___. My hourly value: $___. Costs: $___ a month + setup $___. ROI year 1: ___%; year 2: ___%. Quarterly review date: ___.</i><br>\n<b>A strong answer has:</b> agents with read-only access to exported files, every money movement and filing approved by you, a log with at least five fields, a fail-closed rule, an ROI with setup costs counted, and a review date.", tool:"aigov"},
+ quiz:[
+  {q:"In a multi-agent money workflow, who moves money?", o:["The last agent","Any agent with approval","You","The bank's AI"], a:2, why:"Every money movement is yours."},
+  {q:"'Fail closed' means:", o:["The workflow guesses and continues","The workflow stops and tells you","It deletes the log","It retries forever"], a:1, why:"Stop on a failed check."},
+  {q:"Hours saved worth $50 a month, tools $25 a month. ROI is:", o:["50%","100%","200%","25%"], a:1, why:"($50 − $25) ÷ $25 = 100%."},
+  {q:"Which access is right for these agents?", o:["Bank login","Read-only exported files","Brokerage trading","IRS account"], a:1, why:"Least access."}
+ ],
+ practice:[
+  {t:"num", q:"Saved 2 hours a month at $50 an hour; tools cost $40 a month. What is the monthly ROI as a %?", a:150, unit:"%", why:"($100 − $40) ÷ $40 = 150%."},
+  {t:"spot", q:"Which rule breaks the governance policy?", steps:["Agents read exported files only","Every run is logged","Agent 3 auto-pays bills under $200","The workflow stops if totals don't tie out"], a:2, why:"Payments need human approval."},
+  {t:"order", q:"Put the month-end workflow in order.", items:["Agent gathers exported totals","Agent checks and flags","Agent drafts transfers and summary","You approve and move money","Log the run"], why:"Gather, check, draft, approve, record."},
+  {t:"write", kind:"mistake", q:"An owner's AI agents filed a Maine estimated payment from their bank automatically, and it was the wrong amount. Explain what went wrong in their setup and the fix.", starter:"The agent had access it should never have had ...", look:["Agents shouldn't have bank or tax-portal logins","Filing and paying need human approval","A check against the planner would have caught it","Add fail-closed rules and a log"]}
+ ],
+ sources:[["NIST AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],["SEC Investor.gov: AI and investment fraud","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud"]]}
 },
 
 outlines: {
@@ -1004,14 +1327,14 @@ outlines: {
 "3.6":["Big purchases: car, home, equipment","Total cost of ownership, mortgages, buy vs lease.","Decision analysis for one big purchase"],
 "3.7":["Your net worth growth plan","Set 1, 5, and 10 year targets and the savings rate to hit them.","Net worth plan with projection"],
 "AI3":["AI for monitoring","Drift alerts, trend summaries, and research checks, with no trading access.","One AI monitoring job, run and verified"],
-"4.1":["Entity choice and S corp election","When an S corp's reasonable salary plus distributions lowers tax, and what it costs.","Entity memo comparing total tax"],
-"4.2":["Tax-advantaged account strategy","Asset location, Roth conversions, HSAs.","Account location plan"],
-"4.3":["Borrowing when you're self-employed","What lenders want from owners (two years of returns), personal guarantees, and mortgages. Pairs with Business course lesson 4.3.","Loan readiness file and guarantee review"],
-"4.4":["Estate basics","Will, beneficiaries, powers of attorney, and the personal side of business succession (Business course lesson 4.7).","Estate checklist completed"],
-"4.5":["Personal risk: umbrella, long-term disability, life","Size personal coverage as income and assets grow; business coverage stays in Business course lesson 4.5.","Personal coverage review with gaps and costs"],
-"4.6":["Financial independence math","Savings rate, withdrawal rates, sequence risk.","FI projection with a bad-market test"],
-"4.7":["Working with professionals","Hiring a CPA, enrolled agent, and fee-only fiduciary planner.","Team list with questions asked"],
-"AI4":["Multi-agent money operations","Agents that hand off work, with audit logs, approvals, and an ROI review.","AI governance policy"]
+"4.1":["Entity choice and the S corp election","Total tax as a sole proprietor vs an S corp with a reasonable salary, including extra costs.","Entity memo comparing total tax"],
+"4.2":["Tax-advantaged account strategy","HSAs, Roth conversions in slow years, and asset location.","Account location plan with a conversion test"],
+"4.3":["Borrowing when you're self-employed","What lenders count, debt-to-income, and personal guarantees. Pairs with Business course lesson 4.3.","Loan readiness file and guarantee list"],
+"4.4":["Estate basics","Will, beneficiaries, powers of attorney, and a business continuity note (Business course lesson 4.7).","Estate checklist completed"],
+"4.5":["Personal risk as you grow","Umbrella, disability, and life re-sized; business coverage stays in Business course lesson 4.5.","Personal coverage review with gaps and costs"],
+"4.6":["Financial independence math","FI number, savings rate, Social Security, and sequence risk.","FI projection with a bad-market test"],
+"4.7":["Working with professionals","CPA, enrolled agent, attorney, fee-only planner, and SBDC: verify, ask, and get reviewed.","Team list with a review booked"],
+"AI4":["Multi-agent money operations","Approvals, audit logs, fail-closed rules, and an ROI review.","AI governance policy"]
 },
 
 diagnostic: [

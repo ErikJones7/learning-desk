@@ -2564,6 +2564,110 @@ window.GLOSSARY = [
 [
 "savings rate",
 "What you save and pay down on debt each month, divided by your take-home pay."
+],
+[
+"financial independence",
+"Having enough invested that work becomes optional: yearly spending covered by about 4% of your investments.",
+{
+"alias": [
+"FI"
+]
+}
+],
+[
+"FI number",
+"Yearly spending you need from investments × 25, the amount where a 4% withdrawal covers it.",
+{
+"cs": true
+}
+],
+[
+"CFP",
+"Certified Financial Planner: a planning credential from the CFP Board. Check it on the CFP Board's lookup.",
+{
+"cs": true
+}
+],
+[
+"Roth conversion",
+"Moving money from a traditional IRA or SEP into a Roth IRA. You pay income tax on it now; it grows tax-free after.",
+{
+"alias": [
+"Roth conversions"
+]
+}
+],
+[
+"asset location",
+"Choosing which account holds which investment, like bonds in a traditional IRA and stocks in a Roth, to lower taxes."
+],
+[
+"reasonable salary",
+"The wage an S corp must pay an owner who works in it, based on what that work would pay elsewhere.",
+{
+"alias": [
+"reasonable compensation"
+]
+}
+],
+[
+"Form 2553",
+"The IRS form that elects S corporation tax treatment. Due 2 months and 15 days into the tax year.",
+{
+"cs": true
+}
+],
+[
+"debt-to-income ratio",
+"All monthly debt payments, including a new loan, divided by monthly income. Lenders often cap it at 36% to 45%."
+],
+[
+"personal guarantee",
+"A promise to repay a business loan yourself if the business can't. Your LLC doesn't protect you from it.",
+{
+"alias": [
+"personal guarantees"
+]
+}
+],
+[
+"umbrella policy",
+"Personal liability insurance that pays after your auto or home liability limit runs out.",
+{
+"alias": [
+"umbrella"
+]
+}
+],
+[
+"power of attorney",
+"A document naming someone to handle your money (or other matters) if you can't.",
+{
+"alias": [
+"powers of attorney"
+]
+}
+],
+[
+"beneficiary form",
+"The form on a retirement account, HSA, or insurance policy that names who gets it. It overrides your will.",
+{
+"alias": [
+"beneficiary forms"
+]
+}
+],
+[
+"4% rule",
+"A guideline from a 1994 study: withdraw 4% of investments in year one, then adjust for inflation, and the money lasted at least 30 years in history."
+],
+[
+"sequence risk",
+"The danger that bad market years come right when you start withdrawing, making money run out sooner."
+],
+[
+"audit log",
+"A record of every action a system or agent took: when, what, the result, and who approved it."
 ]
 ];
 /* Tap glossary UI (appended to glossary.js by build_gloss.py; do not load on its own).
