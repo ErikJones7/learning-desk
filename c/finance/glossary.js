@@ -1616,6 +1616,55 @@ window.GLOSSARY = [
 [
 "domain name",
 "Your website's address, like mainebikes.com. You rent it yearly from a registrar."
+],
+[
+"CAN-SPAM",
+"The US law for business email: honest subject lines, your physical address in every message, and a working unsubscribe honored within 10 business days.",
+{
+"cs": true,
+"alias": [
+"CAN-SPAM Act"
+]
+}
+],
+[
+"SBDC",
+"Small Business Development Center: free, one-on-one business advising, funded in part by the SBA. Maine has centers around the state.",
+{
+"cs": true,
+"alias": [
+"SBDCs"
+]
+}
+],
+[
+"Schedule SE",
+"The IRS form that figures self-employment tax: Social Security and Medicare tax on your business profit.",
+{
+"cs": true
+}
+],
+[
+"Form 1040-ES",
+"The IRS form and vouchers for paying estimated tax four times a year when no one withholds tax from your income. Maine's version is Form 1040ES-ME.",
+{
+"cs": true,
+"alias": [
+"1040-ES",
+"1040ES-ME",
+"Form 1040ES-ME"
+]
+}
+],
+[
+"W-4",
+"The form you give an employer to set how much income tax comes out of each paycheck. Raising it can cover tax on side-business income.",
+{
+"cs": true,
+"alias": [
+"Form W-4"
+]
+}
 ]
 ];
 /* Tap glossary UI (appended to glossary.js by build_gloss.py; do not load on its own).

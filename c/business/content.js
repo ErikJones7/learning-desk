@@ -7,8 +7,8 @@ levels: [
   checks:["Unit economics sheet shows contribution margin per customer","Test pass threshold was written down before the test ran","At least 10 interviews summarized"],
   proof:"First paying customer, paid pilot, or deposit from someone who is not a friend or family member."},
  {id:"L2", n:2, title:"Launch", sub:"Become legal, priced, booked, and selling to strangers.",
-  lessons:["2.1","2.2","2.3","2.4","2.5","2.6","2.7","2.8","AI2"],
-  capstone:"Launch Plan: mentor-reviewed business plan, setup checklist, pricing sheet, startup budget, first month of books.",
+  lessons:["2.1","2.2","2.3","2.4","2.5","2.6","2.7","2.8","2.9","AI2"],
+  capstone:"Launch Plan: mentor-reviewed business plan, setup checklist, startup budget, pricing sheet, first month of books, 13-week cash forecast, and first-year tax plan.",
   checks:["Break-even is calculated from your own costs","Estimated-tax plan names the 4 due dates","Plan has written mentor feedback"],
   proof:"Registered business, 10 paying customers who are not friends or family, and a plan reviewed by a mentor (SCORE counts)."},
  {id:"L3", n:3, title:"Operate", sub:"Run on numbers and written systems, and cover every cost.",
@@ -24,7 +24,7 @@ levels: [
 ],
 
 lessons: {
-"1.1": {title:"How businesses make money", mins:40, split:[7,16,15], exMins:15,
+"1.1": {title:"How businesses make money", mins:40, split:[8,16,15], exMins:15,
  skill:"Calculate revenue, gross margin, contribution margin, and net profit for any simple business.",
  core:`<p>Every business is one machine: money comes in from customers, some goes straight back out to deliver what they bought, and what's left pays for everything else. Profit is what survives all of it.</p>
 <table class="t"><tr><th>Line</th><th>What it is</th></tr>
@@ -60,7 +60,9 @@ ${VIZ.waterfall({title:"Where $800 from one client goes each month", sub:"Read d
 ${VIZ.line({title:"Operating profit by number of clients", sub:"Each client adds $576; fixed costs of $1,900 are paid first. Hover to read any point.", h:240,
  x:{t:"Clients", fmt:"n", ticks:[0,2,4,6,8,10]}, y:{fmt:"$"}, area:false,
  series:[{n:"Monthly operating profit", pts:[0,1,2,3,4,5,6,7,8,9,10].map(n => [n, n*576-1900])}],
- refs:[{y:0, t:"Break-even"}], marks:[{x:3.3, t:"3.3 clients"},{x:8, t:"8 clients: $2,708"}]})}`,
+ refs:[{y:0, t:"Break-even"}], marks:[{x:3.3, t:"3.3 clients"},{x:8, t:"8 clients: $2,708"}]})}
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>Price</td><td>$28 balsam pillow</td><td>$5 drink</td></tr><tr><td>Cost of goods sold</td><td>$9.50 (fabric, filling, packaging, shipping supplies)</td><td>$1.30 (beans, milk, cup)</td></tr><tr><td>Gross profit and margin</td><td>$18.50, 66%</td><td>$3.70, 74%</td></tr><tr><td>Fees</td><td>$2.80 (10% marketplace and card)</td><td>$0.15 (3%: about half pay cash)</td></tr><tr><td>Contribution</td><td>$15.70 a pillow</td><td>$3.55 a drink</td></tr><tr><td>Fixed costs</td><td>$400 a month</td><td>$1,200 a month</td></tr><tr><td>Break-even</td><td>$400 ÷ $15.70 = 25.5, so 26 pillows a month</td><td>$1,200 ÷ $3.55 = 338.0, so 339 drinks a month</td></tr><tr><td>Profit at a good month</td><td>60 pillows: 60 × $15.70 − $400 = $542</td><td>500 drinks: 500 × $3.55 − $1,200 = $575</td></tr></table></div><p>Same formulas, very different businesses. The service needs 4 customers; the cart needs hundreds of sales, so location and repeat visits matter most.</p>`,
  exercise:{prompt:`Use your practice business, the AI-assisted marketing service for local Maine businesses (or any idea you'd rather test). It doesn't exist yet, so <b>estimates are the whole point</b>: follow the three moves above, then run your numbers in the Profit & break-even tool. Copy these lines and fill in the blanks:<br>
 <i>My price is $___ a month per client, because ___ (where the number came from).<br>
 Cost to deliver one client for a month: $___ (list the items).<br>
@@ -86,7 +88,7 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
  ],
  sources:[["SBA business guide: plan your business","https://www.sba.gov/business-guide"]]},
 
-"1.2": {title:"Why businesses fail (and how not to)", mins:35, split:[6,14,15], exMins:15,
+"1.2": {title:"Why businesses fail (and how not to)", mins:35, split:[7,14,15], exMins:15,
  skill:"Explain why most new businesses fail and spot those risks in your own idea.",
  core:`<p>Start with the honest numbers. The US Bureau of Labor Statistics tracks every new business location. Of those opened in March 2013, about <b>80% survived year one</b>, about <b>51% survived five years</b>, and <b>34.7% were still open after ten</b>.</p>
 <div class="bars" data-bars='[["Year 1",79.6],["Year 5",50.6],["Year 10",34.7]]'></div>
@@ -115,7 +117,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <li>Each client took 25 hours a month, so the real hourly rate fell below $20 (unit economics). <i>Test: time-track the first 2 clients. Passes if each takes under 10 hours a month.</i></li>
 <li>Clients churned after 3 months because results weren't visible (retention). <i>Test: a monthly results report from day one. Passes if 4 of 5 clients renew after month 3.</i></li>
 <li>Two clients paid 60 days late and rent was due (cash). <i>Fix: card on file, billed in advance.</i></li>
-<li>Bigger agencies dropped prices (competition). <i>Fix: niche down, e.g. only contractors.</i></li></ol>`,
+<li>Bigger agencies dropped prices (competition). <i>Fix: niche down, e.g. only contractors.</i></li></ol>
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>A likely failure</td><td>Fair sales were strong, but online listings got almost no views (channel)</td><td>The town denied a permit for the best spot after the cart was bought (legal)</td></tr><tr><td>Test or fix</td><td>List 5 pillows online first. Passes if 10 sell in 30 days, before buying big inventory</td><td>Get the permit and spot confirmed in writing before buying the cart</td></tr><tr><td>Another failure</td><td>Bought 300 pillows in October and ran out of cash in November (cash)</td><td>Winter sales fell by more than half (seasonality)</td></tr><tr><td>Fix</td><td>Buy in small batches as orders come in (lesson 2.5)</td><td>A winter plan: events, a second spot, or closing December to March with savings set aside</td></tr></table></div>`,
  exercise:{prompt:`Write your own pre-mortem for your practice business: 5 reasons it failed, each tagged fit, unit economics, cash, competition, or other, with one cheap test for each. No business yet is fine: you're predicting, not reporting. Stuck on a test? Adapt one from the test bank above. Use this line for each risk:<br>
 <i>Risk: ___. Type: ___. Test: I will ___ by ___. It passes if ___.</i><br>
 <b>A strong answer has:</b> 5 different risks, each tagged with the right type, and every test has an action, a number, a deadline, and a pass line. No "I don't know" fixes.`},
@@ -165,7 +169,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <li><b>Edge 3:</b> no contractor contacts yet, but the setup can be learned in weeks (see the Automation course).</li>
 <li><b>Cost 5:</b> a texting service and software run under $100 a month.</li>
 <li><b>Speed 4:</b> a first pilot could start within a month of the first conversations.</li></ul>
-<p>Each reason is a claim you can check. If interviews show contractors rarely miss calls, Pain drops and the ranking changes. That's the scorer doing its job.</p>`,
+<p>Each reason is a claim you can check. If interviews show contractors rarely miss calls, Pain drops and the ranking changes. That's the scorer doing its job.</p>
+<h3>Same idea, other businesses</h3>
+<p>The five filters work for any idea, but <b>Pain</b> reads differently for consumer products. People don't buy a balsam pillow to stop a problem; they buy it for a <b>want</b>, like a Maine gift for someone far away. Score how strong and frequent that want is, and whether people already pay for something like it. A coffee cart scores Pain on a daily habit: people already buy coffee, so the question is whether your spot and drink beat their current stop.</p>`,
  exercise:{prompt:`List at least 10 ideas (20 is the goal), each written as <i>"I help [who] with [problem] by [offer]."</i> Open the Idea scorer tool, replace the 5 sample ideas with yours, and tap Submit so Claude scores each one using the anchors table. When the scores are back, paste your top 3 here, using this line for each:<br>
 <i>Idea: ___. Total: ___. Highest score: ___ and do you agree? ___. Lowest score: ___ and do you agree? ___. Question to ask in interviews: ___.</i><br>
 <b>A strong answer has:</b> 10+ ideas that each name a customer and a problem, Claude's scores for each, a reason you agree or disagree with the highest and lowest score on each top idea, and one interview question per idea.`, tool:"ideas"},
@@ -185,7 +191,7 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
  ],
  sources:[["SBA Office of Advocacy: Maine 2025 small business profile","https://advocacy.sba.gov/wp-content/uploads/2025/06/Maine_2025-State-Profile.pdf"]]},
 
-"1.4": {title:"Customer discovery interviews", mins:30, split:[3,13,15], exMins:15, rw:true,
+"1.4": {title:"Customer discovery interviews", mins:30, split:[4,13,15], exMins:15, rw:true,
  skill:"Run customer interviews that avoid leading questions.",
  core:`<p>People are polite. Ask "Would you buy this?" and most say yes, then never buy. Good interviews ask about <b>what people already did</b>, not what they might do.</p>
 <p><b>Rules</b></p>
@@ -208,7 +214,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <p><b>Right after:</b> within an hour, log their exact words, any money or hours they named, and any commitment. Memory turns quotes into what you hoped they said.</p>`,
  example:`<p><b>Bad:</b> "Would you pay $800 a month for someone to handle your marketing?" (Hypothetical, leading, invites a polite yes.)</p>
 <p><b>Good:</b> "How did your last 5 customers find you?" ... "What have you spent on marketing this year?" ... "What happened with that?" ... "What's the most annoying part of getting new jobs?"</p>
-<p>A roofer says: "I paid an agency $1,200 a month last year, got nothing, and I miss half my calls because I'm on a roof." That's a pain (missed calls), a budget ($1,200), and a failed alternative. Your offer just changed: missed-call text-back and follow-up, not social posts.</p>`,
+<p>A roofer says: "I paid an agency $1,200 a month last year, got nothing, and I miss half my calls because I'm on a roof." That's a pain (missed calls), a budget ($1,200), and a failed alternative. Your offer just changed: missed-call text-back and follow-up, not social posts.</p>
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>Bad question</td><td>"Would you buy a balsam pillow?"</td><td>"Would you stop at a coffee cart here?"</td></tr><tr><td>Good questions</td><td>"Tell me about the last gift you sent to someone out of state. What was it, where did you buy it, and what did you spend?"</td><td>"Where did you get your last coffee on the way here? What did you pay? What would make you stop somewhere new?"</td></tr><tr><td>Watch, don't just ask</td><td>At a fair, count who picks up a pillow, who asks the price, and who buys</td><td>Count people passing the spot between 7 and 10 am on 3 different days</td></tr></table></div><p>Consumer interviews are shorter (3 to 5 minutes) and happen where buyers already are. Past behavior and money already spent still beat opinions.</p>`,
  exercise:{prompt:"Build your script with the Interview script tool. Run at least 3 interviews this week (10 by the end of Level 1). Log each here: who, what they said in their own words, money or time they've spent, and any commitment.", tool:"interview"},
  quiz:[
   {q:"Which question is best?", o:["Would you use an app that does X?","How much would you pay for X?","Tell me about the last time you dealt with X.","Don't you think X is a problem?"], a:2, why:"It asks about a real past event."},
@@ -243,7 +251,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 ${VIZ.flow({title:"Bottom-up sizing, step by step", steps:[{t:"600 contractors", d:"Google Maps, within 45 min of Portland", k:"trig"},{t:"× 2% win rate", d:"= 12 clients"},{t:"× $800 a month", d:"= $9,600 a month"},{t:"× 12 months", d:"= $115,200 a year"}]})}
 ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is a judgment from the list above, not measured data.", ax:[["Low price","High price"],["General","Niche"]],
  pts:[{n:"Doing nothing", x:.06, y:.08},{n:"Upwork freelancers", x:.18, y:.26},{n:"All-in-one software (DIY)", x:.3, y:.44},{n:"Local web designer", x:.58, y:.62, l:1},{n:"National agencies $1,500+", x:.9, y:.18, l:1},{n:"You: contractor-only, done-for-you", x:.56, y:.88, me:1}],
- zones:[{t:"empty corner", x:.62, y:.98}]})}`,
+ zones:[{t:"empty corner", x:.62, y:.98}]})}
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>Who you can reach</td><td>6 holiday fairs × about 2,000 visitors = 12,000 people</td><td>About 800 people pass the spot each summer morning</td></tr><tr><td>× share who buy</td><td>3.75% (lesson 2.6's fair numbers) = 450 buyers</td><td>5% = 40 drinks a day</td></tr><tr><td>× what they spend</td><td>1.3 pillows × $28 = $36.40 each</td><td>× $5 = $200 a day</td></tr><tr><td>Season total</td><td>450 × $36.40 = $16,380 from fairs</td><td>× 90 summer days = $18,000</td></tr></table></div><p>Both are bottom-up: real counts you can check, times a share, times a price. Competitors also look different: for Balsam Box, other makers at the same fair and big online stores; for the cart, the nearest coffee shop and gas station.</p>`,
  exercise:{prompt:"Use the Market sizing tool for your business. Then list 5 competitors (include 'do nothing') with price, who they serve, and a weakness. Name your empty corner in one sentence. No data yet? Find competitors by searching Google Maps for your service plus a Maine town; their websites and reviews give you price and weakness. Write 'estimate' next to any number you guessed, and why.", tool:"market"},
  quiz:[
   {q:"Bottom-up sizing starts from:", o:["Total industry revenue","Customers you can actually reach","Your revenue goal","Competitors' revenue"], a:1, why:"Reachable customers anchor it in reality."},
@@ -277,7 +287,9 @@ ${VIZ.quad({title:"Competitor map: where the empty corner is", sub:"Placement is
  example:`<p>Marketing service: $800 a month, $224 to serve (COGS + fees), so $576 contribution. You spend $300 on ads and 20 hours of outreach (valued at $25 an hour, $500) to win 2 clients: CAC = $400. Churn 8% a month means about 12.5 months average lifetime.</p>
 <p>LTV = $576 × 12.5 = <b>$7,200</b>. LTV:CAC = 18:1. Payback = 0.7 months. Excellent, <i>if</i> the churn and hours assumptions hold. That's what the first clients will test.</p>
 ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"LTV is 18 times CAC. The common floor is 3 times.", fmt:"$", lab:"Measure",
- rows:[["CAC (cost to win)", 400],["3× CAC (rule-of-thumb floor)", 1200],["LTV (lifetime contribution)", 7200]]})}`,
+ rows:[["CAC (cost to win)", 400],["3× CAC (rule-of-thumb floor)", 1200],["LTV (lifetime contribution)", 7200]]})}
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>Contribution per sale</td><td>$15.70</td><td>$3.55</td></tr><tr><td>Repeat buying</td><td>About 20% buy again within a year, so 1.2 orders per customer</td><td>A regular comes twice a week for a 20-week season: 40 drinks</td></tr><tr><td>LTV</td><td>$15.70 × 1.2 = $18.84</td><td>$3.55 × 40 = $142</td></tr><tr><td>CAC</td><td>$250 fair booth ÷ 22 buyers = $11.36</td><td>A punch card's free 10th drink costs $1.30 a regular per 10 visits; signage is fixed</td></tr><tr><td>LTV:CAC</td><td>1.7 to 1, below the 3 to 1 floor</td><td>Very high, if people really come back</td></tr></table></div><p>Balsam Box's numbers show a common product problem: one-time buyers barely cover the cost of finding them. The fixes are more repeat orders (an email list for next holiday), a cheaper channel, or a higher average order (two-pillow bundles).</p>`,
  exercise:{prompt:"Fill in the Unit economics tool with your best guesses, then mark which input you're least sure about and how you'll test it. Start from your 1.1 numbers and what you heard in 1.4 interviews. For each input, write where it came from (an interview, a competitor's site, or your own estimate), and give your least-sure input a cheap test with a pass line, like in 1.2.", tool:"unit"},
  quiz:[
   {q:"Monthly churn is 10%. Average customer lifetime is about:", o:["10 months","1 month","100 months","5 months"], a:0, why:"1 ÷ 0.10 = 10 months."},
@@ -293,7 +305,7 @@ ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"L
  ],
  sources:[["SBA: calculate your startup costs and finances","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"]]},
 
-"1.7": {title:"Validation tests", mins:25, split:[3,9,15], exMins:15, rw:true,
+"1.7": {title:"Validation tests", mins:30, split:[4,9,15], exMins:15, rw:true,
  skill:"Design and run a validation test with pass criteria set in advance.",
  core:`<p>A validation test asks real people to take a real action that costs them something. Set the bar <b>before</b> you start, or you'll talk yourself into any result.</p>
 <ol><li><b>Hypothesis:</b> "[Customer] will pay [price] for [offer]."</li>
@@ -309,7 +321,9 @@ ${VIZ.bars({title:"What one client is worth vs what it cost to win them", sub:"L
  example:`<p><b>Hypothesis:</b> Southern Maine contractors will pay $300 for a 30-day missed-call follow-up pilot.<br><b>Test:</b> 50 calls, emails, and visits from a Google Maps list.<br><b>Pass:</b> 3 paid pilots by Dec 31. <b>Change:</b> 1 to 2. <b>Stop:</b> 0.<br><b>Result (sample):</b> 2 pilots, 6 "call me in spring." Decision: change. Retest in January with HVAC only, since heating calls peak then.</p>
 ${VIZ.zones({title:"The decision was set before the test ran", sub:"Paid pilots out of 50 contacts. The result lands in the Change zone.", max:6,
  zones:[{to:1, t:"Stop", r:"0 pilots", tone:"bad"},{to:3, t:"Change", r:"1 to 2 pilots", tone:"wait"},{to:6, t:"Pass", r:"3 or more pilots", tone:"good"}],
- value:2, vlabel:"Result: 2 pilots", ticks:["0","1","2","3","4","5+"]})}`,
+ value:2, vlabel:"Result: 2 pilots", ticks:["0","1","2","3","4","5+"]})}
+<h3>Same idea, other businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food and drink)</th></tr><tr><td>Hypothesis</td><td>Gift buyers will pre-order balsam pillows at $28 before they exist in stock</td><td>Beach-goers will buy $5 drinks at this spot</td></tr><tr><td>Test</td><td>A pre-order page shared with 300 people for 2 weeks</td><td>A folding-table pop-up at the Saturday market for 3 weeks</td></tr><tr><td>Pass / change / stop</td><td>Pass: 20 orders. Change: 8 to 19. Stop: under 8</td><td>Pass: 60 drinks a day. Change: 30 to 59. Stop: under 30</td></tr><tr><td>Why it's cheap</td><td>No inventory bought until orders arrive</td><td>A $40 market fee instead of a $6,500 cart</td></tr></table></div>`,
  exercise:{prompt:"Plan your test in the Validation planner tool, set the threshold now, run it, and record the result and decision here. Passing this is your Level 1 real-world proof.", tool:"validate"},
  quiz:[
   {q:"When should you set the pass threshold?", o:["After seeing results","Before the test starts","Never","When an investor asks"], a:1, why:"Otherwise you'll move the goalposts."},
@@ -323,7 +337,7 @@ ${VIZ.zones({title:"The decision was set before the test ran", sub:"Paid pilots 
  ],
  sources:[["SBA business guide: plan your business","https://www.sba.gov/business-guide"]]},
 
-"1.8": {title:"Managing yourself as a solo owner", mins:35, split:[3,10,20], exMins:20,
+"1.8": {title:"Managing yourself as a solo owner", mins:35, split:[4,10,20], exMins:20,
  skill:"Plan your week, protect time for the work that grows the business, and spot burnout early.",
  core:`<p>In a one-person business, <b>your hours are the inventory</b>. Every hour goes to one of four buckets, and the mix decides whether the business grows:</p>
 <table class="t"><tr><th>Bucket</th><th>What it is</th><th>Early-stage guide</th></tr>
@@ -350,7 +364,9 @@ ${VIZ.zones({title:"The decision was set before the test ran", sub:"Paid pilots 
 <li>Sunday: off</li></ul>
 ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budget tool's example, so you can change it there.", fmt:v => v + " h",
  rows:[{label:"", parts:[["Sales",6],["Learning",5],["Delivery",2],["Admin and review",1],["Unplanned",1]]}]})}
-<p>That's 6 hours of sales out of 15, or 40%, with 1 hour left unplanned for overruns. Once you reach 4 clients, delivery grows and sales can drop toward a third.</p>`,
+<p>That's 6 hours of sales out of 15, or 40%, with 1 hour left unplanned for overruns. Once you reach 4 clients, delivery grows and sales can drop toward a third.</p>
+<h3>Same idea, other businesses</h3>
+<p><b>Other businesses, same method:</b> a coffee cart owner's delivery hours are fixed by the cart's open hours (say 25 a week in summer), so sales and admin have to fit around them, and winter is when the building work happens. A product maker's week swings with the calendar: making stock in early fall, selling at fairs in November and December. Block the time before the season, not during it.</p>`,
  exercise:{prompt:"Fill in the Time budget tool with your real week. Then write your 90-day goal, this week's 3 priorities, and your working-hours guardrail here.", tool:"time"},
  quiz:[
   {q:"Early on, which bucket most needs protected calendar time?", o:["Admin","Sales","Email","Social media scrolling"], a:1, why:"Without sales time there's no next client, and it's the first thing skipped."},
@@ -365,6 +381,344 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
  ],
  sources:[["World Health Organization: burn-out an occupational phenomenon (ICD-11)","https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"]]},
 
+"2.1": {title:"Legal setup: structure, registration, and licenses", mins:40, split:[7,12,20], exMins:20, split:[7,12,15],
+ skill:"Choose a legal structure for a reason you can explain, and list every registration, number, and license you need before your first sale.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> An LLC is <b>not</b> about splitting ownership. One person can own an LLC alone (a "single-member LLC"). Its main job is <b>liability</b>: it puts a legal wall between the business's debts and lawsuits and your personal things, like your car and savings. By default it doesn't even change your taxes: the IRS treats a one-owner LLC like a sole proprietorship, so you still file Schedule C (IRS Pub 583).</p></div>
+<p>The wall only holds if you keep it up. Use a separate business bank account, sign contracts in the LLC's name, and never pay personal bills from the business. It also doesn't protect you from your own careless acts, or from a loan you personally guarantee.</p>
+<h3>The five choices</h3>
+<div class="scroll"><table class="t"><tr><th>Structure</th><th>Liability wall?</th><th>How it's taxed</th><th>Maine cost</th><th>Fits when</th></tr>
+<tr><td>Sole proprietorship</td><td>No</td><td>Schedule C on your personal return</td><td>$0 (a name filing if you use a business name)</td><td>You're only testing: interviews, a few pre-sales, very low risk</td></tr>
+<tr><td>Single-member LLC</td><td>Yes, if kept separate</td><td>Same as sole prop by default</td><td>$175 to form, $85 a year after</td><td>Most solo owners once real money, contracts, or customers' property are involved</td></tr>
+<tr><td>Multi-member LLC</td><td>Yes</td><td>Partnership return (Form 1065)</td><td>Same fees</td><td>Two or more owners; needs a written operating agreement</td></tr>
+<tr><td>S corporation election</td><td>Comes from the LLC or corporation</td><td>Owner gets a salary; can lower self-employment tax at higher profits</td><td>Payroll and extra tax filings</td><td>Later, when profit is steady and high (Money course, lesson 4.1)</td></tr>
+<tr><td>C corporation</td><td>Yes</td><td>Taxed twice: company, then owners on dividends</td><td>Higher fees and filings</td><td>Raising money from investors</td></tr></table></div>
+${VIZ.tree({q:"Before your first real sale, ask: could a customer, supplier, or accident cost you more than you could pay personally?", br:[{w:"No: still testing with interviews and a few small pre-sales", t:"Sole proprietorship for now", d:"Form the LLC before you sign contracts or hold inventory", tone:"wait"},{w:"Yes, or you're signing contracts, holding inventory, or serving the public", t:"Single-member LLC before the first sale", d:"$175 in Maine, plus $85 every year", tone:"good"},{w:"Two or more owners", t:"LLC plus a written operating agreement", d:"Decide shares, roles, and exits in writing first", tone:"good"}]})}
+<h3>The setup order</h3>
+${VIZ.flow({title:"Setup steps in the order you do them", vert:true, steps:[{t:"1. Check the name", d:"Search Maine's business entity records; check the web domain"},{t:"2. Form the LLC", d:"Certificate of Formation with the Secretary of State, $175"},{t:"3. Get an EIN", d:"Free from the IRS online, in minutes. Never pay a website for this."},{t:"4. Open a business bank account", d:"Bring your LLC papers and EIN"},{t:"5. Register for sales tax, if you sell taxable things", d:"Maine Revenue Services, before your first taxable sale"},{t:"6. Check town licenses and permits", d:"Food, vendor, and home-business rules are set locally"},{t:"7. Get insurance quotes", d:"General liability first; see lesson 2.8"},{t:"8. Put the annual report on your calendar", d:"Due June 1 each year, $85; $50 penalty if late", k:"trig"}]})}
+<h3>Sales tax: who needs it</h3>
+<p>Maine charges sales tax on goods and on a short list of services. From January 1, 2026 the rates are <b>5.5% general</b>, <b>8% prepared food</b>, and <b>9% lodging</b>. If you regularly sell taxable goods or services in Maine, register as a retailer before your first sale. Most marketing services aren't on Maine's taxable list, but confirm with Maine Revenue Services for your exact offer.</p>
+<p>How often you file depends on how much tax you collect. Average <b>$600 or more a month</b>: file monthly. <b>$100 to $599</b>: quarterly. <b>Under $100 a month but over $50 a year</b>: twice a year. <b>Under $50 a year</b>: once a year. Returns are due by the 15th of the month after the period.</p>
+<h3>What each kind of business needs</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Pine Coast Marketing (service)</th><th>Balsam Box (products sold online and at fairs)</th><th>Harbor Coffee Cart (local food)</th></tr>
+<tr><td>Structure</td><td>Single-member LLC</td><td>Single-member LLC</td><td>Single-member LLC (hot liquids and the public: real risk)</td></tr>
+<tr><td>EIN and bank account</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Sales tax</td><td>Usually not; confirm</td><td>Yes, 5.5%</td><td>Yes, 8% prepared food</td></tr>
+<tr><td>Local license</td><td>Check home-business rules</td><td>Check craft fair and vendor rules</td><td>Food license, health inspection, and a town vendor permit</td></tr></table></div>
+<p>Official filings happen on maine.gov and irs.gov. Ignore mailers that look official and charge fees for things like the annual report or an EIN.</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing's setup checklist.</b></p>
+<div class="scroll"><table class="t"><tr><th>Item</th><th>Agency</th><th>Cost</th><th>Done by</th></tr>
+<tr><td>Name search: "Pine Coast Marketing LLC"</td><td>Maine Secretary of State</td><td>$0</td><td>Week 1</td></tr>
+<tr><td>Certificate of Formation</td><td>Maine Secretary of State</td><td>$175</td><td>Week 1</td></tr>
+<tr><td>EIN</td><td>IRS, online</td><td>$0</td><td>Same day as approval</td></tr>
+<tr><td>Business checking</td><td>Local bank or credit union</td><td>$0 (watch monthly fees)</td><td>Week 2</td></tr>
+<tr><td>Sales tax</td><td>Maine Revenue Services</td><td>Not needed for this offer (confirmed by phone)</td><td>Week 2</td></tr>
+<tr><td>Home-business rules</td><td>Town office</td><td>$0, no clients visit the home</td><td>Week 2</td></tr>
+<tr><td>Insurance quotes</td><td>Agent</td><td>Quotes only</td><td>Week 3</td></tr>
+<tr><td>Annual report reminder</td><td>Calendar</td><td>$85 each June 1</td><td>Set now</td></tr></table></div>
+<p>Reason written down: "LLC because I'll sign client contracts and hold their account logins. If something goes wrong, the claim is against the business, not my car or savings."</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box sold 120 balsam pillows at $28 in Maine in its first 3 months. The first two steps are done:</p>
+<ol><li>Taxable sales: 120 × $28 = $3,360.</li><li>Sales tax collected: $3,360 × 5.5% = $184.80 for the quarter.</li><li>Average tax per month: ___</li><li>Filing frequency: ___</li></ol>
+<details><summary>Check your answer</summary><p>$184.80 ÷ 3 = $61.60 a month. That's under $100 a month but over $50 a year, so Balsam Box files <b>twice a year</b>. The $184.80 belongs to the state: it shouldn't be spent.</p></details>`,
+ exercise:{prompt:"Make the registration checklist for your practice business. Estimates are fine; you don't file anything yet. First write your structure choice and one sentence on why, using the word <i>liability</i>. Then fill in one line per item:<br>\n<i>Item: ___. Agency: ___. Cost: $___. Needed before first sale? Yes/No. Done by: ___.</i><br>\n<b>A strong answer has:</b> a structure choice whose reason is about liability, not ownership; at least 7 lines (name, formation, EIN, bank, sales tax decision, local license check, insurance, annual report); real Maine costs ($175, $85); and a clear yes or no on sales tax with the rate if yes.<br>\n<b>Real-world step:</b> when you're about to make your first real sale, file the LLC and get the EIN, then write the date here."},
+ quiz:[
+  {q:"Sam starts a dog-walking business alone. A friend says she can't form an LLC because she has no partner. What's true?", o:["She's right: LLCs need two owners","One person can own an LLC; its main job is liability protection","An LLC is only for big companies","An LLC lowers her taxes automatically"], a:1, why:"A single-member LLC is common. It protects personal assets; by default it doesn't change taxes."},
+  {q:"Which step should come first?", o:["Open the business bank account","Get the EIN","Form the LLC","Register for sales tax"], a:2, why:"The bank needs the LLC papers and EIN, and the EIN is issued to the LLC."},
+  {q:"A coffee cart sells $3,000 of drinks a month in Maine. What rate applies?", o:["5.5%","8%","9%","No tax"], a:1, why:"Prepared food is taxed at 8%."},
+  {q:"Which habit weakens your LLC's protection most?", o:["Filing the annual report on time","Paying personal bills from the business account","Using an EIN","Having insurance"], a:1, why:"Mixing money blurs the wall between you and the business."}
+ ],
+ practice:[
+  {"t":"num","q":"Harbor Coffee Cart sells $2,400 of prepared drinks in July. How much Maine sales tax does it owe for July?","a":192,"unit":"$","why":"$2,400 × 8% = $192."},
+  {"t":"num","q":"What will Pine Coast Marketing pay Maine in state filing fees in its first two years if it forms the LLC in January and files one annual report?","a":260,"unit":"$","why":"$175 to form + $85 for one annual report = $260."},
+  {"t":"order","q":"Put these setup steps in order.","items":["Check the name is available","File the Certificate of Formation","Get the EIN","Open the business bank account","Register for sales tax if needed"],"why":"Each step needs the one before it: the EIN goes to the LLC, and the bank needs both."},
+  {"t":"spot","q":"Which step in this owner's plan breaks the LLC's protection?","steps":["Formed Balsam Box LLC in March","Got an EIN the same day","Paid for inventory with personal credit card and deposited sales in personal checking","Registered with Maine Revenue Services"],"a":2,"why":"Mixing business and personal money weakens the liability wall. Use the business account for all business money."},
+  {"t":"write","kind":"explain","q":"A friend says, \"I don't need an LLC, I'm the only owner.\" Explain in 2 or 3 sentences what an LLC is really for.","starter":"An LLC is for ... It means that if ...","look":["Names liability protection as the main purpose","Says one person can own an LLC","Gives an example of what's protected (personal savings, car, home)","Mentions keeping business money separate for it to work"]}
+ ],
+ sources:[["IRS Publication 583: Starting a business and keeping records","https://irs.gov/publications/p583"],["SBA: choose a business structure","https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"],["IRS: get an employer identification number (free)","https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number"],["Maine statute 31 §1680: LLC filing fees ($175 formation, $85 annual report, $50 late penalty)","https://mainelegislature.org/statutes/31/title31sec1680.html"],["Maine Secretary of State: LLC forms","https://www.maine.gov/sos/corporations-commissions/i-need-a-business-form/limited-liability-company-forms"],["Maine Revenue Services: sales tax rates and due dates (2026)","https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"],["Maine Revenue Services: sales tax FAQ (who registers, how often to file)","https://www.maine.gov/revenue/faq/sales-use-service-provider-tax"]]},
+"2.2": {title:"Startup costs and funding", mins:45, split:[5,10,30], exMins:30, split:[5,10,15],
+ skill:"Build a startup budget that covers one-time costs and the months before you break even, and pick the cheapest way to fund it.",
+ core:`<p>Most businesses start small. In Census data summarized by the SBA, the majority of new businesses started with under $50,000, and about three in four used personal or family savings. Your goal isn't the biggest budget; it's the <b>smallest amount that gets you to break-even without running out of cash</b>.</p>
+<h3>What a startup budget includes</h3>
+<p>People list the things they'll buy and stop. That misses the biggest cost: the months when the business runs but doesn't cover its bills yet. A full budget has three parts:</p>
+<ol><li><b>One-time costs:</b> equipment, formation fees, first inventory, deposits, a website.</li>
+<li><b>Ramp-up losses:</b> each month before break-even, fixed costs minus what sales contribute.</li>
+<li><b>A cushion:</b> at least one month of fixed costs, because things take longer than planned.</li></ol>
+<p class="formula">Startup cash needed = one-time costs + ramp-up losses + cushion</p>
+<p>This is your first look at a big idea from lesson 2.5: <b>profit and cash run on different clocks</b>. You can have a good business and still need money to get through the first months.</p>
+<h3>Ways to fund it, cheapest first</h3>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>Cost to you</th><th>Watch out for</th></tr>
+<tr><td>Customers: pre-sales, deposits, billing in advance</td><td>Free</td><td>You must deliver what they paid for</td></tr>
+<tr><td>Your savings</td><td>What the money could have earned</td><td>Keep your personal emergency fund separate (Money course, lesson 1.4)</td></tr>
+<tr><td>Friends and family</td><td>Usually low</td><td>Put the terms in writing: loan or ownership, repayment, what happens if it fails</td></tr>
+<tr><td>SBA microloan</td><td>Usually 8% to 13% interest</td><td>Up to $50,000 (average about $13,000), up to 7 years; can't refinance old debt or buy real estate</td></tr>
+<tr><td>Bank loan, including SBA 7(a)</td><td>Interest plus fees</td><td>Usually needs a track record and a personal guarantee</td></tr>
+<tr><td>Credit cards</td><td>Often 20% or more if you carry a balance</td><td>Only for short gaps you can repay in weeks</td></tr>
+<tr><td>Investors</td><td>Part of your ownership</td><td>Rarely fit a small local business</td></tr></table></div>
+<p><b>Rule:</b> borrow only for things that produce cash, like equipment that lets you sell more. Use the Loan calculator to see a loan's monthly payment and total interest before you sign.</p>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart</b> (sample estimates for a used cart).</p>
+<div class="scroll"><table class="t"><tr><th>One-time costs</th><th>$</th></tr>
+<tr><td>Used cart</td><td>6,500</td></tr><tr><td>Espresso machine and grinder</td><td>2,000</td></tr><tr><td>LLC, licenses, first insurance payment</td><td>800</td></tr><tr><td>First inventory (beans, milk, cups)</td><td>600</td></tr><tr><td><b>Total one-time</b></td><td><b>9,900</b></td></tr></table></div>
+<p>Each $5 drink contributes $3.55 after ingredients and card fees. Fixed costs are $1,200 a month. Planned cups: 250, 300, then 350 by month 3.</p>
+${VIZ.bars({title:"Ramp-up: monthly result before break-even", sub:"Contribution (cups × $3.55) minus $1,200 fixed costs.", fmt:"$2", rows:[["Month 1: 250 cups",-312.5],["Month 2: 300 cups",-135],["Month 3: 350 cups",42.5]]})}
+<p>Ramp-up losses = $312.50 + $135 = <b>$447.50</b>. Cushion = one month of fixed costs, <b>$1,200</b>. Startup cash needed = $9,900 + $447.50 + $1,200 = <b>$11,547.50</b>.</p>
+<p>Funding: $4,000 savings plus a $7,500 SBA microloan at 10% for 5 years. The Loan calculator shows about $159 a month. That payment is a new fixed cost, so break-even rises to about 383 cups. The owner notes: "Plan for 400 cups a month by month 4."</p>
+<h3>Your turn: finish this one</h3>
+<p>Pine Coast Marketing: one-time costs are $600 (LLC $175, website $150, software setup $275). Each client contributes $576 a month; fixed costs are $1,900 a month. Clients: 1 in month 1, 2 in month 2, 3 in month 3, 4 in month 4.</p>
+<ol><li>Month 1 result: 1 × $576 − $1,900 = −$1,324</li><li>Month 2 result: 2 × $576 − $1,900 = −$748</li><li>Month 3 result: ___</li><li>Ramp-up losses (add the negative months): ___</li><li>Startup cash needed with a one-month cushion: ___</li></ol>
+<details><summary>Check your answer</summary><p>Month 3: 3 × $576 − $1,900 = −$172. Month 4 is +$404, so it's not a loss. Ramp-up losses = $1,324 + $748 + $172 = $2,244. Startup cash needed = $600 + $2,244 + $1,900 = <b>$4,744</b>. Most of it is the ramp, not the stuff.</p></details>`,
+ exercise:{prompt:"Write the startup budget for your practice business. Estimates are fine; label each as a quote or a guess. Use the Profit and break-even tool for your contribution, and the Loan calculator if you'd borrow.<br>\n<i>One-time costs: ___ (list each). Contribution per sale: $___. Fixed costs: $___ a month. Sales by month until break-even: ___. Ramp-up losses: $___. Cushion: $___. Startup cash needed: $___. Funding: ___ from ___, ___ from ___.</i><br>\n<b>A strong answer has:</b> at least 4 one-time items, ramp-up losses worked month by month, a cushion of at least one month of fixed costs, a total that adds up, and funding from the cheapest sources first, with any loan's monthly payment added to fixed costs.<br>\n<b>Real-world step:</b> get one real quote for your biggest cost and replace your guess.", tool:"loan"},
+ quiz:[
+  {q:"Which is most often missing from a beginner's startup budget?", o:["Equipment","The losses in the months before break-even","The business name","A logo"], a:1, why:"Ramp-up months cost real cash even when the plan is good."},
+  {q:"An owner needs $3,000 to cover a 3-week gap before a big customer pays. Best option?", o:["A 7-year loan","Selling part of the business","A short-term source repaid in weeks, or a deposit from the customer","Ignore it"], a:2, why:"Match the funding to the need: a short gap needs short money, and customer money is cheapest."},
+  {q:"An SBA microloan can be used for:", o:["Buying a building","Paying off old credit card debt","Equipment and working capital","Anything at all"], a:2, why:"Microloans cover working capital, inventory, supplies, and equipment, not real estate or old debt."}
+ ],
+ practice:[
+  {"t":"num","q":"Balsam Box: one-time costs $1,800; ramp-up losses $650; cushion $400. Startup cash needed?","a":2850,"unit":"$","why":"$1,800 + $650 + $400 = $2,850."},
+  {"t":"num","q":"A cart's fixed costs are $1,200 a month and a $159 loan payment is added. Each drink contributes $3.55. Break-even drinks per month (round up)?","a":383,"unit":"drinks","why":"($1,200 + $159) ÷ $3.55 = 382.8, so 383."},
+  {"t":"spot","q":"Which line in this startup budget is wrong?","steps":["One-time costs: $5,000","Ramp-up losses: $2,000","Cushion: one month of fixed costs, $1,500","Minus the $6,000 loan, so startup cash needed is $2,500"],"a":3,"why":"A loan is how you fund the need, not something that shrinks it. Startup cash needed is $8,500; the loan covers $6,000 of it."},
+  {"t":"write","kind":"explain","q":"Why should a startup budget include the months before break-even, not just the things you buy?","starter":"Because in the first months ...","look":["Fixed costs keep coming before sales cover them","Those losses need real cash","Says profit and cash arrive at different times, or that a good business can still run short","Mentions a cushion because ramps run slow"]}
+ ],
+ sources:[["SBA: calculate your startup costs","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"],["SBA: microloans (up to $50,000, average about $13,000)","https://www.sba.gov/loans/microloans/"],["SBA Office of Advocacy: capital access fact sheet (2015 Census data)","https://advocacy.sba.gov/wp-content/uploads/2019/06/Capital_Access_Fact_Sheet_FINAL.pdf"]]},
+"2.3": {title:"Pricing and break-even", mins:40, split:[4,10,25], exMins:25, split:[4,10,15],
+ skill:"Set a price with three methods, calculate break-even, and see what a discount really costs.",
+ core:`<p>Price is the strongest lever you have. A small change in price moves profit far more than the same change in costs, because every extra dollar of price is pure contribution.</p>
+<h3>Three ways to set a price</h3>
+<div class="scroll"><table class="t"><tr><th>Method</th><th>How</th><th>What it tells you</th></tr>
+<tr><td>Cost-plus</td><td>Cost ÷ (1 − target margin)</td><td>Your <b>floor</b>. Never price below it.</td></tr>
+<tr><td>Competitor</td><td>What buyers pay for the nearest alternative</td><td>The <b>anchor</b> buyers compare you to</td></tr>
+<tr><td>Value</td><td>A share (often 10% to 20%) of what the result is worth to the buyer</td><td>Your <b>ceiling</b> when you can prove the result</td></tr></table></div>
+<p><b>Rule:</b> start near the top of the range buyers still say yes to, then test with real offers. It's easier to discount than to raise prices on people who already know you.</p>
+<p><b>Rules of thumb by type</b> (starting points, not laws): product makers often set wholesale near 2 × cost and retail near 2 × wholesale; cafes often aim for ingredient costs around a quarter to a third of the menu price; services price by the result and the hours it takes.</p>
+<h3>Break-even, again</h3>
+<p class="formula">Break-even units = fixed costs ÷ (price − variable cost per unit)</p>
+<h3>What a discount really costs</h3>
+<p>A discount comes straight out of contribution. To earn the same contribution after a discount, you must sell more:</p>
+<p class="formula">Sales needed after discount = old contribution per unit ÷ new contribution per unit × old sales</p>`,
+ example:`<p><b>Worked example: Balsam Box pillow.</b> Materials $6.00, packaging $1.50, shipping supplies $2.00: <b>$9.50</b> variable cost. Marketplace and card fees are about 10% of price. Fixed costs: $400 a month.</p>
+<ul><li>Cost-plus floor at a 60% margin: $9.50 ÷ 0.40 = $23.75.</li><li>Competitors: $24 to $34 for similar pillows.</li><li>Price chosen: <b>$28</b>.</li><li>Contribution: $28 − $9.50 − $2.80 fees = <b>$15.70</b>.</li><li>Break-even: $400 ÷ $15.70 = 25.5, so <b>26 pillows a month</b>.</li></ul>
+${VIZ.bars({title:"Pillows needed to earn $628 of contribution", sub:"$628 is what 40 pillows earn at full price. A 20% discount cuts each pillow's contribution from $15.70 to $10.66.", fmt:"n", rows:[["At $28 (full price)",40],["At $22.40 (20% off)",59,"48% more pillows"]]})}
+<p>At $22.40 each pillow contributes $22.40 − $9.50 − $2.24 = $10.66. To earn what 40 full-price pillows earn ($628), Balsam Box must sell $628 ÷ $10.66 = 58.9, so <b>59 pillows: 48% more work</b> for the same money.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart: a drink sells for $5.00. Ingredients and cup cost $1.30. Card fees average 3% of price. Fixed costs are $1,200 a month.</p>
+<ol><li>Card fee per drink: $5.00 × 3% = $0.15</li><li>Contribution per drink: ___</li><li>Break-even drinks per month: ___</li></ol>
+<details><summary>Check your answer</summary><p>Contribution = $5.00 − $1.30 − $0.15 = $3.55. Break-even = $1,200 ÷ $3.55 = 338.03, so <b>339 drinks</b> (always round up). At about 22 working days, that's roughly 16 drinks a day.</p></details>`,
+ exercise:{prompt:"Build the pricing sheet for your practice business's main offer with the Pricing tool and the Profit and break-even tool. Estimates are fine.<br>\n<i>Variable cost per sale: $___. Cost-plus floor: $___. Competitor range: $___ to $___ (name 2 competitors). Value to the buyer: $___ because ___. My price: $___. Contribution: $___. Break-even: ___ a month. A 10% discount would need ___ sales to earn the same.</i><br>\n<b>A strong answer has:</b> all three methods with real numbers, a price between the floor and the value ceiling with one sentence on why, break-even rounded up, and the discount math done.<br>\n<b>Real-world step:</b> quote your price to 3 real prospects and write down exactly what each said.", tool:"pricing"},
+ quiz:[
+  {q:"A product costs $12 to make and you want a 60% gross margin. What's the cost-plus price?", o:["$19.20","$20","$30","$7.20"], a:2, why:"$12 ÷ (1 − 0.60) = $12 ÷ 0.40 = $30."},
+  {q:"Which method gives your price ceiling?", o:["Cost-plus","Competitor","Value to the buyer","Whatever feels right"], a:2, why:"Buyers rarely pay more than a share of what the result is worth to them."},
+  {q:"Contribution falls from $20 to $15 after a discount. To earn the same, sales must rise by about:", o:["5%","25%","33%","50%"], a:2, why:"$20 ÷ $15 = 1.33, so a third more sales."}
+ ],
+ practice:[
+  {"t":"num","q":"Fixed costs $900 a month. Price $45, variable cost $18. Break-even units per month (round up)?","a":34,"unit":"units","why":"$900 ÷ ($45 − $18) = $900 ÷ $27 = 33.3, so 34."},
+  {"t":"num","q":"A $40 item has $16 variable cost. With a 25% discount, how many sales equal the contribution of 100 full-price sales? (Round up.)","a":172,"tol":1,"unit":"sales","why":"Old contribution: $40 − $16 = $24. New price $30, so contribution is $14. 100 × $24 ÷ $14 = 171.4, so 172 sales: 72% more work for the same money."},
+  {"t":"spot","q":"Which step in this pricing plan is the mistake?","steps":["Cost per candle is $7","Competitors sell similar candles for $22 to $30","Set price at $9 so it sells fast","Contribution covers fixed costs at 50 candles a month"],"a":2,"why":"$9 is barely above cost and far below the market. It needs huge volume and signals low quality. Price inside the $22 to $30 band."},
+  {"t":"write","kind":"scenario","q":"A prospect says your price is too high. Name two things to check before you lower it.","starter":"Before I lower the price, I'll check ...","look":["Whether this buyer is the right customer (budget, need)","Whether they understand the value or result","What a discount does to contribution and break-even","Whether other prospects said yes at this price"]}
+ ],
+ sources:[["SBA: break-even point","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"],["SBA: calculate your startup costs","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"]]},
+"2.4": {title:"Getting paid and keeping books", mins:50, split:[6,12,30], exMins:30, split:[6,12,15],
+ skill:"Send invoices that get paid on time, choose payment methods by their real cost, and keep books that map straight onto your tax return.",
+ core:`<h3>Getting paid</h3>
+<p>A sale isn't finished until the money is in your account. Most late payments come from unclear invoices and loose terms, not from bad customers.</p>
+<p><b>Every invoice needs:</b> your business name and contact, the customer's name, an invoice number, the date, what you delivered, the amount, the due date, and how to pay.</p>
+<p><b>Terms that help a small business:</b> "Due on receipt" or "Net 15" (due in 15 days) instead of Net 30. Ask for a deposit (often 25% to 50%) before custom work. For monthly services, bill at the start of the month and use autopay.</p>
+<h3>What each way of getting paid costs</h3>
+<div class="scroll"><table class="t"><tr><th>Method</th><th>Typical fee (Square, 2026)</th><th>On an $800 invoice</th><th>On a $5 coffee</th></tr>
+<tr><td>Card tapped in person</td><td>2.6% + 15¢</td><td>$20.95</td><td>$0.28</td></tr>
+<tr><td>Card paid online or on an invoice</td><td>3.3% + 30¢</td><td>$26.70</td><td>n/a</td></tr>
+<tr><td>Card number typed in by hand</td><td>3.5% + 15¢</td><td>$28.15</td><td>n/a</td></tr>
+<tr><td>Bank transfer (ACH) on an invoice</td><td>About 1%</td><td>$8.00</td><td>n/a</td></tr>
+<tr><td>Cash or check</td><td>$0, but takes time to deposit and track</td><td>$0</td><td>$0</td></tr></table></div>
+<p>Notice the 15¢ fixed part. On a $5 coffee it's a big share of the price, so small-ticket businesses feel card fees more.</p>
+<h3>Keeping books</h3>
+<p><b>Bookkeeping</b> means recording every dollar in and out, sorted into categories, so you know your profit and can file taxes. A new small business usually uses the <b>cash method</b>: record income when you receive it and expenses when you pay them.</p>
+<p><b>The big shortcut:</b> name your categories after the lines on IRS Schedule C. Then your tax return is almost done by itself.</p>
+<div class="scroll"><table class="t"><tr><th>Your category</th><th>Schedule C line</th></tr>
+<tr><td>Sales</td><td>Line 1, gross receipts</td></tr>
+<tr><td>Inventory and ingredients you sell</td><td>Line 4, cost of goods sold</td></tr>
+<tr><td>Ads and marketing</td><td>Line 8, advertising</td></tr>
+<tr><td>Card and marketplace fees</td><td>Line 10, commissions and fees</td></tr>
+<tr><td>Contractors</td><td>Line 11, contract labor</td></tr>
+<tr><td>Insurance</td><td>Line 15</td></tr>
+<tr><td>Loan interest (not the principal)</td><td>Line 16b</td></tr>
+<tr><td>Software and office costs</td><td>Line 18, office expense</td></tr>
+<tr><td>Licenses, permits, business taxes</td><td>Line 23, taxes and licenses</td></tr>
+<tr><td>Supplies used up in the work</td><td>Line 22, supplies</td></tr>
+<tr><td>Phone, internet, propane, power</td><td>Line 25, utilities</td></tr></table></div>
+<p><b>Three things that are not expenses:</b> money you pay yourself (an <b>owner's draw</b>), the principal part of a loan payment, and sales tax you collected. Sales tax belongs to Maine: move it to a separate savings account when it comes in.</p>
+<h3>The routine</h3>
+${VIZ.timeline({title:"A bookkeeping routine that takes under an hour a week", items:[{w:"Daily", t:"Snap receipts", d:"Photo every receipt into your bookkeeping app or a folder"},{w:"Weekly, 15 minutes", t:"Sort transactions", d:"Give every bank and card line a category"},{w:"Weekly", t:"Chase invoices", d:"Anything past due gets a polite reminder"},{w:"Monthly", t:"Reconcile", d:"Your books' ending balance must match the bank statement to the penny", hot:1},{w:"Monthly", t:"Set aside taxes", d:"Move sales tax and an income-tax share to savings (lesson 2.7)"}]})}
+<p><b>How long to keep records</b> (IRS Pub 583): in general, <b>3 years</b> after you file. Keep them <b>6 years</b> if you left out more than 25% of your income, and <b>7 years</b> if you claimed a bad debt or worthless stock. Keep payroll tax records <b>4 years</b>. Keep records for things you own, like equipment, until 3 years after you sell them.</p>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart's July, sorted to Schedule C.</b></p>
+<div class="scroll"><table class="t"><tr><th>Transaction</th><th>$</th><th>Where it goes</th></tr>
+<tr><td>Drink sales (960 drinks)</td><td>4,800</td><td>Line 1, gross receipts</td></tr>
+<tr><td>Sales tax collected (8%)</td><td>384</td><td>Not income: owed to Maine, moved to savings</td></tr>
+<tr><td>Beans, milk, cups</td><td>1,250</td><td>Line 4, cost of goods sold</td></tr>
+<tr><td>Card fees (about half pay cash)</td><td>144</td><td>Line 10, commissions and fees</td></tr>
+<tr><td>Town vendor permit</td><td>150</td><td>Line 23, taxes and licenses</td></tr>
+<tr><td>Insurance</td><td>80</td><td>Line 15, insurance</td></tr>
+<tr><td>Propane</td><td>60</td><td>Line 25, utilities</td></tr>
+<tr><td>Loan payment $159: interest part</td><td>62.50</td><td>Line 16b, interest</td></tr>
+<tr><td>Loan payment $159: principal part</td><td>96.50</td><td>Not an expense: it lowers the loan balance</td></tr>
+<tr><td>Owner's draw</td><td>1,200</td><td>Not an expense: owner's equity</td></tr></table></div>
+<p>July profit = $4,800 − $1,250 − $144 − $150 − $80 − $60 − $62.50 = <b>$3,053.50</b>. Cash left the account for the draw and the principal too, which is why the bank balance grew by less than the profit. The $384 of sales tax averages over $100 a month, so the cart files <b>quarterly</b>.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's November. Three lines are sorted. Sort the rest and find the profit.</p>
+<ol><li>Pillow sales $2,800 → line 1</li><li>Fabric and filling for pillows sold $950 → line 4</li><li>Marketplace fees $280 → line 10</li><li>Craft fair booth $250 → ___</li><li>Shipping labels to customers $310 → ___</li><li>$500 transfer to the owner's personal account → ___</li><li>Profit: ___</li></ol>
+<details><summary>Check your answer</summary><p>Booth fee: line 20b (rent of other business property) or line 27a (other expenses); either works if you're consistent. Shipping to customers: line 27a (other) or part of cost of goods sold, again pick one and stick with it. The $500 is an owner's draw, not an expense. Profit = $2,800 − $950 − $280 − $250 − $310 = <b>$1,010</b>.</p></details>`,
+ exercise:{prompt:"Set up the books and the getting-paid plan for your practice business. Estimates are fine.<br>\n<i>Payment terms: ___. Deposit: ___%. Main way customers pay: ___, fee on a typical sale: $___. Chart of accounts (at least 8 categories, each with its Schedule C line): ___. Where sales tax money goes: ___. Weekly bookkeeping time and day: ___. Records kept in: ___, for ___ years.</i><br>\n<b>A strong answer has:</b> terms of Net 15 or shorter (or a deposit); the real fee worked out for your typical sale; at least 8 categories each tied to a Schedule C line; owner's draw, loan principal, and sales tax marked as not expenses; and a named weekly time.<br>\n<b>Real-world step:</b> after your first full month, reconcile your books to the bank statement and write the difference here (it should be $0)."},
+ quiz:[
+  {q:"Which of these is a business expense on Schedule C?", o:["Owner's draw","The principal part of a loan payment","Card processing fees","Sales tax you collected"], a:2, why:"Fees are a cost of doing business (line 10). The other three aren't expenses."},
+  {q:"A client pays an $800 invoice. Which method costs you least?", o:["Card on the invoice","Card typed in by hand","Bank transfer (ACH)","They all cost the same"], a:2, why:"About $8 by ACH versus $26.70 to $28.15 by card."},
+  {q:"You filed your return without problems. Generally, how long should you keep the records behind it?", o:["1 year","3 years","Forever","Until you close the business"], a:1, why:"3 years in general; longer in the special cases in IRS Pub 583."},
+  {q:"Reconciling means:", o:["Sending invoices","Checking that your books match the bank statement","Paying taxes","Choosing a bank"], a:1, why:"Monthly, to the penny."}
+ ],
+ practice:[
+  {"t":"num","q":"A customer pays a $1,200 invoice with a card online at 3.3% + 30¢. What's the fee?","a":39.9,"tol":0.01,"unit":"$","why":"$1,200 × 3.3% = $39.60, plus $0.30 = $39.90."},
+  {"t":"num","q":"July sales $3,000; cost of goods sold $900; fees $90; owner's draw $1,000; insurance $60. What's July's profit?","a":1950,"unit":"$","why":"$3,000 − $900 − $90 − $60 = $1,950. The draw isn't an expense."},
+  {"t":"spot","q":"Which bookkeeping entry is wrong?","steps":["Card fees $95 → line 10","Software $40 → line 18","Sales tax collected $220 → added to sales on line 1 and spent","Insurance $75 → line 15"],"a":2,"why":"Sales tax you collect belongs to Maine. Keep it in a separate account and send it with your return."},
+  {"t":"order","q":"Put the monthly close steps in order.","items":["Sort every transaction into a category","Attach any missing receipts","Reconcile to the bank statement","Read the month's profit","Move sales tax and a tax share to savings"],"why":"You can't trust the profit until the books are sorted and match the bank."},
+  {"t":"write","kind":"mistake","q":"A new owner says, \"My bank balance went up $2,000 this month, so that's my profit.\" What's wrong with that?","starter":"That's not quite right, because ...","look":["Bank balance and profit aren't the same","Owner's draws, loan principal, or sales tax move cash without being expenses or income","Customers' late payments or prepaid bills shift timing","Profit comes from the books, not the balance"]}
+ ],
+ sources:[["IRS Publication 583: Starting a business and keeping records (record retention)","https://irs.gov/publications/p583"],["IRS: How long should I keep records?","https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"],["IRS Schedule C (Form 1040) and instructions","https://www.irs.gov/forms-pubs/about-schedule-c-form-1040"],["Square: payment processing fees (2026)","https://squareup.com/us/en/payments/pricing"],["Maine Revenue Services: sales tax filing frequency","https://www.maine.gov/revenue/faq/sales-use-service-provider-tax"]]},
+"2.5": {title:"The 13-week cash forecast", mins:55, split:[6,10,40], exMins:40, split:[6,10,15],
+ skill:"Build a 13-week cash forecast, find the lowest week before it happens, and fix it with timing, not panic.",
+ core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Profit and cash are not the same thing, and the difference is <b>timing</b>. Profit counts a sale when you make it. Cash counts it when the money lands. You can buy inventory in October, sell it in December, and get paid in January. All quarter the business is profitable, and in November the bank account can still hit zero.</p></div>
+<p>That's why so many profitable small businesses still close: they run out of cash. A <b>13-week cash forecast</b> shows every dollar you expect in and out, week by week, for the next quarter. Thirteen weeks is long enough to see trouble coming and short enough to forecast honestly.</p>
+<h3>How to build one</h3>
+<ol><li><b>Start</b> with the real bank balance today.</li>
+<li><b>Cash in:</b> list each payment by the week you expect it to <i>arrive</i>, not the week you send the invoice.</li>
+<li><b>Cash out:</b> list every payment by the week it leaves: suppliers, rent, software, insurance, loan payments, sales tax, estimated taxes, and your <b>owner's pay</b>.</li>
+<li><b>Ending cash</b> = starting cash + cash in − cash out. It becomes next week's starting cash.</li>
+<li><b>Find the lowest week.</b> That's the week to plan for, not the average.</li>
+<li><b>Every Monday</b>, replace last week's forecast with what really happened and add a new week 13.</li></ol>
+<h3>Pay yourself on purpose</h3>
+<p>Put owner's pay on the forecast as a fixed line, even if it's small at first. If the business only works when you pay yourself nothing, you don't know yet whether it works. A common habit: pay yourself a set amount twice a month, and set aside tax money in the same week.</p>
+<h3>Your cash floor</h3>
+<p>Pick a <b>floor</b>, the lowest balance you'll allow, and treat any week below it as a problem to fix now. One month of fixed costs is a common starting floor.</p>
+<h3>Ways to fix a low week</h3>
+${VIZ.tree({q:"The forecast dips below your floor in week 7. What can you move?", br:[{w:"Bring cash in sooner", t:"Deposits, billing in advance, shorter terms, pre-orders", d:"The cheapest fix", tone:"good"},{w:"Send cash out later", t:"Ask suppliers for net 30, split a big order, move a purchase", d:"Free if the supplier agrees", tone:"good"},{w:"Cover the gap", t:"Savings or a small line of credit, repaid within weeks", d:"Costs interest; use last", tone:"wait"}]})}`,
+ example:`<p><b>Worked example: Balsam Box's holiday quarter.</b> Starting cash $2,000. Pillows sell for $28; after 10% fees, $25.20 arrives the week after each sale. Fixed costs are $100 a week. Sales grow from 10 a week to 50 a week in December. The owner plans three inventory buys at $9.50 a pillow: $1,500 in week 1, $1,350 in week 3, and $1,425 in week 7, plus a $250 fair booth in week 9.</p>
+${VIZ.line({title:"Balsam Box: ending cash by week", sub:"Same sales, same profit. Only the timing of inventory buys changes.", h:220, x:{t:"Week", fmt:"n"}, y:{fmt:"$", tick:"$k"}, endLabels:true,
+ series:[{n:"Big early buys", pts:[[1,400],[2,552],[3,-646],[4,-494],[5,-342],[6,188],[7,-707],[8,-177],[9,103],[10,1263],[11,2423],[12,3583],[13,4743]]},{n:"Smaller buys", dash:true, pts:[[1,950],[2,1102],[3,1254],[4,456],[5,608],[6,1138],[7,243],[8,773],[9,1053],[10,2213],[11,3373],[12,4533],[13,5693]]}], refs:[{y:0, t:"$0"}]})}
+<p>The quarter is profitable: 350 pillows contribute $5,495, minus $1,300 fixed and $250 for the booth, for <b>$3,945 profit</b>. Yet with big early buys, cash goes <b>below zero in weeks 3, 4, 5, 7, and 8</b>. The lowest point is <b>−$707 in week 7</b>. A card would bounce.</p>
+<p><b>The fix is timing.</b> Buying in smaller batches ($950 in weeks 1 and 4, $1,425 in week 7) never drops below $243. Nothing about the product, price, or profit changed.</p>
+<p><b>Why profit ($3,945) and the cash gain ($2,743 in the first plan) differ:</b> 100 pillows ($950) sit unsold in inventory, and $252 from week 13's sales hasn't arrived yet. $950 + $252 = $1,202, exactly the gap.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart, November, starting cash $1,800. Sales slow as the weather turns.</p>
+<div class="scroll"><table class="t"><tr><th>Week</th><th>Cash in</th><th>Cash out</th><th>Ending cash</th></tr>
+<tr><td>1</td><td>$1,400</td><td>$700</td><td>$2,500</td></tr>
+<tr><td>2</td><td>$1,300</td><td>$1,670 (includes $950 annual insurance)</td><td>$2,130</td></tr>
+<tr><td>3</td><td>$900</td><td>$710</td><td>$2,320</td></tr>
+<tr><td>4</td><td>$800</td><td>$740</td><td>___</td></tr></table></div>
+<p>What's week 4's ending cash, which week is lowest, and with a floor of $1,200 (one month of fixed costs), is the cart safe?</p>
+<details><summary>Check your answer</summary><p>Week 4: $2,320 + $800 − $740 = <b>$2,380</b>. The lowest week is <b>week 2 ($2,130)</b>, because of the yearly insurance bill. All four weeks stay above the $1,200 floor. But cash in fell from $1,400 to $800: keep the forecast going into winter, when a cart may earn far less.</p></details>`,
+ exercise:{prompt:"Build your first 13-week cash forecast for your practice business in the 13-week cash forecast tool. Estimates are fine; start from today's date.<br>\n<i>Starting cash: $___. Biggest cash-in weeks: ___. Biggest cash-out weeks and why: ___. Owner's pay: $___ every ___. Floor: $___. Lowest week: week ___, $___. If it's below the floor, my fix: ___.</i><br>\n<b>A strong answer has:</b> payments placed in the week they arrive (not the invoice week), owner's pay and tax set-asides as lines, yearly bills like insurance in their real week, a floor with a reason, and a specific fix for any week below it.<br>\n<b>Real-world step:</b> for 4 Mondays in a row, write last week's forecast next to what really happened and note the biggest miss.", tool:"cash"},
+ quiz:[
+  {q:"A business made a profit this quarter but its bank balance dropped. The most likely reason:", o:["The books are wrong","Cash went out before customers paid (timing)","Profit was fake","Taxes are always due quarterly"], a:1, why:"Inventory, prepaid bills, and slow payers move cash earlier or later than profit."},
+  {q:"Which week should you plan around?", o:["The average week","The best week","The lowest week","Week 13"], a:2, why:"You run out of cash in one bad week, not on average."},
+  {q:"Cheapest fix for a short cash dip:", o:["A long-term loan","Bring cash in sooner with deposits or shorter terms","Stop paying sales tax","Cut prices"], a:1, why:"Customer money costs nothing. Never use sales tax money."},
+  {q:"An invoice sent in week 2 with Net 30 terms goes in which week?", o:["Week 2","About week 6","Week 13","It doesn't go in the forecast"], a:1, why:"Cash forecasts use the week money arrives: about 4 weeks later."}
+ ],
+ practice:[
+  {"t":"num","q":"Starting cash $3,000. Week 1: $1,200 in, $2,100 out. Week 2: $500 in, $1,900 out. Ending cash after week 2?","a":700,"unit":"$","why":"$3,000 + $1,200 − $2,100 = $2,100. Then $2,100 + $500 − $1,900 = $700."},
+  {"t":"num","q":"A quarter's profit is $4,000. $1,500 of products sit unsold, and customers still owe $700. About how much did cash rise? (Assume no draws, loans, or other timing.)","a":1800,"unit":"$","why":"$4,000 − $1,500 − $700 = $1,800. Cash spent on unsold stock and sales not yet paid explain the gap."},
+  {"t":"spot","q":"Which line in this forecast is placed wrong?","steps":["Starting cash: today's bank balance","Client invoice sent week 1, Net 30: cash in week 1","Annual insurance: cash out in the week it's due","Owner's pay: $500 on weeks 2, 4, 6, and so on"],"a":1,"why":"A Net 30 invoice sent in week 1 arrives around week 5. Forecast it when the money lands."},
+  {"t":"write","kind":"explain","q":"Explain to a friend why a profitable business can run out of cash.","starter":"Profit and cash happen at different times because ...","look":["Uses the word timing, or says profit and cash are counted at different times","Gives an example (inventory bought early, customers paying late, a yearly bill)","Says the fix is planning the lowest week or changing timing","Mentions a forecast or a cash floor"]}
+ ],
+ sources:[["SBA: manage your finances (cash flow)","https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"],["IRS Publication 538: accounting periods and methods (cash vs accrual)","https://www.irs.gov/publications/p538"],["New Hampshire SBDC: 13-week cash flow template","https://www.nhsbdc.org/resource/cash-flow-template-13-week"]]},
+"2.6": {title:"Your first 10 customers", mins:45, split:[5,12,30], exMins:30, split:[5,12,15],
+ skill:"Pick one channel that fits your business, run enough attempts to find out if it works, and keep a sales log that shows your real conversion rates.",
+ core:`<p>Your first 10 customers almost never come from a website or ads. They come from <b>you, going to where buyers already are</b>, many times. The goal of this stage isn't scale; it's proof that strangers will pay, plus your real numbers for how many attempts it takes.</p>
+<h3>Where the first customers come from</h3>
+<div class="scroll"><table class="t"><tr><th>Business type</th><th>Best first channels</th></tr>
+<tr><td>Service to businesses (Pine Coast Marketing)</td><td>Direct outreach to a short list, referrals from the people you interviewed, local business groups, partners who serve the same owners</td></tr>
+<tr><td>Product sold online (Balsam Box)</td><td>Craft fairs and markets (fast feedback), one online marketplace, local shops that buy wholesale, gift buyers before holidays</td></tr>
+<tr><td>Local consumer (Harbor Coffee Cart)</td><td>Location (foot traffic), events, partnering with a business that has crowds, a reason to come back like a punch card</td></tr></table></div>
+<h3>Run it as a numbers test</h3>
+<p>Every channel is a <b>funnel</b>: people drop out at each step. Count each step in a <b>sales log</b>, a simple list of every attempt and what happened.</p>
+<p class="formula">Attempts needed = customers wanted ÷ (attempt-to-customer rate)</p>
+<p>Use your own numbers as soon as you have 30 or more attempts. Until then, treat any rate as a guess.</p>
+<h3>Rules that keep you legal</h3>
+<ul><li><b>Business email:</b> under the CAN-SPAM Act, use honest subject lines, include your physical address, and honor opt-outs within 10 business days.</li>
+<li><b>Texts:</b> marketing texts need permission first (TCPA; see lesson 2.8).</li>
+<li><b>Reviews:</b> never write, buy, or fake reviews. The FTC's 2024 rule bans fake ones, including AI-written ones.</li></ul>
+<h3>What counts</h3>
+<p>For the Level 2 proof, a customer is a stranger who paid full price or a clearly stated discount. Friends and family are welcome, but they don't prove the market.</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing's first 100 attempts.</b> List: 100 local contractors and shops with weak online reviews. Channel: a short personal email, then a phone call 3 days later.</p>
+${VIZ.funnel({title:"Pine Coast Marketing: first 100 attempts", stages:[["Contacted",100],["Replied or answered",22],["Had a 20-minute call",9],["Got a proposal",5],["Paid",3]]})}
+<p>Attempt-to-customer rate = 3 ÷ 100 = <b>3%</b>. To reach 10 customers: 10 ÷ 0.03 = 333.3, so about <b>334 attempts</b>, or <b>234 more</b>. At 25 a week, that's about 10 weeks. The weakest step is reply to call (22 to 9), so the owner tests a new first line: a free 5-point review audit of their Google profile.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box at a holiday craft fair. About 600 people pass the booth. 15% stop. Of those who stop, 25% buy.</p>
+<ol><li>People who stop: 600 × 15% = 90</li><li>Buyers: ___</li><li>Pass-to-buyer rate: ___</li><li>If the owner wants 60 buyers at the next fair, which change matters more: twice the foot traffic, or getting 40% of those who stop to buy? ___</li></ol>
+<details><summary>Check your answer</summary><p>Buyers: 90 × 25% = 22.5, about <b>22</b>. Rate: 22.5 ÷ 600 = <b>3.75%</b>. Twice the foot traffic: 1,200 × 15% × 25% = 45. A 40% buy rate: 600 × 15% × 40% = 36. Neither reaches 60 alone, but doubling traffic does more. Doing both: 1,200 × 15% × 40% = <b>72</b>.</p></details>`,
+ exercise:{prompt:"Write the plan for your first 10 customers and start the sales log. Estimates are fine until you have real attempts.<br>\n<i>Who exactly: ___. Channel: ___. First message or offer, in one sentence: ___. Steps in my funnel: ___. Guessed rate at each step: ___. Attempts needed for 10 customers: ___. Attempts per week: ___. Weeks needed: ___.</i><br>\nThen add your first sales log lines: <i>Date, who, channel, step reached, next action.</i><br>\n<b>A strong answer has:</b> one specific buyer group (not \"small businesses\"), one main channel, a funnel with at least 4 steps, the attempts math worked out, a weekly number you can keep, and at least 10 real log lines.<br>\n<b>Real-world step:</b> make 100 attempts, then replace every guessed rate with your real one and write your first stranger customer's name and date here."},
+ quiz:[
+  {q:"Which is the best first channel for a new local coffee cart?", o:["National ads","A spot with foot traffic and a reason to come back","A podcast","A long website"], a:1, why:"Local consumer businesses live on location and repeat visits."},
+  {q:"After 100 attempts you have 2 customers. How many attempts for 10?", o:["200","500","1,000","50"], a:1, why:"10 ÷ 0.02 = 500."},
+  {q:"Which email practice breaks the CAN-SPAM Act?", o:["Including your address","A misleading subject line","Honoring an unsubscribe","Saying who you are"], a:1, why:"Subject lines must be honest."},
+  {q:"Your funnel shows 40 calls but only 2 proposals. What do you work on?", o:["More cold emails","The call: who you're talking to and what you offer","A new logo","Lower prices for everyone"], a:1, why:"Fix the weakest step first."}
+ ],
+ practice:[
+  {"t":"num","q":"Funnel: 200 contacted, 30 replied, 12 calls, 4 customers. What's the attempt-to-customer rate, in percent?","a":2,"unit":"%","why":"4 ÷ 200 = 2%."},
+  {"t":"num","q":"Your rate is 4%. You can make 30 attempts a week. How many weeks to get 10 customers? (Round up.)","a":9,"unit":"weeks","why":"10 ÷ 0.04 = 250 attempts. 250 ÷ 30 = 8.3, so 9 weeks."},
+  {"t":"order","q":"Put the steps of a first-customer test in order.","items":["Pick one specific buyer group","Choose one channel where they already are","Write the first message or offer","Make attempts and log every one","Find the weakest step and change one thing"],"why":"Narrow first, then measure, then fix the weakest step."},
+  {"t":"spot","q":"Which plan step is the mistake?","steps":["Target: owners of Portland-area auto repair shops","Channel: personal email, then a call","Count my mom's bakery and two friends as 3 of the 10 customers","Log every attempt in a spreadsheet"],"a":2,"why":"Friends and family don't prove strangers will pay. They're welcome, but they don't count toward the 10."},
+  {"t":"write","kind":"scenario","q":"After 60 attempts you have 0 customers but 15 replies. What would you change, and what would you keep?","starter":"I'd keep ... and change ...","look":["Keeps the channel or list, because replies show interest","Looks at the step after the reply (call, offer, price)","Changes one thing at a time","Sets a number of attempts before judging again"]}
+ ],
+ sources:[["FTC: CAN-SPAM Act compliance guide for business","https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"],["FTC: final rule banning fake reviews and testimonials (2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["SBA: marketing and sales","https://www.sba.gov/business-guide/manage-your-business/marketing-sales"]]},
+"2.7": {title:"Taxes for a new owner", mins:45, split:[5,12,30], exMins:30, split:[5,12,15],
+ skill:"Estimate your self-employment and income tax, set aside the right share, and know every federal and Maine tax deadline in your first year.",
+ core:`<p><b>This lesson is education, not tax advice.</b> A tax pro or the Maine SBDC can check your numbers.</p>
+<h3>How your business is taxed</h3>
+<p>A one-owner LLC or sole proprietorship doesn't pay its own income tax. Its profit lands on <b>your</b> return through two forms:</p>
+${VIZ.flow({title:"From your books to your tax bill", steps:[{t:"Schedule C", d:"Sales minus expenses = net profit"},{t:"Schedule SE", d:"Self-employment tax on that profit"},{t:"Form 1040", d:"Income tax on all your income, minus half the SE tax"},{t:"Maine Form 1040ME", d:"Maine income tax on the same income"}]})}
+<h3>Self-employment tax</h3>
+<p>Employees split Social Security and Medicare tax with their employer. You're both, so you pay both halves: <b>15.3%</b> (12.4% Social Security plus 2.9% Medicare). It's figured on <b>92.35%</b> of your net profit, and only if that profit is <b>$400 or more</b>. You then deduct half of it on your income tax.</p>
+<p class="formula">SE tax = net profit × 92.35% × 15.3%</p>
+<p>That's Schedule SE, line 4a (profit × 92.35%), then lines 10 and 11 (12.4% and 2.9%), then line 12 (the tax). Line 13 is the half you deduct.</p>
+<h3>Paying during the year</h3>
+<p>Nobody takes tax out of your business income, so you pay it yourself in four <b>estimated tax</b> payments: federal with Form 1040-ES, Maine with Form 1040ES-ME. They're due <b>April 15, June 15, September 15, and January 15</b> of the next year (moved to the next business day if it's a weekend or holiday). If you still owe $1,000 or more when you file, you may owe a penalty. You avoid it by paying at least 90% of this year's tax, or 100% of last year's. (Make that 110% if last year's income was over $150,000.)</p>
+<p><b>If you also have a job:</b> you can raise the tax taken from your paycheck (a new Form W-4) instead of, or as well as, making estimated payments.</p>
+<p><b>Set-aside rule of thumb:</b> move <b>25% to 30% of profit</b> to a tax savings account every month. It's a starting guess: SE tax alone takes about 14% of profit.</p>
+<h3>Deductions to track from day one</h3>
+<ul><li><b>Business miles:</b> the 2026 standard rate started at 72.5 cents a mile. Keep a log: date, where, why, miles. Check irs.gov for the current rate.</li>
+<li><b>Home office:</b> if a space is used only and regularly for business, the simple method is $5 a square foot, up to 300 square feet ($1,500).</li>
+<li>Everything on your Schedule C lines from lesson 2.4.</li></ul>
+<h3>Other first-year tax jobs</h3>
+<div class="scroll"><table class="t"><tr><th>Job</th><th>When</th></tr>
+<tr><td>Maine sales tax returns, if registered</td><td>By the 15th after each period (monthly, quarterly, twice a year, or yearly)</td></tr>
+<tr><td>Get a Form W-9 from each contractor</td><td>Before the first payment</td></tr>
+<tr><td>Form 1099-NEC to each contractor paid $2,000 or more in 2026</td><td>By January 31 (February 1 in 2027)</td></tr>
+<tr><td>Form 1099-K from your card processor</td><td>You may get one if you had over $20,000 and 200 payments; report all income either way</td></tr>
+<tr><td>Maine LLC annual report</td><td>June 1, $85</td></tr></table></div>`,
+ example:`<p><b>Worked example: Pine Coast Marketing's first-year tax estimate.</b> Expected Schedule C net profit: <b>$20,000</b>.</p>
+<div class="scroll"><table class="t"><tr><th>Schedule SE step</th><th>Line</th><th>$</th></tr>
+<tr><td>Net profit from Schedule C</td><td>2</td><td>20,000.00</td></tr>
+<tr><td>× 92.35%</td><td>4a</td><td>18,470.00</td></tr>
+<tr><td>Social Security: × 12.4%</td><td>10</td><td>2,290.28</td></tr>
+<tr><td>Medicare: × 2.9%</td><td>11</td><td>535.63</td></tr>
+<tr><td><b>Self-employment tax</b></td><td>12</td><td><b>2,825.91</b></td></tr>
+<tr><td>Half, deducted on your 1040 (Schedule 1)</td><td>13</td><td>1,412.96</td></tr></table></div>
+<p>Income tax depends on the owner's other income and deductions. So for the total, the owner uses the 25% to 30% rule: 27% × $20,000 = <b>$5,400</b> a year. That's <b>$1,350</b> for each of the four estimated payments, split between the IRS and Maine on a tax pro's advice. Each month, $450 goes into tax savings.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart expects $14,000 of net profit.</p>
+<ol><li>Line 4a: $14,000 × 92.35% = $12,929</li><li>SE tax, line 12: $12,929 × 15.3% = ___</li><li>Deductible half, line 13: ___</li><li>Monthly set-aside at 25% of profit: ___</li></ol>
+<details><summary>Check your answer</summary><p>SE tax: $12,929 × 15.3% = <b>$1,978.14</b>. Half: <b>$989.07</b>. Set-aside: $14,000 × 25% = $3,500 a year, about <b>$292 a month</b>. The cart earns most in summer, so it should set aside more in July and August than in February.</p></details>`,
+ exercise:{prompt:"Make the first-year tax plan for your practice business. Estimates are fine.<br>\n<i>Expected net profit: $___. SE tax (show 92.35% and 15.3%): $___. Half deducted: $___. Set-aside rate: ___%, or $___ a month, moved on ___ (day). Estimated tax dates: ___, ___, ___, ___. Paying through: estimated payments / paycheck withholding / both. Deductions I'll track and how: ___. Other deadlines (sales tax, 1099-NEC, annual report): ___.</i><br>\n<b>A strong answer has:</b> SE tax worked to the penny with the Schedule SE line numbers, a set-aside rule with a day it happens, all four estimated-tax dates, a mileage log or home-office plan, and every other deadline that applies to you.<br>\n<b>Real-world step:</b> open a separate tax savings account and make the first transfer; write the date here."},
+ quiz:[
+  {q:"Net profit $10,000. Self-employment tax is about:", o:["$1,530","$1,413","$2,000","$0"], a:1, why:"$10,000 × 92.35% × 15.3% = $1,412.96."},
+  {q:"Which form do you use to pay federal estimated taxes?", o:["W-2","1040-ES","1099-NEC","W-9"], a:1, why:"Form 1040-ES vouchers or IRS Direct Pay."},
+  {q:"Below what net profit is there no self-employment tax?", o:["$400","$2,000","$10,000","$600"], a:0, why:"Schedule SE applies at $400 or more."},
+  {q:"You paid a contractor $2,500 in 2026. What do you owe them?", o:["Nothing","A Form 1099-NEC by early 2027","A W-2","Sales tax"], a:1, why:"$2,000 or more in 2026 triggers a 1099-NEC."}
+ ],
+ practice:[
+  {"t":"num","q":"Net profit is $30,000. What's the self-employment tax (Schedule SE line 12)? Round to the nearest dollar.","a":4239,"tol":1,"unit":"$","why":"$30,000 × 92.35% = $27,705. × 15.3% = $4,238.87, about $4,239."},
+  {"t":"num","q":"You set aside 28% of a $2,500 profit month. How much goes to tax savings?","a":700,"unit":"$","why":"$2,500 × 28% = $700."},
+  {"t":"num","q":"A home office is 150 square feet, used only for the business. Simplified home-office deduction?","a":750,"unit":"$","why":"150 × $5 = $750 (the cap is 300 square feet)."},
+  {"t":"order","q":"Put these in the order the money moves on your tax forms.","items":["Sales minus expenses on Schedule C","Net profit × 92.35% on Schedule SE","Self-employment tax at 15.3%","Half of it deducted on your Form 1040"],"why":"Schedule C feeds Schedule SE, which feeds Form 1040."},
+  {"t":"write","kind":"mistake","q":"A new owner plans to \"just pay whatever I owe in April next year.\" What's wrong with that plan?","starter":"The problem is ...","look":["Estimated taxes are due four times a year","There's a penalty for underpaying by $1,000 or more","SE tax plus income tax can be a big bill with no money saved","Fix: monthly set-aside, quarterly payments, or more withholding from a job"]}
+ ],
+ sources:[["IRS: self-employment tax","https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"],["IRS Schedule SE (Form 1040) and instructions","https://www.irs.gov/forms-pubs/about-schedule-se-form-1040"],["IRS Form 1040-ES: estimated tax for individuals","https://www.irs.gov/forms-pubs/about-form-1040-es"],["IRS Publication 334: Tax guide for small business","https://www.irs.gov/publications/p334"],["IRS: 2026 standard mileage rate (72.5 cents)","https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"],["IRS: simplified home office deduction","https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction"],["IRS Form 1099-NEC","https://www.irs.gov/forms-pubs/about-form-1099-nec"],["Maine Revenue Services: individual income tax FAQ (estimated tax, 1040ES-ME)","https://www.maine.gov/revenue/faq/individual-income-tax"],["Maine statute 36 §5228: estimated tax payments","https://www.legislature.maine.gov/statutes/36/title36sec5228.html"]]},
 "2.8": {title:"Client contracts and legal protection", mins:45, split:[3,12,30], exMins:30,
  skill:"Write a service agreement, follow the marketing laws your service touches, and protect your personal assets.",
  core:`<p><b>This lesson is education, not legal advice.</b> Have your agreement template reviewed once by a Maine small-business attorney; SCORE mentors can point you to one.</p>
@@ -387,7 +741,7 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
 <li><b>Privacy.</b> Collect only the data you need. Use delegated access or a password manager rather than shared passwords. Don't paste a client's customer data into an AI tool unless your agreement allows it.</li></ul>
 <h3>Insurance and filings</h3>
 <p>Ask an agent about <b>general liability</b>, <b>professional liability (errors and omissions)</b>, which matters most when clients rely on your advice, and <b>cyber</b> coverage if you hold client logins. In Maine, LLCs file an annual report with the Secretary of State by June 1; the fee for domestic entities is $85, and late filing brings a penalty that can't be waived.</p>
-<p>Client onboarding, reporting, and retention are covered in the <a href="https://claude.ai/artifact/6YakYcLHv2wHxXCChEPf9Y" target="_blank" rel="noopener">Sales and Marketing Course</a>.</p>`,
+<p>Client onboarding, reporting, and retention are covered in the Sales and Marketing course on your Learning Desk.</p>`,
  example:`<p><b>Where contracts pay off:</b> a roofing client's nephew posts five glowing reviews of the business, and the client asks you to "add a few more." Your agreement's client warranties and your review policy let you say no in writing, and you explain the FTC rule. Two months later the client stops paying. Because you billed in advance with a card on file and a 30-day notice clause, you lose at most one month, not three.</p>
 <p><b>Sample scope language:</b> "Provider will publish up to 12 social posts per month on Facebook and Instagram, send review requests to every customer Client provides, and reply to missed calls with Client's approved text. Paid ads, website changes, and photography are not included."</p>`,
  exercise:{prompt:"Use the Service agreement builder to draft your agreement. Then list which insurance you'll ask about and your review and texting policies in one sentence each.", tool:"contract"},
@@ -405,6 +759,85 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
  ],
  sources:[["FTC: final rule banning fake reviews and testimonials (Aug 2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["McGuireWoods: the FCC's new TCPA opt-out rules (Oct 2026)","https://www.mcguirewoods.com/client-resources/alerts/2026/10/the-fccs-new-tcpa-rules-give-businesses-opt-out-control/"],["Maine Secretary of State: annual reports due June (fee and penalty)","https://www11.maine.gov/sos/news/2024/AnnualReportsDueMondayJune3.html"],["SBA: choose a business structure","https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"]]},
 
+"2.9": {title:"Your plan and a mentor's review", mins:55, split:[4,8,45], exMins:45, split:[4,8,15],
+ skill:"Turn your Level 1 and 2 documents into a lean business plan, and get it reviewed by a free outside advisor.",
+ core:`<p>A plan isn't a 40-page essay. It's your evidence and numbers in one place, so that someone with experience can poke holes in it before the market does. You've already written most of it: each lesson in Levels 1 and 2 ended with a document.</p>
+<h3>Why it's worth an hour of a stranger's time</h3>
+<p>About 1 in 5 new businesses close in their first year. About half are gone by year 5 (Bureau of Labor Statistics). When CB Insights studied 111 failed startups' own write-ups, the top reasons were running out of cash (38%) and no market need (35%). A good plan answers both: proof of demand (Level 1) and a cash plan (lesson 2.5).</p>
+<h3>The lean plan: 9 parts, about 2 pages plus your documents</h3>
+<div class="scroll"><table class="t"><tr><th>Part</th><th>Where it comes from</th></tr>
+<tr><td>1. Customer and problem</td><td>Lessons 1.2 and 1.3: interviews, quotes</td></tr>
+<tr><td>2. Offer and price</td><td>Lesson 2.3 pricing sheet</td></tr>
+<tr><td>3. Market size</td><td>Lesson 1.4</td></tr>
+<tr><td>4. Competitors and why buyers will pick you</td><td>Lessons 1.4 and 2.3</td></tr>
+<tr><td>5. How you'll get customers</td><td>Lesson 2.6 plan and sales log</td></tr>
+<tr><td>6. Legal setup and risks</td><td>Lessons 2.1 and 2.8</td></tr>
+<tr><td>7. Startup budget and funding</td><td>Lesson 2.2</td></tr>
+<tr><td>8. Numbers: unit economics, break-even, 13-week cash forecast</td><td>Lessons 1.6, 2.3, 2.5</td></tr>
+<tr><td>9. Milestones and what would make you stop or change</td><td>Lesson 1.7 tests; your own dates</td></tr></table></div>
+<h3>Who reviews it, free</h3>
+<ul><li><b>Maine SBDC</b> (Small Business Development Centers): free, one-on-one advising across Maine, including help with plans, financing, and cash flow.</li>
+<li><b>SCORE</b>: free volunteer mentors, many of them retired owners, by video or in person.</li></ul>
+<p><b>Get the most from the meeting:</b> send the plan a few days ahead, ask 3 specific questions, and write down every criticism without arguing. Then decide what you'll change.</p>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart's milestone section</b> (part 9), the part beginners most often skip.</p>
+<div class="scroll"><table class="t"><tr><th>By</th><th>Milestone</th><th>If we miss it</th></tr>
+<tr><td>May 15</td><td>Licenses, food inspection, and vendor permit done</td><td>Delay opening; don't buy beans yet</td></tr>
+<tr><td>June 30</td><td>250 drinks a month</td><td>Test a second spot two days a week</td></tr>
+<tr><td>August 31</td><td>400 drinks a month (above break-even of 383 with the loan)</td><td>Cut a weekday, add weekend events</td></tr>
+<tr><td>October 31</td><td>Cash at or above $1,200 floor heading into winter</td><td>Close for winter, sell holiday gift cards</td></tr></table></div>
+<p>Questions sent to the SBDC advisor: "Is 400 drinks a month realistic for this spot? What winter plan have you seen work for seasonal carts? Is my insurance quote normal?"</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's owner wrote three questions for a SCORE mentor. One is weak. Which, and how would you fix it?</p>
+<ol><li>"Do you like my business?"</li><li>"My contribution is $15.70 a pillow. Is a 10% fee assumption right for the marketplace I picked?"</li><li>"I plan to buy inventory in three batches. Is that enough to avoid running out of cash in November?"</li></ol>
+<details><summary>Check your answer</summary><p>Question 1 is weak: it asks for an opinion, not a check. Better: "Based on my sales log, which channel would you cut, and which would you double?"</p></details>`,
+ exercise:{prompt:"Assemble your lean plan for your practice business from your Level 1 and 2 documents, then book a free review. Estimates are fine where you don't have real numbers yet; mark them.<br>\n<i>For each of the 9 parts, one or two sentences and the document it comes from: ___. Milestones (date, target, what I'll do if I miss it), at least 3: ___. Three specific questions for the reviewer: ___.</i><br>\n<b>A strong answer has:</b> all 9 parts, real numbers that match your earlier lessons, guesses clearly marked, milestones with a backup action each, and questions that ask for a check rather than an opinion.<br>\n<b>Real-world step:</b> request a free appointment with Maine SBDC or SCORE and send the plan. After the meeting, write the advisor's top 3 comments and what you'll change. This is the Level 2 mentor-review proof."},
+ quiz:[
+  {q:"In the CB Insights study, the top reason startups failed:", o:["Bad logo","Ran out of cash","Too many customers","Taxes"], a:1, why:"38% ran out of cash; 35% had no market need."},
+  {q:"Which question makes the best use of a mentor?", o:["\"Is this a good idea?\"","\"My break-even is 383 drinks a month at this spot. Have you seen carts hit that here?\"","\"Can you write my plan?\"","\"Should I start a business?\""], a:1, why:"Specific numbers get specific, useful checks."},
+  {q:"Maine SBDC advising costs:", o:["$150 an hour","Free","A share of your business","$50 a month"], a:1, why:"SBDC and SCORE advising are free."}
+ ],
+ practice:[
+  {"t":"order","q":"Put these plan steps in order.","items":["Gather your Level 1 and 2 documents","Write the 9 parts with real numbers","Add milestones with backup actions","Send it to an advisor with 3 questions","Write down their comments and what you'll change"],"why":"Evidence first, then the plan, then outside review and changes."},
+  {"t":"spot","q":"Which part of this plan is the problem?","steps":["Customer: owners of 5 to 20 person restaurants in Bangor","Price: $650 a month, based on my pricing sheet","Customers: \"Everyone will want this, so marketing won't be needed\"","Cash: 13-week forecast, lowest week $900 above my floor"],"a":2,"why":"No plan for getting customers, and no evidence. Use your lesson 2.6 channel, attempts, and rates."},
+  {"t":"write","kind":"explain","q":"Why is a milestone with a \"what I'll do if I miss it\" column more useful than a milestone alone?","starter":"Because ...","look":["You decide calmly ahead of time instead of in a panic","It connects to cash or a stop or change decision","Makes it clear when the plan isn't working","Gives an example"]}
+ ],
+ sources:[["Maine Small Business Development Centers (free advising)","https://www.mainesbdc.org/"],["SCORE: find a free mentor","https://www.score.org/find-mentor"],["SBA: write your business plan (lean vs traditional)","https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"],["BLS: business establishment age and survival data","https://www.bls.gov/bdm/bdmage.htm"],["CB Insights: the top reasons startups fail","https://www.cbinsights.com/research/startup-failure-reasons-top/"]]},
+"AI2": {title:"AI for marketing and sales", mins:35, split:[4,8,25], exMins:25, split:[4,8,15], ai:true,
+ skill:"Set up two AI-assisted workflows for getting customers, each with a human approval step, a log, and the legal limits built in.",
+ core:`<p>Level 2 is when you start reaching strangers, and that's where AI saves the most time: writing first drafts, sorting leads, and answering fast. It's also where AI can get you in legal trouble fastest, because it talks to the public in your name.</p>
+<h3>Good workflows at rung 2 (it drafts, you approve)</h3>
+<div class="scroll"><table class="t"><tr><th>Workflow</th><th>Pine Coast Marketing</th><th>Balsam Box</th><th>Harbor Coffee Cart</th></tr>
+<tr><td>Content drafts</td><td>A week of posts per client from one interview</td><td>Product descriptions and holiday emails</td><td>This week's location and specials post</td></tr>
+<tr><td>Lead sorting</td><td>Score inbound forms by fit, draft a reply</td><td>Sort wholesale inquiries from shops</td><td>Sort event and catering requests</td></tr>
+<tr><td>Fast replies</td><td>Text back missed calls (with permission)</td><td>Draft answers to common shipping questions</td><td>Answer "where are you today?" messages</td></tr>
+<tr><td>Follow-up</td><td>Draft a follow-up 3 days after a call</td><td>Thank-you and review request after delivery</td><td>Punch-card reminders to opted-in regulars</td></tr></table></div>
+<h3>Legal limits that never move</h3>
+<ul><li><b>No fake reviews or testimonials</b>, including AI-written ones (FTC 2024 rule; penalties per violation).</li>
+<li><b>Honest claims:</b> AI-written ads must be true and backed up, just like ones you write (FTC Act).</li>
+<li><b>Email:</b> CAN-SPAM rules apply to every message an agent sends (lesson 2.6).</li>
+<li><b>Texts:</b> marketing texts need written consent first, and an easy STOP (TCPA; lesson 2.8).</li>
+<li><b>Customer data:</b> give the tool only what the job needs.</li></ul>
+<h3>Measure it</h3>
+<p>Log each run: what the AI drafted, what you changed, and how long it took. If you edit more than half of the drafts heavily, the workflow isn't ready, or the instructions need work. Move up a rung only after a few clean weeks.</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing's lead-sorting workflow.</b></p>
+${VIZ.flow({title:"Inbound lead workflow at rung 2", vert:true, steps:[{t:"Trigger", d:"A contact form comes in"},{t:"AI scores fit", d:"Business type, size, town, need: high, medium, or low, with one-line reasons"},{t:"AI drafts a reply", d:"High fit: offer a 20-minute call with a booking link. Low fit: polite referral."},{t:"Owner approves", d:"Reads the score and draft, edits, sends", k:"trig"},{t:"Log", d:"Score, edits made, minutes, and whether the lead booked"}]})}
+<p>After 4 weeks: 31 leads, the AI's score matched the owner's judgment on 27 (87%), and replies went out in 2 hours instead of a day. Time saved: about 2 hours a week. The 4 misses were all companies outside Maine, so the owner added "Maine only" to the instructions.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart wants AI to post daily "where we are today" updates. Fill in the missing pieces:</p>
+<ol><li>Trigger: the owner types the location and specials into a note each morning.</li><li>AI drafts: a short post for Instagram and Google.</li><li>Approval step: ___</li><li>What it must never do: ___</li><li>What to log: ___</li></ol>
+<details><summary>Check your answer</summary><p>Approval: the owner reads and posts it, at least for the first few weeks. Never: invent specials, prices, or customer quotes, or reply to complaints on its own. Log: drafts, edits, time, and whether the post brought visits (ask customers or track a "say the word" special).</p></details>`,
+ exercise:{prompt:"Design two AI workflows for getting customers in your practice business, using the AI opportunity finder to pick them. Estimates are fine.<br>\nFor each: <i>Workflow: ___. Trigger: ___. What AI does: ___. Approval step: ___. Never allowed: ___. Legal rule it touches (FTC, CAN-SPAM, TCPA): ___. What I log: ___. Hours saved a week: ___. Rung now: 2. Moves up when: ___.</i><br>\n<b>A strong answer has:</b> two workflows tied to your lesson 2.6 channel, a human approval before anything reaches a customer, the specific legal rule each one touches, a log with edits and time, and a clear test for moving up a rung.<br>\n<b>Real-world step:</b> run one workflow for 2 weeks and record how many drafts you changed heavily.", tool:"ai"},
+ quiz:[
+  {q:"An AI drafts five glowing customer reviews to post on your site. This is:", o:["Fine if they're realistic","Banned by the FTC's 2024 rule","Fine on social media only","Fine if a real customer agrees later"], a:1, why:"Fake reviews and testimonials, AI-written included, are banned."},
+  {q:"Before an AI texts marketing messages to customers, you need:", o:["Nothing","Their prior written consent and an easy way to stop","A paid plan","Their address"], a:1, why:"The TCPA requires consent for marketing texts."},
+  {q:"You heavily edit 8 of 10 AI drafts. What does that tell you?", o:["Move to rung 4","The workflow or instructions aren't ready","AI doesn't work","Stop logging"], a:1, why:"Fix the instructions and stay at rung 2."}
+ ],
+ practice:[
+  {"t":"num","q":"An AI lead sorter matched your judgment on 34 of 40 leads. What's the match rate, in percent?","a":85,"unit":"%","why":"34 ÷ 40 = 85%."},
+  {"t":"spot","q":"Which step in this workflow breaks a rule?","steps":["AI drafts a holiday email to customers who opted in","Owner reviews and edits it","AI adds two quotes from \"happy customers\" it wrote itself","Email includes the business address and an unsubscribe link"],"a":2,"why":"Made-up testimonials are fake reviews under the FTC rule."},
+  {"t":"write","kind":"scenario","q":"Your missed-call text-back has run cleanly for 3 weeks with no edits. Would you move it up a rung? What would you check first?","starter":"I would ... but first I'd check ...","look":["Checks that every texted number gave consent","Looks at the log for any mistakes or complaints","Moves only one rung (to act with approval or act and report)","Keeps a daily log review"]}
+ ],
+ sources:[["FTC: final rule banning fake reviews and testimonials (2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["FTC: advertising and marketing basics","https://www.ftc.gov/business-guidance/advertising-marketing"],["FTC: CAN-SPAM Act compliance guide","https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"],["FCC: Telephone Consumer Protection Act and robocalls","https://www.fcc.gov/general/telemarketing-and-robocalls"]]},
 "3.9": {title:"Hiring and leading contractors", mins:35, split:[4,10,20], exMins:20,
  skill:"Decide when to hire help, classify and pay contractors correctly, and lead them to consistent quality.",
  core:`<p><b>When to hire.</b> Hire when you're at capacity and an hour of help costs less than what your freed hour earns. If a designer costs $30 an hour and an hour of your sales time wins work worth $100 or more, every delivery hour you hand off makes you money.</p>
@@ -422,7 +855,7 @@ ${VIZ.stack({title:"The sample week, 15 hours", sub:"Same split as the Time budg
 <h3>Leading them</h3>
 <p>Leadership for a small owner is four things done consistently: <b>clear expectations</b> (your SOPs from 3.6 and a written brief), <b>the resources to do it</b> (access, examples, brand guides), <b>fast specific feedback</b> ("the second post's headline is off-brand because..."), and <b>follow-through</b> (praise and repeat work for great output, a clear conversation and an end date if quality doesn't improve). Pay on time, every time; reliable pay buys you reliable people.</p>
 <p><b>Agent or person?</b> Use an AI agent first for repetitive drafting, and a person for judgment, taste, and client relationships. Often the best setup is a contractor who edits and approves what an agent drafts.</p>
-<p>Client onboarding and reporting workflows your contractors will follow are in the <a href="https://claude.ai/artifact/6YakYcLHv2wHxXCChEPf9Y" target="_blank" rel="noopener">Sales and Marketing Course</a>.</p>`,
+<p>Client onboarding and reporting workflows your contractors will follow are in the Sales and Marketing course on your Learning Desk.</p>`,
  example:`<p>At 8 clients you spend about 4 hours per client a month on post design. A freelance designer at $30 an hour does it in 4 hours per client: $120 per client, $960 a month. You free 32 hours a month. Put 12 of them into sales and win 2 more clients at $800: <b>+$1,600 a month</b> for $960 of cost, plus 20 hours back for yourself. The contractor sets their own hours and tools, works for other clients too, and invoices you monthly, which fits the contractor side of the IRS test.</p>
 ${VIZ.waterfall({title:"Does the designer pay for themselves?", sub:"Per month at 8 clients, using the Contractor math tool's example.", fmt:"$",
  rows:[["Revenue from 2 new clients", 1600, "total"],["Designer: 4 h × $30 × 8 clients", -960],["Monthly gain", 640, "total"]]})}`,
@@ -477,18 +910,10 @@ ${VIZ.flow({title:"The autonomy ladder", sub:"Risk and trust rise left to right.
 
 // Levels 2-4: skills and assessments set; full lessons unlock after Level 1.
 outlines: {
-"2.1":["Legal structure and registration","Choose sole prop, LLC, S corp, or C corp; register in Maine; get an EIN; find licenses.","Structure memo + completed registration checklist"],
-"2.2":["Lean business plan","Write a plan a lender or mentor can follow.","8–12 page plan with written mentor feedback"],
-"2.3":["Startup costs and funding","Budget your launch and compare funding options.","Startup budget + 3 funding options with total cost"],
-"2.4":["Pricing and break-even","Price with cost-plus, competitor, and value methods.","Pricing sheet with break-even units and revenue"],
-"2.5":["Brand and offer","Write a clear offer: who, promise, price, proof.","One-page offer"],
-"2.6":["First 10 customers","Outreach plus one marketing channel.","Sales log of 100+ attempts with conversion rates"],
-"2.7":["Books, banking, and taxes","Separate finances, keep books, plan estimated taxes.","One reconciled month + quarterly tax plan"],
-"AI2":["AI for marketing and sales","Content drafting agents, lead qualification, missed-call follow-up, with approval steps.","Two agent workflows running at rung 2 with a log"],
 "3.1":["Reading financial statements","Read a real company's 10-K from SEC EDGAR.","5 ratios + one-page memo"],
 "3.2":["Three-statement model","Link P&L, balance sheet, and cash flow.","Model that balances, 12 months"],
-"3.3":["Cash flow forecasting","Run a 13-week cash forecast weekly.","4 weeks of forecast vs actual"],
-"3.4":["Taxes and compliance","Income, self-employment, sales, and payroll taxes; Maine filings.","Compliance calendar"],
+"3.3":["Monthly close and owner's dashboard","Close the books each month and track 5 to 7 numbers that run the business, including the weekly cash forecast.","Three monthly closes + a one-page dashboard"],
+"3.4":["Payroll and the compliance calendar","Payroll taxes, Maine withholding and unemployment, and every yearly filing in one calendar.","Compliance calendar for 12 months"],
 "3.5":["Marketing and sales systems","Funnel metrics: CAC, conversion, LTV.","Funnel dashboard from real data"],
 "3.6":["SOPs and operations","Document processes so others can run them.","3 SOPs tested by another person"],
 "3.7":["Customer retention","Measure and reduce churn; get referrals.","Retention report + 3 changes"],

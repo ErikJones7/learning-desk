@@ -9,7 +9,7 @@ levels: [
   lessons:["1.1","1.2","1.3","1.4","1.5","1.6","1.7","AI1"],
   capstone:"Positioning and Offer Pack for your own service: research summary (10 switch interviews or 100 mined reviews), positioning statement, offer with pricing tiers, one landing page in AIDA or PAS form, a discovery call script, and a tracking plan with UTM links and a target cost per lead.",
   checks:["Every claim in the copy points to a quote or number from your research","Target cost per lead is calculated backwards from the funnel tool","Copy passes the FTC check in lesson 1.5 (no unproven claims, no fake or incentivized reviews)"],
-  proof:"5 discovery calls held with real Maine business owners who are not friends or family, each scored 14 of 20 or better on the call scorecard, and one landing page live with tracked visits."},
+  proof:"5 discovery calls held with real Maine business owners who are not friends or family, each scored 14 of 20 or better on the call scorecard, and one landing page live with tracked visits. If your business sells to consumers: 20 logged counter, phone, or message conversations using ask, recommend, close (lesson 1.6) instead of the 5 calls."},
  {id:"L2", n:2, title:"Channels", sub:"Get attention and leads from search, social, email, and ads.",
   lessons:["2.1","2.2","2.3","2.4","2.5","2.6","2.7","AI2"],
   capstone:"Channel Test Report: a $300 to $500 test across 2 channels with a written hypothesis, targeting, creative, tracking, daily log, and a keep, change, or kill decision per channel.",
@@ -28,7 +28,7 @@ levels: [
 ],
 
 lessons: {
-"1.1": {title:"How the revenue engine works", mins:30, split:[5,12,15], exMins:15,
+"1.1": {title:"How the revenue engine works", mins:35, split:[6,14,15], exMins:15,
  skill:"Map any business's path from stranger to paying client, and work backwards from a revenue goal to the leads and budget it needs.",
  core:`<p><b>Marketing</b> creates and captures demand: it gets the right people to notice you, trust you, and raise their hand. <b>Sales</b> turns a raised hand into a signed agreement. In a small business you do both, and you'll do both for clients, so you need to see them as one system.</p>
 <p>That system is a <b>funnel</b>: each stage loses people, and each stage has a conversion rate you can measure and improve.</p>
@@ -41,7 +41,15 @@ lessons: {
 <p><b>Work backwards.</b> Pros never start with "let's run some ads." They start with the goal and divide by each rate: clients needed ÷ close rate = calls needed, calls ÷ show rate = bookings, bookings ÷ booking rate = leads, leads ÷ conversion rate = clicks, clicks × CPC = budget. That tells you what a lead is <i>worth</i> before you spend a dollar.</p>
 <p><b>The one trap: rates are decimals.</b> 25% means 0.25, so dividing by 25% is the same as multiplying by 4. Work one step at a time and check that each number <b>gets bigger</b> as you move up the funnel, since more people enter than come out. Example: 4 clients ÷ 0.25 close rate = 16 calls held; 16 ÷ 0.80 show rate = 20 calls booked. If you get a smaller number, you multiplied instead of divided.
 <p><b>Awareness levels.</b> Copywriter Eugene Schwartz sorted buyers by how much they already know: <i>unaware</i> of the problem, <i>problem-aware</i>, <i>solution-aware</i>, <i>product-aware</i>, and <i>most aware</i> (ready to buy). Someone searching "Portland HVAC marketing agency" is solution-aware. A roofer scrolling Facebook is often unaware. Each level needs a different message, and mismatching them is the most common reason ads "don't work."</p>
-<p>You already know unit economics and LTV from ${boc("1.6", "Unit economics")}. This course builds on that: CAC is the funnel's output.</p>`,
+<p>You already know unit economics and LTV from ${boc("1.6", "Unit economics")}. This course builds on that: CAC is the funnel's output.</p>
+<div class="card lime"><h3 style="margin-top:0">When buyers are consumers: the funnel with no sales call</h3>
+<p>A café, a gift shop, a dog groomer, or a house cleaner sells to people, not businesses. There's usually <b>no discovery call</b>. The listing, menu, website, or counter does the selling, and the funnel is shorter:</p>
+<table class="t"><tr><th>Stage</th><th>What happens</th><th>Number to track</th></tr>
+<tr><td>Reach</td><td>They see your Google profile, post, sign, or ad</td><td>Profile views, impressions</td></tr>
+<tr><td>Action</td><td>They tap directions, call, book online, or walk in</td><td>Actions on your profile, bookings, foot traffic</td></tr>
+<tr><td>First purchase</td><td>They buy once</td><td>New customers, average order</td></tr>
+<tr><td>Return</td><td>They come back and tell friends</td><td>Repeat rate, visits per year</td></tr></table>
+<p>The backwards math works the same way, but two numbers matter more than close rate: <b>average order</b> and <b>how often they come back</b>. A café customer worth $6 once is worth $6 × 2 visits a month × 12 months = $144 a year if they return. Raising the repeat rate is usually cheaper than buying more first visits.</p></div>`,
  example:`<p><b>Worked example: your own first 2 clients a month from Google search ads.</b> Rates below use the WordStream 2025 median for all industries (CPC $5.26, conversion rate 7.52%). The close, show, and booking rates are guesses for a new service; you'll replace them with your own data.</p>
 <ul><li>Goal: 2 new clients a month. Close rate on calls: 25%. So you need 2 ÷ 0.25 = <b>8 calls held</b>.</li>
 <li>Show rate 80%: 8 ÷ 0.80 = <b>10 calls booked</b>.</li>
@@ -67,7 +75,8 @@ ${VIZ.funnel({title:"The funnel behind 2 clients a month", sub:"Read up from the
   {"t":"num","q":"You need 40 leads. 8% of clicks become leads, and each click costs $4. What's the monthly ad budget?","a":2000,"unit":"$","why":"40 ÷ 0.08 = 500 clicks; 500 × $4 = $2,000."},
   {"t":"order","q":"Put the funnel stages in order, from first contact to paying.","items":["Reach: they see your ad, post, or listing","Visit: they click to your page or profile","Lead: they give contact info or call","Meeting: they book and show up to a call","Client: they sign and pay"],"why":"Each stage is smaller than the one before it."},
   {"t":"spot","q":"Which step of this backwards funnel math is wrong? Goal: 2 clients, 25% close rate, 80% show rate.","steps":["Calls held = 2 ÷ 0.25 = 8","Calls booked = 8 × 0.80 = 6.4","Leads = calls booked ÷ booking rate","Clicks = leads ÷ conversion rate"],"a":1,"why":"Going up the funnel, divide by the rate: 8 ÷ 0.80 = 10 booked. The number should get bigger, not smaller."},
-  {"t":"write","kind":"scenario","q":"Name the awareness level of each person, and what your ad should say first: (a) a dentist searching \"dental marketing Portland Maine\"; (b) a plumber who's never thought about missed calls.","look":["(a) is solution-aware: lead with why you're the right choice among options","(b) is unaware: start with the problem, e.g. how many jobs voicemail loses","Explains that the message must match what they already know"]}
+  {"t":"write","kind":"scenario","q":"Name the awareness level of each person, and what your ad should say first: (a) a dentist searching \"dental marketing Portland Maine\"; (b) a plumber who's never thought about missed calls.","look":["(a) is solution-aware: lead with why you're the right choice among options","(b) is unaware: start with the problem, e.g. how many jobs voicemail loses","Explains that the message must match what they already know"]},
+  {"t": "num", "q": "A café wants 120 new customers a month. It guesses 40% of people who tap \"directions\" on its Google profile come in and buy, and 5% of profile views tap directions. How many profile views does it need each month?", "a": 6000, "tol": 50, "unit": "views", "hint": "Work up: customers ÷ 0.40 = direction taps, then ÷ 0.05.", "why": "120 ÷ 0.40 = 300 direction taps; 300 ÷ 0.05 = 6,000 profile views."}
  ],
  sources:[["WordStream/LocalIQ: Google Ads benchmarks 2025 (16,446 campaigns)","https://www.wordstream.com/blog/2025-google-ads-benchmarks"],["Eugene Schwartz, Breakthrough Advertising (1966), chapter on the five stages of awareness","https://en.wikipedia.org/wiki/Eugene_Schwartz"]]},
 
@@ -145,7 +154,7 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
  ],
  sources:[["April Dunford, Obviously Awesome (2019), and her positioning resources","https://pagetwo.com/book/obviously-awesome/"]]},
 
-"1.4": {title:"Offer design", mins:30, split:[2,10,20], exMins:20,
+"1.4": {title:"Offer design", mins:35, split:[4,13,20], exMins:20,
  skill:"Build an offer with a clear outcome, proof, risk reversal, and three price tiers, and score how much it reduces the buyer's risk and effort.",
  core:`<p>An offer is more than a price. It's the full package: <b>what they get, what result they can expect, how fast, how much work it takes them, what happens if it doesn't work, and what it costs.</b> A strong offer can turn the same traffic into twice the clients.</p>
 <p><b>The value equation.</b> Alex Hormozi (<i>$100M Offers</i>) frames perceived value as:</p>
@@ -153,7 +162,15 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
 <p>You raise value by making the outcome bigger and more believable (proof, specifics) and by cutting the wait and the work. For a busy owner, "you do nothing but approve a text once a week" is worth a lot.</p>
 <p><b>Risk reversal.</b> Remove the buyer's biggest anxiety (from your research in 1.2). Options: month to month, a pilot at a lower price, a performance guarantee ("if we don't book 5 extra jobs in 60 days, the next month is free"), or a setup fee refund. Only promise what you control and can measure.</p>
 <p><b>Three tiers.</b> Offer good, better, best. Most buyers pick the middle, and the top tier makes it look reasonable (anchoring). Each tier should differ by outcome, not just a longer list.</p>
-<p>Price from value, not cost. You covered cost-plus, competitor, and value pricing in ${boc("2.4", "Pricing")}; the Pricing tool there gives your floor.</p>`,
+<p>Price from value, not cost. You cover cost-plus, competitor, and value pricing in ${boc("2.3", "Pricing and break-even")}; the Pricing tool there gives your floor.</p>
+<div class="card lime"><h3 style="margin-top:0">Offers for consumer buyers</h3>
+<p>The value equation still works when you sell to people instead of businesses. The tools look different:</p>
+<ul><li><b>Bundles:</b> coffee and a pastry for less than both apart. A bundle raises the average order and makes the choice easy.</li>
+<li><b>Good, better, best:</b> a dog groomer's Bath ($45), Full groom ($70), and Spa day ($95). Most people pick the middle.</li>
+<li><b>First-visit offer:</b> lowers the risk of trying you. Make it something that brings them back, like a free drink on the second visit, not a deep discount that trains them to wait for sales.</li>
+<li><b>Loyalty:</b> a punch card or "every 6th wash free" targets the repeat rate, the biggest lever from lesson 1.1.</li>
+<li><b>Guarantee:</b> "If you don't love the cut, we'll fix it free within 7 days." Keep it specific and keep your word.</li></ul>
+<p><b>The rules for "free" and "sale."</b> The FTC's guide on the word "free" says to state any conditions clearly up front ("free with any purchase over $20"), and not to raise the regular price to cover the free item. Don't announce a sale off a "regular" price you never actually charged. Seasonal urgency is fine when it's true ("apple cider donuts through October").</p></div>`,
  example:`<p><b>Offer for HVAC and plumbing shops.</b></p>
 <table class="t"><tr><th>Tier</th><th>Outcome</th><th>Includes</th><th>Price</th></tr>
 <tr><td>Starter</td><td>Never lose a missed call</td><td>Missed-call text-back, booking link, monthly call report</td><td>$400/mo</td></tr>
@@ -174,11 +191,12 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
   {"t":"spot","q":"Which guarantee should you cross out?","steps":["Month to month, cancel with 30 days' notice","First 30 days at half price","If we don't add 10 Google reviews in 60 days, month 3 is free","We guarantee you'll double your revenue this year"],"a":3,"why":"You don't control the client's revenue and can't measure your share of it. Only promise what you control."},
   {"t":"order","q":"Order these from least to most perceived value for a busy owner, all at the same price.","items":["A report of what was posted","Posts done for you, you approve each one","Posts done for you, approve once a week in one batch","Same as above, plus a guarantee on new reviews"],"why":"Less effort for them and more certainty of the result both raise perceived value."},
   {"t":"num","q":"One extra furnace install is worth $5,000 to a shop. If your $800 Growth plan brings 2 extra installs a month, how many dollars of jobs does the shop get per $1 it pays you?","a":12.5,"tol":0.1,"unit":"dollars","why":"2 × $5,000 = $10,000. $10,000 ÷ $800 = $12.50 of jobs per $1."},
-  {"t":"write","kind":"explain","q":"Why do three tiers usually sell more than one price, even though most people pick the middle?","look":["The top tier anchors the middle as reasonable","Buyers compare options instead of deciding yes or no","Tiers should differ by outcome, not just a longer list"]}
+  {"t":"write","kind":"explain","q":"Why do three tiers usually sell more than one price, even though most people pick the middle?","look":["The top tier anchors the middle as reasonable","Buyers compare options instead of deciding yes or no","Tiers should differ by outcome, not just a longer list"]},
+  {"t": "write", "kind": "build", "q": "Build an offer for a consumer business you could start (a groomer, café, cleaner, or shop): three options, one first-visit offer, and one guarantee.", "look": ["Three options that differ by result, not just by more stuff", "A first-visit offer that brings people back rather than only discounting", "A guarantee that is specific and that you control", "Any \"free\" offer states its conditions up front, and no fake sale prices"], "starter": "Option 1:\\nOption 2 (the one most should pick):\\nOption 3:\\nFirst-visit offer:\\nGuarantee:"}
  ],
- sources:[["Alex Hormozi, $100M Offers (2021): the value equation","https://www.acquisition.com/"],["FTC Rule on the Use of Consumer Reviews and Testimonials (2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"]]},
+ sources:[["FTC Guide Concerning Use of the Word \"Free\" and Similar Representations, 16 CFR Part 251", "https://www.ftc.gov/legal-library/browse/rules/guide-concerning-use-word-free-similar-representations"],["Alex Hormozi, $100M Offers (2021): the value equation","https://www.acquisition.com/"],["FTC Rule on the Use of Consumer Reviews and Testimonials (2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"]]},
 
-"1.5": {title:"Direct response copywriting", mins:40, split:[3,12,25], exMins:25,
+"1.5": {title:"Direct response copywriting", mins:40, split:[4,13,25], exMins:25,
  skill:"Write a headline, ad, and landing page using AIDA or PAS, built from customer language, specific claims, and real proof, that passes an FTC check.",
  core:`<p><b>Direct response copy</b> asks the reader to do one thing now: call, book, reply. Its success is measured, not admired. Two structures cover most of what you'll write:</p>
 <table class="t"><tr><th>AIDA</th><th>PAS</th></tr>
@@ -191,7 +209,23 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
 <li><b>One reader, one action.</b> Write to one owner. Ask for one thing.</li>
 <li><b>Headline does 80% of the work.</b> Write 10 before you pick one.</li>
 <li><b>Proof beats claims.</b> Screenshots, numbers, named reviews, case studies.</li></ul>
-<p><b>The law.</b> FTC rules apply to you and to work you do for clients. Ads must be truthful, not misleading, and claims must be backed by evidence <i>before</i> you make them. The FTC's 2024 rule (effective October 21, 2024) bans fake reviews and testimonials, including AI-generated ones, buying positive reviews, undisclosed insider reviews, and fake follower counts, and lets the FTC seek civil penalties. The Endorsement Guides require clear disclosure when a reviewer got paid, free product, or has a connection to the business.</p>`,
+<p><b>The law.</b> FTC rules apply to you and to work you do for clients. Ads must be truthful, not misleading, and claims must be backed by evidence <i>before</i> you make them. The FTC's 2024 rule (effective October 21, 2024) bans fake reviews and testimonials, including AI-generated ones, buying positive reviews, undisclosed insider reviews, and fake follower counts, and lets the FTC seek civil penalties. The Endorsement Guides require clear disclosure when a reviewer got paid, free product, or has a connection to the business.</p>
+<div class="card lime"><h3 style="margin-top:0">How to: put up a simple landing page and a Google Business Profile</h3>
+<p>The Level 1 proof needs a live page. You don't need a developer.</p>
+<p><b>Landing page (about 2 hours)</b></p>
+<ol><li>Pick a builder with a free or cheap plan and a built-in form: Google Sites, Carrd, Wix, or Squarespace all work. Check current prices on their sites.</li>
+<li>Build one page, top to bottom: headline, the problem in the customer's words, your offer, proof (real only), one button (call, book, or a short form), and your name, town, phone, and email.</li>
+<li>Connect the form so entries reach your email, then send yourself a test entry.</li>
+<li>Optional: buy a domain name and connect it with the builder's own steps.</li>
+<li>Open the page on your phone. Most local visitors will see it there first.</li>
+<li>Add Google Analytics (how-to in lesson 1.7) and use UTM links when you share it.</li></ol>
+<p><b>Google Business Profile (about 1 hour, plus verification)</b></p>
+<ol><li>Go to business.google.com, sign in, and add your business. If it already exists, claim it.</li>
+<li>Use your real business name. Google's guidelines don't allow extra keywords or towns in the name, and profiles that add them can be suspended.</li>
+<li>Pick the most specific primary category, then a few secondary ones.</li>
+<li>Choose an address if customers come to you, or a service area if you go to them (you can hide your home address).</li>
+<li>Add your phone, website, and hours, then verify. Google picks the method (often a short video, sometimes a call, text, or postcard), and it can take a few days.</li>
+<li>Add real photos, your services with prices, and a first post. Then ask real customers for reviews, with no payment or reward tied to a good rating (FTC rule, lesson 1.5).</li></ol></div>`,
  example:`<p><b>PAS Google Business Profile post for a plumbing client.</b></p>
 <p><i>Problem:</i> "Called a plumber and got voicemail?"<br>
 <i>Agitate:</i> "When your basement's taking on water, waiting for a call back isn't an option."<br>
@@ -212,11 +246,12 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
   {"t":"order","q":"Put the parts of PAS in order, with what each does.","items":["Problem: name it in their words","Agitate: show what it costs them","Solution: your offer as the way out","Call to action: one clear next step"],"why":"PAS starts from the pain the reader already feels."},
   {"t":"spot","q":"Which line of this ad needs to come out before it runs?","steps":["Called a plumber and got voicemail?","When water's coming in, waiting for a call back isn't an option","Every call gets a text back within 2 minutes (system live and tested)","Voted Portland's #1 plumber! (no award or survey behind it)"],"a":3,"why":"Claims need evidence before you make them. An unsupported \"#1\" claim is deceptive under FTC rules."},
   {"t":"write","kind":"mistake","q":"Rewrite \"We help businesses grow online\" into one specific line a Maine contractor would care about.","look":["Specific customer or situation","A concrete outcome or number they'd feel","Uses customer words, not marketing jargon","Every claim is something you could prove"]},
-  {"t":"write","kind":"scenario","q":"A client asks you to have AI write 15 five-star reviews \"to get started.\" What do you tell them, and what do you offer instead?","look":["It's banned under the FTC's 2024 rule, with civil penalties","Offers a real alternative: ask every customer for a review","Keeps the relationship: explains it protects their business"]}
+  {"t":"write","kind":"scenario","q":"A client asks you to have AI write 15 five-star reviews \"to get started.\" What do you tell them, and what do you offer instead?","look":["It's banned under the FTC's 2024 rule, with civil penalties","Offers a real alternative: ask every customer for a review","Keeps the relationship: explains it protects their business"]},
+  {"t": "order", "q": "Put the Google Business Profile setup steps in order.", "items": ["Sign in at business.google.com and add or claim the business", "Enter the real business name, with no extra keywords", "Choose the primary category", "Set an address or a service area", "Add phone, website, and hours, then verify", "Add photos, services, and a first post, then ask real customers for reviews"], "why": "Name, category, and location come first because verification checks them. Reviews come once the profile is live."}
  ],
- sources:[["FTC: Advertising and marketing basics (truth in advertising)","https://www.ftc.gov/business-guidance/advertising-marketing/advertising-marketing-basics"],["FTC: final rule banning fake reviews and testimonials (Aug 2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["Federal Register: Trade Regulation Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465","https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials"],["FTC: Endorsement Guides, what people are asking","https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"]]},
+ sources:[["Google: guidelines for representing your business on Google", "https://support.google.com/business/answer/3038177"],["Google Business Profile Help: add or claim your Business Profile", "https://support.google.com/business/answer/2911778"],["FTC: Advertising and marketing basics (truth in advertising)","https://www.ftc.gov/business-guidance/advertising-marketing/advertising-marketing-basics"],["FTC: final rule banning fake reviews and testimonials (Aug 2024)","https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"],["Federal Register: Trade Regulation Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465","https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials"],["FTC: Endorsement Guides, what people are asking","https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"]]},
 
-"1.6": {title:"Discovery calls", mins:30, split:[3,10,15], exMins:15, rw:true,
+"1.6": {title:"Discovery calls", mins:30, split:[4,13,15], exMins:15, rw:true,
  skill:"Run a 20-minute discovery call that uncovers and quantifies the prospect's problem, handles an objection, and books a clear next step.",
  core:`<p>A discovery call is where most small deals are won or lost. Its job isn't to pitch. It's to <b>find out whether there's a costly problem you can solve, and help the owner see the cost themselves.</b></p>
 <p><b>SPIN.</b> Neil Rackham's team studied 35,000 sales calls and found that in larger sales, the best sellers asked four kinds of questions in order:</p>
@@ -227,7 +262,15 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
 <tr><td><b>N</b>eed-payoff</td><td>Let them state the value</td><td>"If every missed call got a text in 2 minutes, what would that mean for the slow season?"</td></tr></table>
 <p><b>What recordings show.</b> Gong analyzed 519,000 recorded discovery calls: the most successful asked <b>11 to 14 questions</b> and went deep on <b>3 to 4 problems</b> rather than skimming many. In a separate look at 326,000 calls, sellers talked about 57% of the time on won deals vs 62% on lost ones. Listen more than feels natural.</p>
 <p><b>Call structure (20 minutes):</b> 1) Set an agenda and ask permission ("If it's not a fit, I'll tell you"). 2) Situation, briefly. 3) Problem and implication: quantify the cost. 4) Need-payoff. 5) Summarize their words back. 6) Next step with a date.</p>
-<p><b>Objections.</b> Use LAER: <b>Listen</b> fully, <b>Acknowledge</b> ("that makes sense"), <b>Explore</b> with a question ("when you say too expensive, compared to what?"), then <b>Respond</b>. Most objections are anxiety or habit from the four forces in disguise. The Objection bank has responses for the common ones.</p>`,
+<p><b>Objections.</b> Use LAER: <b>Listen</b> fully, <b>Acknowledge</b> ("that makes sense"), <b>Explore</b> with a question ("when you say too expensive, compared to what?"), then <b>Respond</b>. Most objections are anxiety or habit from the four forces in disguise. The Objection bank has responses for the common ones.</p>
+<div class="card lime"><h3 style="margin-top:0">When there's no discovery call: ask, recommend, close</h3>
+<p>At a counter, on the phone, or in a booking message, you get 1 to 3 minutes, not 20. The same idea works in small form: understand before you suggest.</p>
+<ol><li><b>Ask 2 or 3 questions</b> about the person and the use, not the product. "Who's it for? What's the occasion? What did you have in mind to spend?"</li>
+<li><b>Recommend one thing</b> and say why, in their words. "Since you ride gravel roads on weekends, this one. The wider tires are the reason."</li>
+<li><b>Handle the objection with LAER</b>, short form. "That makes sense. Is it the price, or not sure it's the right fit?"</li>
+<li><b>Ask for the sale or the next step.</b> "Want me to ring it up, or hold it till Saturday?"</li></ol>
+<p><b>Price-shopping phone calls.</b> For consumer services (cleaning, landscaping, grooming), the first question is often "How much?" Answer with a range, then ask 2 questions to give a real price: "Most homes run $120 to $180. How many bedrooms, and when was it last deep-cleaned?" A bare number invites them to hang up and compare. A question keeps the conversation going and gets you the facts for a real quote.</p>
+<p><b>Your Level 1 proof if you sell to consumers:</b> instead of 5 discovery calls with owners, log 20 counter, phone, or message conversations using this pattern. Note what you asked, what you recommended, and whether they bought.</p></div>`,
  example:`<p><b>Excerpt: discovery with a Scarborough plumber (role-play).</b></p>
 <p><i>You:</i> When you're under a sink and the phone rings, what happens?<br>
 <i>Owner:</i> Goes to voicemail. I call back at night.<br>
@@ -254,11 +297,12 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
   {"t":"order","q":"Put the SPIN question types in order.","items":["Situation: a few facts about how things work now","Problem: find what's difficult","Implication: make the cost real","Need-payoff: let them say what fixing it would mean"],"why":"Facts, then problems, then costs, then value, in their words."},
   {"t":"num","q":"An owner misses 6 calls a week. Half are real jobs worth $400 each, and all of them go to a competitor. What's that worth over a 4-week month?","a":4800,"unit":"$","why":"6 × 0.5 = 3 jobs a week × $400 = $1,200 a week × 4 = $4,800 a month."},
   {"t":"spot","q":"A prospect says \"It's too expensive.\" Which step of this LAER response goes wrong?","steps":["Listen: let them finish without interrupting","Acknowledge: \"That makes sense, it's a real cost.\"","Explore: \"I can do 20% off if you sign today.\"","Respond: tie the price to the cost of missed jobs they named"],"a":2,"why":"Explore means asking a question, like \"Compared to what?\" Discounting skips finding out what's really behind the objection."},
-  {"t":"write","kind":"scenario","q":"Write one implication question and one need-payoff question for a dentist who says \"we get a lot of last-minute cancellations.\"","look":["Implication question makes the cost real (empty chairs × value per visit)","Need-payoff question lets the dentist state the value of fixing it","Neither question pitches your service"]}
+  {"t":"write","kind":"scenario","q":"Write one implication question and one need-payoff question for a dentist who says \"we get a lot of last-minute cancellations.\"","look":["Implication question makes the cost real (empty chairs × value per visit)","Need-payoff question lets the dentist state the value of fixing it","Neither question pitches your service"]},
+  {"t": "write", "kind": "scenario", "q": "A customer walks into a bike shop and says \"I'm just looking.\" Write the next 6 to 8 lines of the conversation using ask, recommend, close.", "look": ["Asks 2 or 3 questions about how they'll ride or what they need before suggesting anything", "Recommends one option and gives a reason tied to their answer", "Handles a price or fit objection by exploring it first", "Ends by asking for the sale or a clear next step"], "starter": "You:\\nCustomer:\\nYou:"}
  ],
  sources:[["Neil Rackham, SPIN Selling (1988), based on 35,000 sales calls","https://en.wikipedia.org/wiki/SPIN_selling"],["Gong Labs: the discovery call (519,000 calls analyzed)","https://www.gong.io/resources/labs/deal-closing-discovery-call/"],["Gong Labs: talk-to-listen ratio (326,000 calls)","https://www.gong.io/resources/labs/talk-to-listen-conversion-ratio/"]]},
 
-"1.7": {title:"Measuring what works", mins:35, split:[3,10,20], exMins:20,
+"1.7": {title:"Measuring what works", mins:35, split:[5,11,20], exMins:20,
  skill:"Tag every link with UTMs, track leads by source in a campaign tracker, and calculate CPL, CAC, and whether a test result is real.",
  core:`<p>If you can't tell which ad, post, or email produced a client, you can't improve it, and you can't prove your value to a client. Measurement is what lets you charge for marketing.</p>
 <p><b>UTM tags.</b> Add these to any link you share so Google Analytics 4 (GA4) knows where a visit came from: <code>utm_source</code> (google, facebook, newsletter), <code>utm_medium</code> (cpc, social, email), <code>utm_campaign</code> (spring-hvac), and optionally <code>utm_content</code> to tell two ads apart. Keep them lowercase and consistent. Use the UTM builder tool.</p>
@@ -267,7 +311,15 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
 <p><b>Is the difference real?</b> If headline A gets 6 leads from 100 visits and B gets 9, B isn't proven better. With small numbers, chance swings results. The A/B test checker uses a standard two-proportion test: aim for 95% confidence before declaring a winner, and decide the sample size before starting.</p>
 ${VIZ.intervals({title:"Why 6 vs 9 leads out of 100 proves nothing", sub:"Dots are the measured rates; bars are where the true rate could plausibly be (95% range). The ranges overlap almost completely: confidence is only 58%, and you'd need about 1,205 visitors per version.", domain:[0,20],
  rows:[{l:"Headline A: 6 of 100", p:6, lo:2.8, hi:12.5},{l:"Headline B: 9 of 100", p:9, lo:4.8, hi:16.2}]})}
-<p>Your ${boc("3.5", "Marketing and sales systems")} outline covers the dashboard. Here you set up the tracking that feeds it.</p>`,
+<p>${boc("3.5", "Marketing and sales systems")} turns this tracking into a funnel dashboard. Here you set up the tracking that feeds it.</p>
+<div class="card lime"><h3 style="margin-top:0">How to: install Google Analytics 4 and mark key events</h3>
+<ol><li>Go to analytics.google.com and create an account, then a property (your business name, your time zone, US dollars).</li>
+<li>Add a <b>web data stream</b> with your page's address. Leave <b>enhanced measurement</b> on: it records page views, scrolls, outbound clicks, and form use without code.</li>
+<li>Copy the <b>Measurement ID</b> (it starts with G-). Most builders (Wix, Squarespace, Carrd) have a Google Analytics field: paste it there. Otherwise paste the Google tag code into the page's head section.</li>
+<li>Check it works: open the <b>Realtime</b> report, visit your page on your phone, and watch for your visit. Standard reports can take a day or two to fill in.</li>
+<li>Submit your own form once, then find that event (often form_submit or generate_lead) under Admin, then Data display, then Events, and <b>mark it as a key event</b>. If your form sends people to a thank-you page, you can create an event for that page view instead.</li>
+<li>Don't mark page views as a key event. A visit is not a result. Mark only actions worth money: a form, a call click, a booking.</li></ol>
+<p>Then use UTM links (above) so each key event shows the source that produced it.</p></div>`,
  example:`<p><b>Tracking two small tests for your own service.</b></p>
 <table class="t"><tr><th>Campaign</th><th>Spend</th><th>Clicks</th><th>Leads</th><th>Clients</th><th>CPL</th><th>CAC</th></tr>
 <tr><td>Google search "hvac marketing maine"</td><td>$300</td><td>58</td><td>4</td><td>1</td><td>$75</td><td>$300</td></tr>
@@ -288,9 +340,10 @@ ${VIZ.intervals({title:"Why 6 vs 9 leads out of 100 proves nothing", sub:"Dots a
   {"t":"num","q":"$600 of spend produced 15 leads and 3 clients. What's the CPL?","a":40,"unit":"$","why":"$600 ÷ 15 = $40 per lead."},
   {"t":"num","q":"A client is worth $1,200 to you and 1 in 6 leads becomes a client. What's the most you can pay per lead and break even?","a":200,"unit":"$","why":"$1,200 ÷ 6 = $200 per lead."},
   {"t":"spot","q":"Which UTM link breaks the naming rules?","steps":["utm_source=google&utm_medium=cpc&utm_campaign=hvac-test-1","utm_source=facebook&utm_medium=paid-social&utm_campaign=hvac-test-1","utm_source=Newsletter&utm_medium=Email&utm_campaign=HVAC Test","utm_source=gbp&utm_medium=organic&utm_campaign=hvac-test-1"],"a":2,"why":"Keep UTMs lowercase, with no spaces. \"Email\" and \"email\" show up as different rows in GA4."},
-  {"t":"write","kind":"explain","q":"Headline A got 6 leads from 100 visits and B got 9. Your client wants to switch everything to B. What do you say?","look":["The difference could be chance with this few visits","Check it in the A/B test checker for 95% confidence","Agree a sample size in advance and keep testing"]}
+  {"t":"write","kind":"explain","q":"Headline A got 6 leads from 100 visits and B got 9. Your client wants to switch everything to B. What do you say?","look":["The difference could be chance with this few visits","Check it in the A/B test checker for 95% confidence","Agree a sample size in advance and keep testing"]},
+  {"t": "spot", "q": "Which GA4 setup step is wrong?", "steps": ["Create an account and a property in your time zone", "Add a web data stream with enhanced measurement on", "Paste the G- Measurement ID into your site builder", "Check the Realtime report while visiting the page on your phone", "Mark page_view as your main key event"], "a": 4, "why": "A page view is a visit, not a result. Mark actions worth money, like a form submit, call click, or booking."}
  ],
- sources:[["Google Analytics Help: URL builders and UTM parameters","https://support.google.com/analytics/answer/10917952"],["Google Analytics Help: about key events","https://support.google.com/analytics/answer/9267568"],["WordStream/LocalIQ: Google Ads benchmarks 2025","https://www.wordstream.com/blog/2025-google-ads-benchmarks"]]},
+ sources:[["Google Analytics Help: set up Analytics for a website", "https://support.google.com/analytics/answer/9304153"],["Google Analytics Help: URL builders and UTM parameters","https://support.google.com/analytics/answer/10917952"],["Google Analytics Help: about key events","https://support.google.com/analytics/answer/9267568"],["WordStream/LocalIQ: Google Ads benchmarks 2025","https://www.wordstream.com/blog/2025-google-ads-benchmarks"]]},
 
 "AI1": {title:"AI agents for research, copy, and call prep", mins:35, split:[3,10,20], exMins:20, ai:true,
  skill:"Set up AI workflows for review mining, copy variants, and call prep, with a human check at every step that touches a customer or a claim.",
