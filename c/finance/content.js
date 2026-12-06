@@ -10,8 +10,8 @@ levels: [
  {id:"L2", n:2, title:"Control", sub:"Pay yourself on purpose, protect your health, credit, and identity, and get your tax return right.",
   lessons:["2.1","2.2","2.3","2.4","2.5","2.6","2.7","AI2"],
   capstone:"Money Control System: owner pay policy with Profit First percentages, a health plan chosen by total cost with disability and life decisions, a credit review with any disputes, a debt plan compared by total cost, your 2026 return mapped form by form with 2027 safe-harbor payments, two monthly reviews, and an identity protection plan.",
-  checks:["Tax share is at least the Tax set-aside planner's rate, and 2027 quarterly payments equal 2026 total tax ÷ 4","Health choice compares a quiet and a bad year and is tied to the emergency fund","Two monthly reviews tie out to statements and each ends in one decision"],
-  proof:"Shown by outside records: the January 15, 2027 estimated payments confirmed by the IRS and Maine Tax Portal, health coverage in force for 2027, freezes on at all three bureaus plus an IRS Identity Protection PIN, three months of owner pay on schedule in your bank history, and card utilization under 30% on three statements in a row."},
+  checks:["The tax account collects at least the planner's total 2026 tax in dollars a year, and 2027 quarterly payments equal 2026 federal tax ÷ 4 (IRS) and 2026 Maine tax ÷ 4 (Maine, if $1,000 or more)","Health choice compares a quiet and a bad year and is tied to the emergency fund","Two monthly reviews tie out to statements and each ends in one decision"],
+  proof:"Shown by outside records: the January 15, 2027 and April 15, 2027 estimated payments confirmed by the IRS and Maine Tax Portal, health coverage in force for 2027, freezes on at all three bureaus plus an IRS Identity Protection PIN, three months of owner pay on schedule in your bank history, and card utilization under 30% on three statements in a row."},
  {id:"L3", n:3, title:"Grow", sub:"Invest on purpose: the right retirement account, low-cost funds, a mix you'll keep, and a plan that compounds.",
   lessons:["3.1","3.2","3.3","3.4","3.5","3.6","3.7","AI3"],
   capstone:"Investment Policy Statement: goals and time horizons, the retirement account you chose and why (with the tax it saves), a stated real-return assumption tested at a lower rate, a target mix with the 2008-style drop in dollars, three funds compared from prospectus fee tables, a written rebalancing rule, an adviser or product check, one big-purchase decision by total cost, a 1/5/10-year net worth plan, an AI monitoring job at the Alert rung, and what you will not do in a market drop.",
@@ -319,7 +319,7 @@ ${VIZ.flow({title:"The money autonomy ladder", sub:"Nothing on any rung moves mo
   {"t":"write","kind":"teach","q":"Write the instruction you'd give an agent for your monthly money review, including what it must not do.","look":["Gives it exported data with account numbers removed","Asks for categories, totals vs plan, new recurring charges, fees","Says it must not recommend investments or move money","You check its totals against the statement"]}
  ],
  sources:[["FTC: how to recognize and avoid phishing scams","https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"],["Business Owner Course, lesson AI1: the autonomy ladder", window.BIZ]]},
-"2.1": {title:"Paying yourself: owner pay and Profit First", mins:40, split:[5,12,25], exMins:25,
+"2.1": {title:"Paying yourself: owner pay and Profit First", mins:45, split:[6,12,25], exMins:25,
  skill:"Set an owner pay policy and split every business deposit into profit, owner pay, tax, and operating money by percentage.",
  core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> For a sole proprietor or one-owner LLC, the money you move to yourself (an <b>owner's draw</b>) is not a business expense. It doesn't lower your profit or your tax. You owe tax on the whole profit whether you leave it in the business or take it all out. That's why the tax money has to be set aside before you pay yourself.</p></div>
 <p>Most new owners pay themselves "whatever's left." The trouble: something always spends it first. Pros flip the order. They decide the owner's share up front, then run the business on the rest.</p>
@@ -334,13 +334,14 @@ ${VIZ.stack({title:"Profit First targets for real revenue under $250,000", sub:"
 <li><b>Operating expenses (30%)</b> is all the business gets to run on. If costs don't fit, that's the signal to cut costs or raise prices, not to skip your pay.</li></ul>
 <h3>Step 3: smooth it into a steady paycheck</h3>
 <p>Business income bounces; your rent doesn't. Let the owner pay account fill up, and pay yourself the <b>same amount</b> twice a month from it. Keep one month of owner pay in that account as a buffer. In a good month the buffer grows; in a slow month it carries you. Set the paycheck from your <b>lowest</b> recent month, the same baseline rule as your budget (lesson 1.3).</p>
-<p>Your Business Owner Course puts owner pay on the 13-week cash forecast as a fixed line (<a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.5</a>). This lesson decides how big that line is.</p>`,
+<p>Your Business Owner Course puts owner pay on the 13-week cash forecast as a fixed line (<a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.5</a>). This lesson decides how big that line is.</p>
+<p><b>Have it reviewed:</b> a free <b>Maine SBDC advisor</b> can check your owner pay percentages against your business cash forecast (Business course 2.5).</p>`,
  example:`<p><b>Worked example: Pine Coast Marketing with 4 clients.</b> Deposits: 4 × $800 = $3,200 a month. Passing through: the designer ($150) and software seats ($50) for each client, $800 in all.</p>
 <ul><li>Real revenue: $3,200 − $800 = <b>$2,400</b>.</li>
 <li>Profit 5% = $120. Owner pay 50% = <b>$1,200</b> (two $600 paychecks). Tax 15% = $360. Operating 30% = $720.</li>
 <li>Actual operating costs: $300 software + $100 insurance + 3% card fees ($96) = $496. That fits inside $720, with $224 to spare.</li>
 <li>Tax check: a year of this is $22,848 profit (the owner's pay isn't an expense). The Tax set-aside planner puts 2026 tax at about $3,653. The tax account collects $360 × 12 = $4,320. Covered, with room.</li></ul>
-<p>Owner pay comes to $1,200 a month, not the $1,500 the Level 1 plan hoped for. That's useful news: it says the fifth client, or a price rise, is what funds the full paycheck.</p>
+<p>The steady paycheck comes from the slow month, though. In the slowest recent month deposits were $2,400 with $600 passing through: real revenue $1,800, owner pay $900, so the paycheck is <b>$450 twice a month</b>, and the extra $300 in average months builds the buffer. (These are the Owner pay planner's sample numbers.) Average owner pay is $1,200 a month, not the $1,500 the Level 1 plan hoped for. That's useful news: it says the fifth client, or a price rise, is what funds the full paycheck.</p>
 <h3>Your turn: finish this one</h3>
 <p>Balsam Box, December. 175 pillows sold; $25.20 lands per pillow after fees, so deposits are $4,410. Materials are $9.50 a pillow.</p>
 <p>What's real revenue, the owner pay share, and the tax share? Then: January sales usually drop to 30 pillows. Should the owner raise the paycheck because of December?</p>
@@ -382,7 +383,8 @@ ${VIZ.stack({title:"Profit First targets for real revenue under $250,000", sub:"
 <h3>Disability and life insurance</h3>
 <p>Your ability to work is probably your biggest asset, and as a business owner nobody gives you sick pay. <b>Long-term disability insurance</b> pays part of your income (often 60%) if illness or injury stops you working, after a waiting period (often 90 days). Social Security disability is hard to qualify for and pays little. Get quotes once income is steady; the key terms are the waiting period, how long it pays, and whether it covers <i>your</i> occupation.</p>
 <p><b>Life insurance</b> matters only if someone depends on your income or would inherit your debts. If so, <b>term life</b> (coverage for 20 or 30 years) is the plain, cheap kind. If nobody depends on you, you may not need it yet.</p>
-<p>Business insurance (liability, errors and omissions, cyber) is in <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.8</a>.</p>`,
+<p>Business insurance (liability, errors and omissions, cyber) is in <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.8</a>.</p>
+<p><b>Have it reviewed:</b> CoverME.gov has free trained assisters who can check your plan comparison and tax credit estimate before you enroll.</p>`,
  example:`<p><b>Worked example (premiums are illustrative; use real quotes from CoverME.gov).</b> The Pine Coast owner, 30s, single, compares two plans after the premium tax credit:</p>
 <table class="t"><tr><th></th><th>Bronze</th><th>Silver</th></tr>
 <tr><td>Premium</td><td>$310 a month</td><td>$420 a month</td></tr>
@@ -493,7 +495,7 @@ ${VIZ.stack({title:"Profit First targets for real revenue under $250,000", sub:"
  ],
  sources:[["CFPB: what to know about consolidating credit card debt","https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-if-im-thinking-about-consolidating-my-credit-card-debt-en-1861/"],["CFPB: should I consolidate or refinance my student loans?","https://www.consumerfinance.gov/ask-cfpb/should-i-consolidate-refinance-student-loans-en-561/"],["Federal Reserve G.19: average card APR","https://www.federalreserve.gov/releases/G19/current/default.htm"]]},
 
-"2.5": {title:"Your tax return: from Schedule C to the 1040 and 1040-ME", mins:45, split:[4,12,30], exMins:30,
+"2.5": {title:"Your tax return: from Schedule C to the 1040 and 1040-ME", mins:45, split:[5,12,30], exMins:30,
  skill:"Trace business profit through every form to your federal and Maine tax, use the deductions that apply, and set next year's safe-harbor payments.",
  core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> Deductions lower different taxes. Business expenses on Schedule C lower <b>both</b> self-employment tax and income tax. Personal-level deductions, like health premiums on Form 7206 or a SEP-IRA contribution, lower <b>only</b> income tax. So $1,000 of real business expense saves more than $1,000 of a personal deduction.</p></div>
 <p>Your <a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.7</a> covers self-employment tax, quarterly payments, and business deductions like mileage and home office. This lesson follows the money all the way to the bottom line of your return.</p>
@@ -505,7 +507,8 @@ ${VIZ.flow({title:"How business profit becomes your tax", sub:"One-owner LLC or 
 <h3>Year two: the safe-harbor plan</h3>
 <p>Once you've filed a full year, the simplest way to avoid underpayment penalties is to pay <b>100% of last year's total tax</b> in four equal estimated payments (110% if last year's AGI was over $150,000). Maine allows the same 100%-of-last-year rule. Then any extra tax for a better year is simply due at filing, with no penalty.</p>
 <h3>Who should file it?</h3>
-<p>With a Schedule C, many owners pay an enrolled agent or CPA for their first business return and watch how it's done. Bring your Schedule C totals from your books (<a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.4</a>), every 1099 you received, health insurance forms (1095-A from CoverME.gov), and your estimated payment dates and amounts.</p>`,
+<p>With a Schedule C, many owners pay an enrolled agent or CPA for their first business return and watch how it's done. Bring your Schedule C totals from your books (<a href="${window.BIZ}" target="_blank" rel="noopener">Business Owner Course, lesson 2.4</a>), every 1099 you received, health insurance forms (1095-A from CoverME.gov), and your estimated payment dates and amounts.</p>
+<p><b>Have it reviewed:</b> this is a <b>CPA or enrolled agent review lesson</b>. Bring your return map and planner numbers to your first tax appointment (lesson 4.7).</p>`,
  example:`<p><b>Worked example: Pine Coast Marketing, 2026, profit $22,848</b> (4 clients all year, from lesson 2.1). Run through the upgraded Tax set-aside planner:</p>
 <table class="t"><tr><th>Step</th><th>No extras</th><th>With $3,000 health premiums and a $2,000 SEP</th></tr>
 <tr><td>Self-employment tax</td><td>$3,228</td><td>$3,228 (unchanged)</td></tr>
@@ -515,7 +518,7 @@ ${VIZ.flow({title:"How business profit becomes your tax", sub:"One-owner LLC or 
 <tr><td>Maine income tax</td><td>$14</td><td>$0</td></tr>
 <tr><td><b>Total</b></td><td><b>$3,653</b></td><td><b>$3,239</b></td></tr></table>
 <p>The $5,000 of personal-level deductions saved $414, all from income tax. Self-employment tax didn't move. That's the mix-up above, in numbers.</p>
-<p><b>Year-two plan:</b> if 2026's total tax is $3,653, paying $3,653 ÷ 4 = <b>$913.25</b> on April 15, June 15, September 15, 2027 and January 15, 2028 covers the federal safe harbor, whatever 2027 brings.</p>
+<p><b>Year-two plan:</b> 2026's total is $3,653: $3,639 federal (SE tax plus federal income tax) and $14 Maine. Paying $3,639 ÷ 4 = <b>$909.75</b> to the IRS on April 15, June 15, September 15, 2027 and January 15, 2028 covers the federal safe harbor, whatever 2027 brings. Maine is paid separately; with only $14 due, no Maine estimates are needed (Maine requires them at $1,000 or more).</p>
 <h3>Your turn: finish this one</h3>
 <p>Harbor Coffee Cart's owner has a $14,000 profit and no other income. Find the SE tax, AGI, and whether any federal or Maine income tax is due.</p>
 <details><summary>Check your answer</summary><p>SE tax: $14,000 × 92.35% × 15.3% = <b>$1,978</b>. Half ($989) comes off: AGI = <b>$13,011</b>. That's below the $16,100 federal standard deduction and below Maine's $21,000 ($15,700 + $5,300), so <b>no income tax</b>. Total tax is the $1,978 SE tax, about 14% of profit. Low income isn't tax-free for an owner.</p></details>`,
@@ -656,18 +659,19 @@ ${VIZ.flow({title:"How business profit becomes your tax", sub:"One-owner LLC or 
 <h3>The question that decides it: what does the deduction save you?</h3>
 <p>A traditional (pre-tax) contribution saves your <b>top tax rate</b>, not your self-employment tax. Retirement contributions never lower SE tax (lesson 2.5). And at low profits, they also shrink your QBI deduction, so the saving can be close to zero.</p>
 ${VIZ.bars({title:"Tax saved by a $3,000 traditional contribution", sub:"2026 federal + Maine, single, from the Tax set-aside planner. The rest of the $3,000 still gets taxed later.", fmt:"$", rows:[["Harbor Coffee Cart, $14,000 profit",0],["Balsam Box, $18,000 profit",50],["Pine Coast, $22,848 profit",254],["Pine Coast year 2, $48,000 profit",462],["$90,000 profit",731]]})}
-<p>The rule of thumb: <b>low tax rate now → Roth. Higher rate now → traditional</b> (SEP or Solo 401(k)). A first-year owner is usually in the low group. That's good news: the Roth is the simplest account to open.</p>
+<p>The rule of thumb: <b>low tax rate now → Roth. Higher rate now → traditional</b> (SEP or Solo 401(k)). In numbers: if a traditional contribution saves under 12%, choose the Roth; 20% or more, choose traditional; in between, either works. A first-year owner is usually in the low group. That's good news: the Roth is the simplest account to open.</p>
 <p>There's also the <b>Saver's Credit</b> (Form 8880) for single filers with income up to $40,250 in 2026. It can only cancel income tax you owe, so it doesn't help if your income tax is already $0.</p>
 <h3>Where it fits in the year</h3>
 ${VIZ.timeline({title:"Your 2026 retirement decisions", sub:"Do the math in February, when your 2026 profit is known.", items:[{w:"Dec 31, 2026", t:"Year ends", d:"Profit is final. Business books closed (Business course 3.3)."},{w:"Feb 2027", t:"Run the numbers", d:"Retirement account chooser + Tax set-aside planner."},{w:"Apr 15, 2027", t:"Deadline", d:"IRA contributions for 2026; new Solo 401(k) set up and employee part in.", hot:1},{w:"Oct 15, 2027", t:"Extended deadline", d:"SEP set up and funded, only if you filed an extension."}]})}
-<p>For a product seller or storefront with a seasonal year, this is easy to forget: contributions can come from the busy season's money in the next spring.</p>`,
+<p>For a product seller or storefront with a seasonal year, this is easy to forget: contributions can come from the busy season's money in the next spring.</p>
+<p><b>Have it reviewed:</b> a <b>CPA or enrolled agent</b> should check your account choice and the tax-saved number the first time you contribute.</p>`,
  example:`<p><b>Worked example: Pine Coast, year 2.</b> Eight clients. 2026-style profit of $48,000. The owner is 34, has the full emergency fund, and no card debt.</p>
 <ul><li>SE tax: $6,782. Half is $3,391. Net SE earnings: $48,000 − $3,391 = <b>$44,609</b>.</li>
 <li>SEP-IRA most: 20% × $44,609 = <b>$8,922</b>.</li>
 <li>Solo 401(k) most: $24,500 + $8,922 = <b>$33,422</b>. That's under $72,000 and under $44,609, so it stands.</li>
 <li>Roth IRA most: <b>$7,500</b> (income is well below $153,000).</li>
 <li>What a $6,000 traditional contribution saves: total tax goes from $10,640 to $9,716. <b>$924, or 15.4%.</b></li></ul>
-<p>Decision: the owner plans to save $500 a month, $6,000 a year. At 15.4%, the tax break is real but modest. The owner splits it: $6,000 to a <b>Roth IRA</b> this year (simple, tax-free growth), and opens a Solo 401(k) the year profit passes about $60,000, when the saving rate climbs to 22% federal plus 6.75% Maine.</p>
+<p>Decision: the owner plans to save $500 a month, $6,000 a year. At 15.4%, the tax break is real but modest. The owner puts it all in a Roth this year: $6,000 to a <b>Roth IRA</b> this year (simple, tax-free growth), and opens a Solo 401(k) the year profit passes about $60,000, when the saving rate climbs to 22% federal plus 6.75% Maine.</p>
 <h3>Your turn: finish this one</h3>
 <p>Harbor Coffee Cart's owner made $14,000 profit in 2026. The Tax set-aside planner shows SE tax of $1,978 and income tax of $0.</p>
 <p>1) What are net SE earnings? 2) What's the most for a SEP? 3) How much tax does a $2,000 traditional contribution save? 4) Which box fits?</p>
@@ -704,7 +708,7 @@ ${VIZ.bars({title:"But not every year", sub:"Single-year returns. 2022 is the re
 <p><b>Diversification</b> means owning many things so no single failure sinks you. One stock can go to zero. A fund holding 500 companies has never gone to zero. It's the one free lunch in investing: less risk without giving up expected return.</p>
 <h3>Inflation: measure in today's dollars</h3>
 <p><b>Inflation</b> is prices rising over time (the Bureau of Labor Statistics tracks it as the CPI). A long-run assumption of about 3% a year is common. Subtract it to get the <b>real return</b>: stocks about 10% − 3% = 7% real. Plan in real returns, and every future dollar the tool shows is a today's dollar.</p>
-<p><b>Your assumption rule for this course:</b> 7% real for stocks, 1.5% real for bonds, 0% real for cash. They're estimates from the past, not promises. Test a lower number too.</p>`,
+<p><b>Your assumption rule for this course:</b> 7% real for stocks, 1.5% real for bonds, about 0.4% real for cash. They're estimates from the past, not promises. Test a lower number too.</p>`,
  example:`<p><b>Worked example: $300 a month for 30 years.</b> The Pine Coast owner can invest $300 a month for retirement. Same deposits, three different homes, all in today's dollars:</p>
 <ul><li>Total deposited: $300 × 360 months = <b>$108,000</b>.</li>
 <li>Cash at 0.4% real: about <b>$114,727</b>. Barely more than went in.</li>
@@ -716,7 +720,7 @@ ${VIZ.bars({title:"$300 a month for 30 years, in today's dollars", fmt:"$", rows
 <p>Harbor Coffee Cart's owner is saving for a second cart in 3 years and for retirement in 30. They have $12,000 set aside for the cart.</p>
 <p>1) Where should the cart money go, and why? 2) A stock fund that falls 37% would leave how much of the $12,000? 3) For the retirement money, which assumption fits?</p>
 <details><summary>Check your answer</summary><p>1) <b>Cash or short-term bonds</b>: 3 years is too short to wait out a drop. 2) $12,000 × (1 − 0.37) = <b>$7,560</b>. That's a cart that doesn't get bought. 3) <b>7% real for stocks</b>, with a lower test number, because 30 years can ride out drops.</p></details>`,
- exercise:{prompt:"Use the Compound growth tool to test your own plan. Use your real monthly amount and goal, or a careful estimate.<br>\n<i>Goal: ___. Years until I need it: ___. Monthly amount: $___. Where it goes (stocks, bonds, cash): ___. Assumed real return: ___% because ___. Result in today's dollars: $___. At a lower test return of ___%: $___. In a 37% drop near the end I'd see about $___ vanish on paper, and I would: ___.</i><br>\n<b>A strong answer has:</b> a time horizon that matches the choice (cash under 5 years), a real return no higher than 7% for stocks, a second, lower test, the drop in dollars, and a specific action for that year (keep buying, don't sell).", tool:"compound"},
+ exercise:{prompt:"Use the Compound growth tool to test your own plan. Use your real monthly amount and goal, or a careful estimate. Enter a real return and set inflation to 0, then read the Value after row as today's dollars.<br>\n<i>Goal: ___. Years until I need it: ___. Monthly amount: $___. Where it goes (stocks, bonds, cash): ___. Assumed real return: ___% because ___. Result in today's dollars (the Value after row): $___. At a lower test return of ___%: $___. In a 37% drop near the end I'd see about $___ vanish on paper, and I would: ___.</i><br>\n<b>A strong answer has:</b> a time horizon that matches the choice (cash under 5 years), a real return no higher than 7% for stocks, a second, lower test, the drop in dollars, and a specific action for that year (keep buying, don't sell).", tool:"compound"},
  quiz:[
   {q:"From 1928 to 2025, about how often did the S&P 500 lose money in a year?", o:["Never","About 1 year in 4","Every other year","Once a decade"], a:1, why:"26 of 98 years, about 1 in 4."},
   {q:"Stocks return 10% and inflation is 3%. The real return is about:", o:["13%","10%","7%","3%"], a:2, why:"Real return = return − inflation."},
@@ -883,7 +887,7 @@ ${VIZ.waterfall({title:"A $34,000 new car, kept 6 years in Maine", sub:"Worked e
 <p>B costs <b>$88 a month less</b> all in, even with a higher rate and more repairs. The 9.5% used-car rate is an example; get a real quote.</p>
 <p>Now the rule check. Take-home is $3,400, so 15% is $510. A is 20% and B is 18%: <b>both are over</b>. The owner shops for a $15,000 to $18,000 car instead, and logs business miles, since client visits are deductible (Business course 2.7).</p>
 <h3>Your turn: finish this one</h3>
-<p>Harbor Coffee Cart's owner compares a 5-year-old $16,000 used truck (MSRP $27,000) with a new $28,000 one. Kept 5 years. The tool gives these: new truck total <b>$39,170</b>; used truck total <b>$31,351</b>.</p>
+<p>Harbor Coffee Cart's owner compares a 5-year-old $16,000 used truck (MSRP $27,000) with a new $28,000 one. Kept 5 years, $2,000 down on each. New: 7.17% for 72 months, MSRP $28,000, $220 a month to run, worth $12,000 at the end. Used (age 5 at purchase): 9.5% for 48 months, $280 a month to run, worth $6,000 at the end. The Big purchase cost tool gives these: new truck total <b>$39,170</b>; used truck total <b>$31,351</b>.</p>
 <p>1) What's each per month? 2) What's the used truck's excise for its first year with this owner (age 5)? 3) Which should they choose if their take-home is $3,200 a month?</p>
 <details><summary>Check your answer</summary><p>1) $39,170 ÷ 60 = <b>$653</b>; $31,351 ÷ 60 = <b>$523</b>. 2) $27,000 × 0.65% = <b>$175.50</b>. 3) 15% of $3,200 is $480. Both are over, the new one by a lot. The used truck is closer; a cheaper truck or a bigger down payment would bring it inside the rule.</p></details>`,
  exercise:{prompt:"Run one real or planned big purchase through the Big purchase cost tool: two options side by side.<br>\n<i>What I'm buying and why: ___. Option A: ___ (price $___, rate ___% from ___, term ___). Option B: ___. Years kept: ___. Total cost: A $___, B $___. Per month: A $___, B $___. Share of take-home: ___%. Emergency fund after the down payment: $___. My choice: ___ because ___.</i><br>\n<b>A strong answer has:</b> a real rate quote with where it came from, Maine sales and excise tax included, running costs and resale value, per-month cost compared to take-home, and an emergency fund still whole.", tool:"buy"},
@@ -994,7 +998,7 @@ any other changes or products. 5) End with: "Check with your rule."</pre>
 ${VIZ.flow({title:"Sole proprietor (default one-owner LLC)", sub:"All profit gets SE tax.", steps:[{tag:"1", t:"Profit", d:"Schedule C."},{tag:"2", t:"SE tax", d:"15.3% on 92.35% of profit (lesson 2.5)."},{tag:"3", t:"Income tax", d:"On profit minus half the SE tax, minus QBI."}]})}
 ${VIZ.flow({title:"S corporation", sub:"Only the salary gets payroll tax.", steps:[{tag:"1", t:"Salary (W-2)", d:"A reasonable wage for your work. 15.3% payroll tax, split between you and the company."},{tag:"2", t:"Rest of profit", d:"Passes to you on a K-1. No payroll or SE tax."},{tag:"3", t:"Income tax", d:"On salary + K-1 profit. QBI applies to the K-1 part only."}]})}
 <h3>What "reasonable salary" means</h3>
-<p>The IRS says pay for your personal services must be wages. It looks at your training, duties, hours, and what comparable businesses pay for the same work. A salary of $0 or a token amount invites an audit and back taxes. Use real wage data for your role and region, and keep a one-page memo of how you chose the number.</p>
+<p>The IRS says pay for your personal services must be wages. It looks at your training, duties, hours, and what comparable businesses pay for the same work. A salary of $0 or a token amount invites an audit and back taxes. Use real wage data for your role and region, such as the Bureau of Labor Statistics wage estimates for Maine (Occupational Employment and Wage Statistics, at bls.gov/oes), and keep a one-page memo of how you chose the number.</p>
 <h3>The costs people leave out</h3>
 <ul><li>Payroll service and quarterly payroll filings (federal 941, Maine 941ME): estimate about $600 a year.</li>
 <li>Business return: Form 1120-S and Maine 1120S-ME, due March 15. A CPA might charge about $1,500 more than for Schedule C. Both are estimates; get quotes.</li>
@@ -1011,7 +1015,7 @@ ${VIZ.flow({title:"S corporation", sub:"Only the salary gets payroll tax.", step
 <tr><td>Federal income tax</td><td>$6,599</td><td>$8,106</td></tr>
 <tr><td>Maine income tax</td><td>$3,968</td><td>$3,974</td></tr>
 <tr><td><b>Total</b></td><td><b>$23,284</b></td><td><b>$22,177</b></td></tr></table>
-<p>The S corp saves <b>$1,107</b> a year. Federal income tax goes <i>up</i> because the sole proprietor's deduction for half of SE tax disappears. And the Solo 401(k) room drops from $41,228 to $37,000.</p>
+<p>The S corp saves <b>$1,107</b> a year. Federal income tax goes <i>up</i> because the sole proprietor's deduction for half of SE tax disappears. And the Solo 401(k) room drops from $41,228 to $37,000. (At lower profits the two can be close; the tool shows both.)</p>
 <p>Decision: $1,107 isn't worth the extra paperwork and risk yet. The owner sets a trigger: re-run the numbers when profit passes $110,000, or by February each year, before the March 15 deadline.</p>
 ${VIZ.bars({title:"S corp savings by profit level", sub:"After $2,100 of extra costs and unemployment taxes. Salary set at about 50% to 67% of profit.", fmt:"$", rows:[["$45,000 profit, $30,000 salary",-772],["$60,000 profit, $40,000 salary",-456],["$90,000 profit, $50,000 salary",1107],["$120,000 profit, $60,000 salary",3040]]})}
 <h3>Your turn: finish this one</h3>
@@ -1075,7 +1079,7 @@ ${VIZ.flow({title:"Where each new savings dollar goes", sub:"After the emergency
  ],
  sources:[["IRS Publication 969: Health Savings Accounts","https://www.irs.gov/publications/p969"],["IRS Publication 590-A: Contributions to IRAs (conversions)","https://www.irs.gov/publications/p590a"],["IRS: 401(k) and IRA limits for 2026","https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"]]},
 
-"4.3": {title:"Borrowing when you're self-employed", mins:45, split:[4,12,30], exMins:30,
+"4.3": {title:"Borrowing when you're self-employed", mins:45, split:[5,12,30], exMins:30,
  skill:"Build a loan-ready file, estimate what a lender will count as your income, and understand what a personal guarantee puts at risk.",
  core:`<div class="card lime"><p><b>Clear up a common mix-up first.</b> A lender doesn't count your revenue, or even what you feel you earn. It counts the <b>net profit on your tax returns</b>, usually averaged over two years. Every deduction that lowers your tax also lowers the income a lender sees.</p></div>
 <h3>What a mortgage lender wants from an owner</h3>
@@ -1087,7 +1091,8 @@ ${VIZ.flow({title:"Where each new savings dollar goes", sub:"After the emergency
 ${VIZ.timeline({title:"Getting loan-ready", sub:"The returns that count are already filed by the time you apply.", items:[{w:"24 months out", t:"Clean books", d:"Business course 2.4. Separate accounts, every deduction real and documented."},{w:"12 months out", t:"Check the trend", d:"Will this year's return be equal or higher? Hold off on optional big deductions."},{w:"6 months out", t:"Credit and cash", d:"Utilization under 10%, no new accounts (lesson 2.3). Down payment in savings."},{w:"Apply", t:"Loan file", d:"Two returns, year-to-date profit and loss, statements, a letter explaining any dip."}]})}
 <h3>Personal guarantees</h3>
 <p>Business loans aren't really separate from you. For SBA loans, owners of 20% or more generally must sign a <b>personal guarantee</b>. That means if the business can't pay, the lender can come after your personal savings and property. The LLC doesn't protect you from a debt you guaranteed. Your Business Owner Course covers choosing business financing (Business course 4.3); here, count any guarantee as a possible personal debt in your net worth plan.</p>
-<p>This works the same for a service, a product seller, or a storefront. A storefront with equipment loans and a lease often has <b>more</b> guarantees, so list them all.</p>`,
+<p>This works the same for a service, a product seller, or a storefront. A storefront with equipment loans and a lease often has <b>more</b> guarantees, so list them all.</p>
+<p><b>Have it reviewed:</b> a free <b>Maine SBDC advisor</b> can review your loan file before you apply, and a CPA can confirm which add-backs your returns support.</p>`,
  example:`<p><b>Worked example: the Pine Coast owner applies for a mortgage in year 3.</b> Schedule C profit: year 1 $22,848, year 2 $48,000. Car payment $482.62. Taxes and insurance on the house about $350 a month. Rate 7.21% for 30 years (Freddie Mac, December 2026).</p>
 <ul><li>Qualifying income: ($22,848 + $48,000) ÷ 24 = <b>$2,952 a month</b>.</li>
 <li>At 45% debt-to-income: $2,952 × 0.45 = $1,328 for all debts.</li>
@@ -1130,7 +1135,7 @@ ${VIZ.timeline({title:"Getting loan-ready", sub:"The returns that count are alre
 <h3>Digital access</h3>
 <p>List where your password manager's emergency access is set up, and who has it. Never write passwords in the will: wills become public in probate.</p>
 <p>This is a lesson to finish with a <b>Maine attorney</b>, especially with children, a blended family, real estate, or a business with value.</p>`,
- example:`<p><b>Worked example: the Pine Coast owner's estate checklist.</b> Age 36, just married, one child on the way, an LLC, a Roth IRA, a SEP-IRA, an HSA, and a $250,000 term life policy.</p>
+ example:`<p><b>Worked example: the Pine Coast owner's estate checklist.</b> Age 35, married, one child age 1, an LLC, a Roth IRA, a SEP-IRA, an HSA, and a $250,000 term life policy.</p>
 <ul><li>Beneficiary forms: Roth IRA and SEP named their brother 4 years ago. <b>Updated</b> to spouse first, a trust for the child second.</li>
 <li>Will: none. Booked a Maine attorney: will naming spouse as personal representative and a guardian, about $500 to $1,500 (an estimate; get quotes).</li>
 <li>Financial power of attorney: spouse, with a sibling as backup.</li>
@@ -1204,7 +1209,7 @@ ${VIZ.bars({title:"Years to financial independence, starting from $0", sub:"5% r
 <p>For business owners, FI can mean "work-optional": the business becomes a choice. A service owner can cut clients, a product seller can go seasonal, a storefront owner can sell (Business course 4.7).</p>`,
  example:`<p><b>Worked example: the Pine Coast owner at 35.</b> Spends $42,000 a year, saves $14,000 a year, has $20,000 invested. Social Security estimate at 67: $18,000 a year (an example; get your own). 5% real return.</p>
 <ul><li>FI number with no Social Security: $42,000 × 25 = <b>$1,050,000</b>. Reached in about <b>31 years</b> (age 66).</li>
-<li>After 67, Social Security covers $18,000: ($42,000 − $18,000) × 25 = <b>$600,000</b>. But if they stop work earlier, the years before 67 need full spending. Stopping at 58 adds about 9 × $18,000 = $162,000: target <b>$762,000</b>, reached in about <b>26 years</b> (age 61).</li></ul>
+<li>After 67, Social Security covers $18,000: ($42,000 − $18,000) × 25 = <b>$600,000</b>. But if they stop work earlier, the years before 67 need full spending. Stopping at 58 adds about 9 × $18,000 = $162,000: target <b>$762,000</b>, reached in about <b>26 years</b> (age 61). In the tool: Social Security $18,000 and 9 bridge years.</li></ul>
 ${VIZ.bars({title:"Sequence test: $600,000, withdrawing $24,000 a year", sub:"5% real in normal years. Bad years: −30% then −10%.", fmt:"n", rows:[["No bad years: lasts 60+ years",60],["Bad years in year 11 and 12: lasts 45 years",45],["Bad years first: lasts 27 years",27]]})}
 <p>Same average, very different result. The owner plans a 2-year cash buffer and will cut spending 10% after any down year.</p>
 <h3>Your turn: finish this one</h3>
