@@ -1271,19 +1271,305 @@ ${VIZ.flow({title:"The autonomy ladder", sub:"Risk and trust rise left to right.
   {"t":"spot","q":"Which part of this AI setup breaks a guardrail?","steps":["AI suggests categories; I approve them weekly","AI drafts invoice reminders; I click send","AI pays recurring software bills when they arrive","AI drafts SOPs from my voice memos; a friend tests them"],"a":2,"why":"No AI moves money on its own."},
   {"t":"write","kind":"explain","q":"Why check owner's draws and sales tax lines every month even when AI sorting is 95% accurate?","starter":"Because ...","look":["Those mistakes change profit, taxes, or what you owe the state","A few big errors matter more than many small ones","95% accuracy can still hide a costly error","Fix with a rule and keep checking"]}
  ],
- sources:[["Intuit QuickBooks 2026 AI Impact Report","https://www.intuit.com/blog/global-stories/ai-impact-report/"],["IRS Publication 583: recordkeeping","https://irs.gov/publications/p583"],["FTC: protecting personal information, a guide for business","https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business-0"]]}
+ sources:[["Intuit QuickBooks 2026 AI Impact Report","https://www.intuit.com/blog/global-stories/ai-impact-report/"],["IRS Publication 583: recordkeeping","https://irs.gov/publications/p583"],["FTC: protecting personal information, a guide for business","https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business-0"]]},
+"4.1": {title:"Strategy and moats", mins:50, split:[4,8,40], exMins:40,
+ skill:"Name what protects your business from competitors, test it against real cases, and decide where to focus for the next three years.",
+ core:`<p><b>Strategy</b> is choosing where you'll compete and how you'll win, and just as much, what you won't do. A <b>moat</b> is anything that makes it hard for a competitor to take your customers even if they copy your offer.</p>
+<h3>Five forces that squeeze profit</h3>
+<p>Michael Porter's model asks who can take profit from you: <b>competitors</b> already in the market, <b>new entrants</b>, <b>substitutes</b> (a different way to get the same job done), <b>buyers</b> who can push prices down, and <b>suppliers</b> who can push costs up. A strong position is one where these five are weak.</p>
+<h3>Moats a small business can really build</h3>
+<div class="scroll"><table class="t"><tr><th>Moat</th><th>Example</th></tr>
+<tr><td>Reputation in a niche</td><td>"The marketing firm for Maine contractors," with 60 five-star reviews</td></tr>
+<tr><td>Switching costs</td><td>Your system holds a client's call history, review links, and templates</td></tr>
+<tr><td>Location</td><td>The only coffee at the beach parking lot, with a permit others can't get</td></tr>
+<tr><td>Cost advantage</td><td>AI and SOPs let you serve a client in 4 hours, not 10</td></tr>
+<tr><td>Relationships and referrals</td><td>Partners who send you work every month</td></tr>
+<tr><td>Brand and trust</td><td>A guarantee customers believe</td></tr></table></div>
+<p><b>Moats wear out.</b> When the market changes, an advantage can turn into a cost. Check yours every year.</p>`,
+ example:`<p><b>Two real cases.</b></p>
+<p><b>L.L.Bean (Freeport, Maine).</b> For about a century, its 100% satisfaction guarantee let customers return anything, any time. The trust it built was a moat: shoppers paid more because they took no risk. In February 2018 the company limited returns to one year with a receipt, saying some people were using the guarantee "well beyond its original intent," such as returning worn-out items or things bought at yard sales. <b>Lesson:</b> a generous promise is a moat until it's abused. Write limits into it from the start.</p>
+<p><b>Blockbuster.</b> In 2000, Netflix's founders offered to sell their company to Blockbuster for $50 million and were turned down. Blockbuster's moat was thousands of stores near customers. As renting moved to mail and then streaming, those stores became a cost that a rival didn't carry. Blockbuster filed for bankruptcy in 2010. Its later CEO has argued the end came more from debt and timing than one bad meeting. <b>Lesson:</b> ask every year, "What would make my advantage useless?"</p>
+<h3>Applied to the practice businesses</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Moat to build</th><th>What could make it useless</th></tr>
+<tr><td>Pine Coast Marketing</td><td>Contractor niche, reviews, switching costs from the system it runs</td><td>Software that does it all for $50 a month</td></tr>
+<tr><td>Balsam Box</td><td>Maine-made brand, gift buyers' email list</td><td>A cheaper copy on a big marketplace</td></tr>
+<tr><td>Harbor Coffee Cart</td><td>Best location, regulars</td><td>Losing the permit; a café opening next door</td></tr></table></div>
+<h3>Your turn: finish this one</h3>
+<p>Score Harbor Coffee Cart on the five forces (high pressure, medium, or low): Competitors: medium (one café 10 minutes away). New entrants: ___. Substitutes: ___. Buyers: low (each buys one drink at a time). Suppliers: ___.</p>
+<details><summary>Check your answer</summary><p>New entrants: <b>medium to high</b>, since another cart can start for about $10,000, unless the permit for the spot is limited. Substitutes: <b>medium</b>, since people can bring coffee from home or buy at a gas station. Suppliers: <b>low</b>, since beans and milk have many sellers. The strongest lever is protecting the spot, for example a multi-year permit or a deal with the parking lot owner.</p></details>`,
+ exercise:{prompt:"Write a one-page strategy memo for your practice business. Estimates are fine.<br>\n<i>Where we compete (who, where, what): ___. What we won't do: ___. Five forces, each scored with one reason: ___. Our moat today and the moat we'll build in 3 years: ___. What could make it useless, and the early sign we'd watch: ___. Comparison to L.L.Bean or Blockbuster, or another real case you research: ___. Three priorities for the next year: ___.</i><br>\n<b>A strong answer has:</b> a narrow, specific choice of customer; at least one thing you'll say no to; all five forces scored with reasons; a moat that's real for a small business; a named threat with an early warning sign; and a lesson drawn from a real case."},
+ quiz:[
+  {q:"Which is a moat?", o:["A nice logo","Clients whose call history and templates live in your system","Working hard","Low prices anyone can match"], a:1, why:"Switching costs make leaving costly even if a rival copies you."},
+  {q:"In Porter's model, a substitute is:", o:["A competitor with the same product","A different way to get the same job done","A supplier","A new employee"], a:1, why:"For a coffee cart, home-brewed coffee is a substitute."},
+  {q:"What does the L.L.Bean case teach about guarantees?", o:["Never offer one","A generous promise builds trust but needs limits written in","Guarantees are illegal","Customers never abuse them"], a:1, why:"It built a moat for decades, then needed limits."}
+ ],
+ practice:[
+  {"t":"spot","q":"Which part of this strategy is weakest?","steps":["We serve owner-run contractors within 45 minutes of Portland","We won't take restaurants or national chains","Our moat: we work harder than anyone","Our threat: all-in-one software at $50 a month"],"a":2,"why":"Effort isn't a moat; anyone can claim it. Name switching costs, niche reputation, or a cost advantage."},
+  {"t":"order","q":"Put these strategy steps in order.","items":["Choose who you serve and what you won't do","Score the five forces","Name your moat and what could make it useless","Set three priorities for the year","Review it all again in 12 months"],"why":"Choice first, then pressure, then protection, then action."},
+  {"t":"write","kind":"case","q":"A big online platform starts selling balsam pillows at $18. What would Balsam Box do?","starter":"I would ...","look":["Doesn't race to the bottom on price","Leans on a moat: Maine-made brand, story, gift buyers' list, custom orders","Moves toward buyers who value what the platform can't offer","Checks the numbers: contribution at any new price"]}
+ ],
+ sources:[["Harvard Business Review: The five competitive forces that shape strategy (Porter, 2008)","https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy"],["NPR: L.L. Bean scraps legendary lifetime return policy (2018)","https://www.npr.org/sections/thetwo-way/2018/02/09/584493046/l-l-bean-scraps-legendary-lifetime-return-policy"],["CNBC: how Netflix almost lost the movie rental wars to Blockbuster (2020)","https://www.cnbc.com/2020/09/22/how-netflix-almost-lost-the-movie-rental-wars-to-blockbuster.html"],["Fortune: former Blockbuster CEO says Netflix did not kill Blockbuster (2024)","https://fortune.com/2024/03/08/netflix-did-not-kill-blockbuster-former-ceo-james-keyes"]]},
+"4.2": {title:"Leading a team", mins:50, split:[4,8,40], exMins:40,
+ skill:"Set clear goals, hand off work with the right amount of control, and run a short weekly meeting built on your dashboard.",
+ core:`<p>Gallup found that only <b>31%</b> of US employees were engaged at work in 2025, and that managers account for at least <b>70%</b> of the difference in engagement between teams. In a small business, you are the manager, so how you lead is the biggest factor in how well your team works.</p>
+<h3>Four habits</h3>
+<ol><li><b>Clear goals:</b> each person knows the 1 to 3 numbers they own and what good looks like.</li>
+<li><b>Delegation with the right control:</b> match the level to the person's skill and the task's risk.</li>
+<li><b>A weekly team meeting:</b> 30 minutes, same day and time, run from the dashboard (lesson 3.3).</li>
+<li><b>Monthly one-on-ones:</b> 20 minutes per person about how they're doing, what's in their way, and what they want to learn.</li></ol>
+<h3>Five levels of delegation</h3>
+${VIZ.flow({title:"How much to hand off", sub:"Move up a level as trust and skill grow. Same idea as the AI autonomy ladder.", steps:[{tag:"1", t:"Do as I say", d:"Follow the SOP exactly"},{tag:"2", t:"Look into it", d:"Research and report back"},{tag:"3", t:"Recommend", d:"Suggest; I decide"},{tag:"4", t:"Decide and tell me", d:"Act, then report"},{tag:"5", t:"Own it", d:"Full authority within limits", k:"stop"}]})}
+<h3>The weekly meeting agenda</h3>
+<ol><li>Good news, one each (2 minutes).</li><li>Dashboard numbers: on or off target (5 minutes).</li><li>Last week's commitments: done or not (5 minutes).</li><li>The biggest problem, solved together (15 minutes).</li><li>New commitments, each with a name and date (3 minutes).</li></ol>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart with three part-time baristas.</b> Goals: Maya owns the morning rush (drinks per hour, target 45); Jon owns opening and closing checks (SOP checklist 100% done); Ana owns the punch-card program (repeat rate, target 45%). Delegation: Maya at level 4 for scheduling swaps, Jon at level 1 for food safety steps (high risk), Ana at level 3 for new promotions.</p>
+<p>Monday 2:00 to 2:30 pm meeting, week 6: drinks per hour 38 (off target). Problem solved together: the milk steaming station is across from the register, causing a bottleneck. Commitment: Maya moves the station and times the rush next Saturday.</p>
+<h3>Your turn: finish this one</h3>
+<p>Pine Coast Marketing has an assistant (reports) and a contractor (ad setup). For each task, choose a delegation level and say why: (a) sending monthly reports using the SOP; (b) choosing which client gets a discount; (c) picking ad keywords for a new client.</p>
+<details><summary>Check your answer</summary><p>(a) <b>Level 4</b> once the SOP has been tested: low risk, clear checks. (b) <b>Level 3 at most</b>: pricing affects contribution, so you decide. (c) <b>Level 3</b> at first (recommend, you approve), moving to 4 after a few clients go well.</p></details>`,
+ exercise:{prompt:"Plan how you'll lead your practice business's first team, even if it's one person plus contractors. Estimates are fine.<br>\n<i>For each person or role: the 1 to 3 numbers they own, targets, delegation level for their main tasks and why: ___. Weekly meeting day, time, and agenda: ___. One-on-one schedule and three questions I'll ask: ___. How I'll know a person is ready for the next delegation level: ___.</i><br>\n<b>A strong answer has:</b> numbers tied to your dashboard, delegation levels matched to risk, a 30-minute meeting with a fixed agenda, and a clear test for moving someone up.<br>\n<b>Real-world step:</b> run 4 weekly meetings (with a contractor or partner counts) and keep the commitments list."},
+ quiz:[
+  {q:"Gallup says managers account for at least what share of differences in team engagement?", o:["10%","30%","70%","100%"], a:2, why:"At least 70%."},
+  {q:"A new hire handling food safety should start at which delegation level?", o:["1: follow the SOP exactly","3: recommend","5: own it","No level"], a:0, why:"High risk and new: follow the procedure."},
+  {q:"The main purpose of the weekly meeting is to:", o:["Share news only","Check numbers, solve the biggest problem, and set commitments","Fill time","Grade people"], a:1, why:"Short, numbers-first, ends with names and dates."}
+ ],
+ practice:[
+  {"t":"order","q":"Put the weekly meeting agenda in order.","items":["Good news","Dashboard numbers","Last week's commitments","Biggest problem, solved together","New commitments with names and dates"],"why":"Warm up, check facts, follow up, solve, commit."},
+  {"t":"spot","q":"Which leadership habit is the problem?","steps":["Each barista owns one number with a target","Monthly 20-minute one-on-ones","Owner makes every decision, even schedule swaps, to keep control","Weekly 30-minute meeting from the dashboard"],"a":2,"why":"Keeping every low-risk decision makes you the bottleneck and teaches people not to think. Delegate schedule swaps at level 4."},
+  {"t":"write","kind":"scenario","q":"A team member misses the same commitment two weeks in a row. What do you do?","starter":"I would ...","look":["Talk privately, not in the meeting","Ask what's in the way (time, skill, unclear task)","Agree on a fix and a new date","Adjust the delegation level or support if needed"]}
+ ],
+ sources:[["Gallup: US employee engagement indicator","https://www.gallup.com/394373/indicator-employee-engagement.aspx"],["SBA: manage your business","https://www.sba.gov/business-guide/manage-your-business"]]},
+"4.3": {title:"Financing growth", mins:55, split:[3,10,40], exMins:40,
+ skill:"Compare at least three ways to fund growth by their total cost and risk, and explain what you give up with each.",
+ core:`<p>Growth usually needs cash before it brings cash back: a hire, equipment, inventory, a second location. The question isn't just "can I get the money?" but "what does each dollar really cost, and what do I give up?"</p>
+<div class="scroll"><table class="t"><tr><th>Option</th><th>Typical terms (2026)</th><th>Cost</th><th>What you give up</th></tr>
+<tr><td>Profits you've kept (retained earnings)</td><td>Grows as you save</td><td>Slower growth</td><td>Time</td></tr>
+<tr><td>Business line of credit</td><td>Borrow and repay as needed</td><td>Interest only on what you use</td><td>Often a personal guarantee</td></tr>
+<tr><td>SBA microloan</td><td>Up to $50,000, up to 7 years</td><td>About 8% to 13%</td><td>Monthly payments</td></tr>
+<tr><td>SBA 7(a) loan</td><td>Up to $5 million; up to 10 years for equipment and working capital, 25 for real estate</td><td>Capped at prime + 3% to 6.5%, depending on size</td><td>Personal guarantee, collateral, fees</td></tr>
+<tr><td>Equipment loan</td><td>Secured by the equipment</td><td>Interest</td><td>The equipment, if you default</td></tr>
+<tr><td>Equity (selling ownership)</td><td>Investor buys a share</td><td>A share of every future profit and sale price</td><td>Ownership and some control</td></tr></table></div>
+<h3>Cap table</h3>
+<p>A <b>cap table</b> lists who owns what share of the business. If you sell 20% for $40,000, the business is being valued at $200,000, and from then on 20% of every profit distribution and sale price goes to the investor.</p>
+<p><b>Rules:</b> borrow only for things that produce cash; match the loan's length to the asset's life; keep a cushion so a slow month doesn't make you miss a payment; and use the Loan calculator for the total cost, not just the monthly payment.</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing needs $40,000</b> to hire an assistant and fund 6 months of slower growth. Profit is about $80,000 a year.</p>
+<div class="scroll"><table class="t"><tr><th>Option</th><th>Math</th><th>Total cost</th></tr>
+<tr><td>SBA 7(a), 10.5%, 7 years</td><td>Loan calculator: $674.43 a month × 84 = $56,651.86</td><td><b>$16,651.86</b> interest</td></tr>
+<tr><td>Sell 20% for $40,000</td><td>20% of $80,000 profit = $16,000 a year, every year</td><td><b>$112,000</b> over 7 years, plus 20% of any sale</td></tr>
+<tr><td>Save it: $5,000 a month</td><td>8 months of profit set aside</td><td><b>$0</b>, but the hire waits 8 months</td></tr></table></div>
+<p>Decision: start saving now and take a smaller SBA microloan for the gap, because equity is the most expensive option by far for a profitable small business. Equity makes sense when you need partners' skills, not just their money.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart wants a second espresso machine for $6,000 to serve the morning rush faster. Options: an equipment loan at 9% for 3 years, or a credit card at 24% paid off over 12 months.</p>
+<ol><li>Equipment loan payment (use the Loan calculator): about $190.80 a month; total interest about $868.74</li><li>Credit card payment over 12 months: about $567.36 a month; total interest: ___</li><li>Which fits better and why? ___</li></ol>
+<details><summary>Check your answer</summary><p>Card: $567.36 × 12 = $6,808.29, so about <b>$808.29</b> interest. The totals are close, but the card's $567 a month is a heavy fixed cost, about 160 extra drinks a month just for the payment. The <b>equipment loan</b> matches the machine's multi-year life and keeps monthly cash safe.</p></details>`,
+ exercise:{prompt:"Write the financing case for your practice business's next growth step. Use the Loan calculator. Estimates are fine.<br>\n<i>What the money is for, and how it produces cash: ___. Amount: $___. Three options, each with terms, monthly payment, total cost over the life, and what I give up: ___. Effect on break-even and on my cash floor: ___. My choice and why: ___.</i><br>\n<b>A strong answer has:</b> at least 3 options with total cost (not just payments), equity costed as a share of future profit, loan length matched to the asset's life, the new payment added to fixed costs, and a choice that follows from the numbers.", tool:"loan"},
+ quiz:[
+  {q:"You sell 25% of your business for $50,000. What value does that imply for the whole business?", o:["$50,000","$125,000","$200,000","$250,000"], a:2, why:"$50,000 ÷ 25% = $200,000."},
+  {q:"Best match for a 2-month cash gap before a big seasonal payment:", o:["A 10-year loan","A line of credit repaid when the payment arrives","Selling ownership","Nothing"], a:1, why:"Short need, short money."},
+  {q:"The SBA 7(a) program's maximum loan is:", o:["$50,000","$500,000","$5 million","No limit"], a:2, why:"$5 million for a 7(a) loan."}
+ ],
+ practice:[
+  {"t":"num","q":"A $20,000 loan has a $425 monthly payment for 60 months. Total interest?","a":5500,"unit":"$","why":"$425 × 60 = $25,500. Minus $20,000 = $5,500."},
+  {"t":"num","q":"An investor owns 15% of a business that makes $60,000 profit a year, all paid out. What does the investor get each year?","a":9000,"unit":"$","why":"15% × $60,000 = $9,000."},
+  {"t":"spot","q":"Which financing choice is the mistake?","steps":["Line of credit for a 6-week inventory gap","SBA 7(a) loan over 10 years for equipment that lasts 10 years","A 5-year loan to cover one month of payroll","Saving profits for a hire next spring"],"a":2,"why":"A one-month gap needs short money (a line of credit), not 5 years of payments."},
+  {"t":"write","kind":"explain","q":"Why is selling equity usually the most expensive way for a profitable small business to raise money?","starter":"Because ...","look":["The investor shares every future profit, with no end date","They also share the sale price","A loan's cost ends when it's repaid","Gives a number example"]}
+ ],
+ sources:[["SBA: 7(a) loans","https://www.sba.gov/funding-programs/loans/7a-loans"],["SBA: microloans","https://www.sba.gov/loans/microloans/"],["SBA: combined 7(a) and 504 limit raised to $10 million (July 2026)","https://legacy.sba.gov/article/2026/07/07/small-businesses-now-eligible-10-million-sba-financing"],["SBA: fund your business","https://www.sba.gov/business-guide/plan-your-business/fund-your-business"]]},
+"4.4": {title:"Scaling operations", mins:50, split:[4,10,35], exMins:35,
+ skill:"Find the step that limits how much your business can serve, and plan what has to change at twice and five times today's volume.",
+ core:`<p>Every business has a <b>bottleneck</b>: the one step with the least capacity. The whole business can only go as fast as that step. Adding capacity anywhere else is wasted money. This idea comes from Eliyahu Goldratt's theory of constraints.</p>
+<h3>How to find and fix it</h3>
+<ol><li><b>Map the steps</b> a customer's order goes through.</li>
+<li><b>Measure capacity</b> of each: units per hour, clients per month, orders per day.</li>
+<li><b>Find the lowest one.</b> That's the bottleneck.</li>
+<li><b>Get the most from it</b> before spending: never let it sit idle, move other work off it, use an SOP.</li>
+<li><b>Add capacity</b> there: a person, a machine, AI, or a partner.</li>
+<li><b>Look again.</b> The bottleneck moves to the next-lowest step.</li></ol>
+<h3>Plan at 2x and 5x</h3>
+<p>At <b>2x</b>, the fix is usually more of what you have: another person, a second machine. At <b>5x</b>, the business often has to change shape: a second location, a manager, a new system, or saying no to some customers. Plan both before you need them.</p>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart's morning rush.</b></p>
+${VIZ.bars({title:"Drinks per hour each step can handle", sub:"The rush brings 50 customers an hour. The lowest bar limits the whole cart.", fmt:"n", rows:[["Taking orders and payment",70],["Espresso machine (2 groups)",60],["One barista making drinks",40,"bottleneck"]]})}
+<ul><li><b>Today:</b> the barista (40 an hour) is the bottleneck. 10 customers an hour walk away, about 20 lost drinks each morning, or $71 of contribution.</li>
+<li><b>Fix:</b> a second barista at peak hours: drink-making rises to 80 an hour. Now the machine (60) is the bottleneck, which still covers today's 50.</li>
+<li><b>At 2x (100 an hour):</b> the machine and the register both limit. Add a second machine and a mobile-order screen.</li>
+<li><b>At 5x:</b> one cart can't do it. Plan a second cart at another spot, with a lead barista and the SOPs from lesson 3.6.</li></ul>
+<h3>Your turn: finish this one</h3>
+<p>Pine Coast Marketing: the owner has 120 hours a month for delivery. Each client takes 10 hours of the owner's time (4 hours with AI and SOPs, once set up). Sales can bring 2 new clients a month. The assistant can handle 6 hours of each client's work if trained.</p>
+<ol><li>Clients the owner can serve today at 10 hours each: 120 ÷ 10 = 12</li><li>With AI and SOPs (4 hours each): ___</li><li>With the assistant taking 6 of the 10 hours, before AI: ___</li><li>Which is the next bottleneck after delivery? ___</li></ol>
+<details><summary>Check your answer</summary><p>With AI and SOPs: 120 ÷ 4 = <b>30 clients</b>. With the assistant: owner time drops to 4 hours a client, also <b>30</b>, though the assistant's own hours (6 × 30 = 180 a month) would need more than one person. Next bottleneck: <b>sales</b>. At 2 new clients a month, reaching 30 takes about 9 more months, before counting clients who leave.</p></details>`,
+ exercise:{prompt:"Write the capacity plan for your practice business. Estimates are fine.<br>\n<i>Steps a customer's order goes through: ___. Capacity of each (per hour, day, or month): ___. Bottleneck today: ___. How I'll get more from it before spending: ___. At 2x volume, what limits and what I'll add: ___, cost $___. At 5x volume, how the business changes shape: ___.</i><br>\n<b>A strong answer has:</b> every step measured in the same unit, the bottleneck named with numbers, a no-cost improvement first, and specific changes with costs at 2x and 5x, including the next bottleneck after each fix."},
+ quiz:[
+  {q:"Steps can handle 50, 30, and 80 orders a day. What can the business ship?", o:["160","50","30","80"], a:2, why:"The lowest step, 30, limits the whole."},
+  {q:"Adding capacity to a step that isn't the bottleneck:", o:["Speeds everything up","Wastes money","Moves the bottleneck","Is always smart"], a:1, why:"Output stays limited by the bottleneck."},
+  {q:"After you fix the bottleneck, it:", o:["Disappears forever","Moves to the next-lowest step","Stays the same","Doubles"], a:1, why:"There's always a next constraint."}
+ ],
+ practice:[
+  {"t":"num","q":"Packing handles 40 orders a day, printing labels 100, and making products 25. Orders the business can ship a day?","a":25,"unit":"orders","why":"Making products, at 25, is the bottleneck."},
+  {"t":"num","q":"A barista makes 40 drinks an hour; 55 customers come during the rush hour. How many walk away each rush hour?","a":15,"unit":"customers","why":"55 − 40 = 15."},
+  {"t":"order","q":"Put the bottleneck steps in order.","items":["Map the steps","Measure each step's capacity","Find the lowest","Get the most from it before spending","Add capacity there","Look for the next bottleneck"],"why":"Measure first, squeeze before you spend, then repeat."},
+  {"t":"write","kind":"scenario","q":"Balsam Box can sew 25 pillows a day but sells 40 a day in December. What would you do before buying another sewing machine?","starter":"Before spending, I'd ...","look":["Make sure sewing never sits idle (cut fabric ahead, batch work)","Move other work (packing, labels) off the person sewing","Build stock in fall before the rush","Then consider a second machine or a trained helper, with costs"]}
+ ],
+ sources:[["Lean Enterprise Institute: what's your company's bottleneck?","https://www.lean.org/the-lean-post/articles/whats-your-companys-bottleneck/"],["SBA: manage your business","https://www.sba.gov/business-guide/manage-your-business"]]},
+"4.5": {title:"Legal risk, insurance, and your brand", mins:55, split:[3,10,40], exMins:40,
+ skill:"List the risks that could seriously hurt your business, rank them, and cover each with insurance, a contract, a process, or a registration.",
+ core:`<p><b>This lesson is education, not legal advice.</b> Review your list once a year with an insurance agent and, for contracts and trademarks, an attorney.</p>
+<p>A <b>risk register</b> is a table of what could go wrong, how likely it is, how bad it would be, and what you're doing about it. Score likelihood and impact from 1 to 5; multiply them; work on the highest scores first.</p>
+<h3>Four ways to handle a risk</h3>
+<ul><li><b>Avoid:</b> stop the risky activity (don't store customer card numbers).</li>
+<li><b>Reduce:</b> a process or SOP that makes it less likely (food-safety checks, backups).</li>
+<li><b>Transfer:</b> insurance or a contract clause moves the cost to someone else.</li>
+<li><b>Accept:</b> small risks you can afford, written down on purpose.</li></ul>
+<h3>Insurance a growing small business considers</h3>
+<div class="scroll"><table class="t"><tr><th>Type</th><th>Covers</th></tr>
+<tr><td>General liability</td><td>Injuries and property damage to others (a customer burned by coffee)</td></tr>
+<tr><td>Professional liability (errors and omissions)</td><td>Claims that your advice or service caused a loss</td></tr>
+<tr><td>Cyber</td><td>Data breaches and hacked accounts</td></tr>
+<tr><td>Commercial property and inventory</td><td>Your equipment and stock</td></tr>
+<tr><td>Commercial auto</td><td>Vehicles used for the business</td></tr>
+<tr><td>Workers' compensation</td><td>Employee injuries (required for most Maine employers)</td></tr>
+<tr><td>Umbrella</td><td>Extra coverage above other policies</td></tr>
+<tr><td>Key person</td><td>The business if you can't work</td></tr></table></div>
+<h3>Protecting your brand and ideas</h3>
+<ul><li><b>Trademark:</b> protects your business name or logo for what you sell. A federal application with the USPTO costs <b>$350 per class</b> of goods or services (from January 2025). Maine also registers marks through the Secretary of State. Search before you pick a name.</li>
+<li><b>Copyright:</b> your written content, photos, and designs are protected when created; registration helps if you ever sue.</li>
+<li><b>Trade secrets:</b> recipes, prompts, client lists. Protect them with confidentiality clauses and limited access.</li></ul>
+<p>Customer data security and Maine's data breach law are covered in the AI Automation course, lesson 2.3.</p>`,
+ example:`<p><b>Worked example: Balsam Box's risk register.</b></p>
+<div class="scroll"><table class="t"><tr><th>Risk</th><th>Likely (1–5)</th><th>Impact (1–5)</th><th>Score</th><th>Response</th></tr>
+<tr><td>Holiday inventory unsold</td><td>3</td><td>4</td><td>12</td><td>Reduce: small batches, pre-orders (lesson 2.5)</td></tr>
+<tr><td>Marketplace account suspended</td><td>2</td><td>5</td><td>10</td><td>Reduce: own website and email list as backup</td></tr>
+<tr><td>Copycat uses the "Balsam Box" name</td><td>2</td><td>4</td><td>8</td><td>Transfer: trademark search and USPTO filing, $350 for one class</td></tr>
+<tr><td>Customer allergic reaction to balsam</td><td>1</td><td>5</td><td>5</td><td>Reduce: label; Transfer: product liability coverage</td></tr>
+<tr><td>Fair booth damaged by weather</td><td>2</td><td>2</td><td>4</td><td>Accept: tent weights; small loss</td></tr></table></div>
+<p>Top action this quarter: build the email list so a marketplace suspension (score 10) can't stop sales.</p>
+<h3>Your turn: finish this one</h3>
+<p>Score and respond to two Pine Coast Marketing risks: (a) a client's Google account is hacked while you manage it; (b) a client says your ad advice cost them $20,000.</p>
+<details><summary>Check your answer</summary><p>(a) Likely 2, impact 4, score <b>8</b>. Reduce: password manager, two-factor login, access only as needed. Transfer: cyber insurance. (b) Likely 2, impact 5, score <b>10</b>. Transfer: professional liability (E&amp;O) insurance and a contract limit of liability (lesson 2.8). Reduce: written approvals before spending client money.</p></details>`,
+ exercise:{prompt:"Build the risk register for your practice business. Estimates are fine.<br>\n<i>At least 8 risks across: customers, money, people, data, legal, brand, and you (illness, burnout). For each: likelihood 1–5, impact 1–5, score, response (avoid, reduce, transfer, accept) with the specific action, owner, and review date. Insurance I'll get quotes for: ___. Name and trademark plan: ___.</i><br>\n<b>A strong answer has:</b> at least 8 risks including data and key-person risk, scores multiplied correctly, at least one of each response type, specific actions (not \"be careful\"), and an insurance and trademark plan.<br>\n<b>Real-world step:</b> get one insurance quote and do a USPTO trademark search on your business name; write what you found."},
+ quiz:[
+  {q:"A risk has likelihood 4 and impact 3. Its score?", o:["7","12","1","43"], a:1, why:"4 × 3 = 12."},
+  {q:"Buying insurance is which kind of response?", o:["Avoid","Reduce","Transfer","Accept"], a:2, why:"It moves the cost of a loss to the insurer."},
+  {q:"A client says your advice cost them money. Which insurance responds?", o:["General liability","Professional liability (E&O)","Commercial auto","Umbrella only"], a:1, why:"E&O covers claims about your professional service."},
+  {q:"A USPTO trademark application's base fee is:", o:["$50 total","$350 per class","$1,000 per class","Free"], a:1, why:"$350 per class of goods or services since January 2025."}
+ ],
+ practice:[
+  {"t":"num","q":"A trademark application covers 2 classes (products and online retail). Base USPTO fee?","a":700,"unit":"$","why":"2 × $350 = $700."},
+  {"t":"spot","q":"Which risk response is weakest?","steps":["Data breach: password manager, two-factor login, cyber insurance","Unsold inventory: small batches and pre-orders","Owner gets sick for a month: \"I'll be careful\"","Copycat name: trademark search and filing"],"a":2,"why":"\"Be careful\" isn't an action. Use SOPs a helper can follow, savings, or key-person or disability coverage."},
+  {"t":"order","q":"Put the risk register steps in order.","items":["List what could go wrong","Score likelihood and impact","Multiply to rank","Choose avoid, reduce, transfer, or accept","Name an owner and review date"],"why":"Rank before you act; assign before you forget."},
+  {"t":"write","kind":"case","q":"Harbor Coffee Cart's biggest risk is losing its permit for the beach lot. How would you handle it?","starter":"I'd ...","look":["Reduce: keep inspections and paperwork perfect, good relations with the town and lot owner","Seek a longer permit or a written agreement","Backup: a second spot and event bookings","Notes it can't be insured away"]}
+ ],
+ sources:[["SBA: get business insurance","https://www.sba.gov/business-guide/launch-your-business/get-business-insurance"],["USPTO: summary of 2025 trademark fee changes ($350 per class)","https://www.uspto.gov/trademarks/fees-payment-information/summary-2025-trademark-fee-changes"],["Maine Secretary of State: marks (trademarks) information","https://www.maine.gov/sos/corporations-commissions/maine-marks-information"],["US Copyright Office: copyright basics","https://www.copyright.gov/what-is-copyright/"],["Maine Workers' Compensation Board","https://www.maine.gov/wcb/"]]},
+"4.6": {title:"Expansion and buying a business", mins:55, split:[3,10,40], exMins:40,
+ skill:"Choose the right way to grow, and judge whether buying an existing business pays, with a go or no-go analysis.",
+ core:`<h3>Four ways to grow</h3>
+<div class="scroll"><table class="t"><tr><th></th><th>Current products</th><th>New products</th></tr>
+<tr><td><b>Current customers</b></td><td>Sell more to them (lowest risk)</td><td>New offer for the same customers</td></tr>
+<tr><td><b>New customers or places</b></td><td>Same offer, new market or location</td><td>New offer, new market (highest risk)</td></tr></table></div>
+<p>This grid comes from Igor Ansoff. Risk rises as you move away from what you know. Most small businesses should grow in the top-left first.</p>
+<h3>Buying a business</h3>
+<p>Buying can be faster than building: customers, staff, and cash flow from day one. In 2025, small businesses sold through BizBuySell had a <b>median sale price of $350,000</b>, median yearly cash flow of $158,950, and sold for an <b>average of 2.61 times cash flow</b>. Many are financed with SBA 7(a) loans, where the buyer usually puts in at least 10%.</p>
+<p><b>Due diligence</b> means checking that the business is what the seller says before you sign:</p>
+<ul><li>3 years of tax returns, matched to the bank statements</li><li>Customer list: how many, how concentrated (one customer over 20% of sales is a risk)</li><li>Leases, permits, and licenses: do they transfer to you?</li><li>Staff: who stays, and who holds the key knowledge</li><li>Equipment age and condition</li><li>Why the owner is really selling</li></ul>
+<p class="formula">Owner's income after buying = cash flow − yearly loan payments − pay for any manager you need</p>`,
+ example:`<p><b>Worked example: Harbor Coffee Cart's owner looks at a café for sale.</b> Price $180,000. Seller's yearly cash flow (before owner pay): $70,000, so the price is 2.57 times cash flow, near the 2025 average.</p>
+<ul><li>Down payment 10%: $18,000.</li><li>SBA 7(a) loan $162,000 at 10.5% for 10 years: <b>$2,185.95 a month</b>, $26,231.36 a year.</li><li>Owner works it full-time, so no manager: income = $70,000 − $26,231.36 = <b>$43,768.64</b> a year.</li></ul>
+<p><b>Due diligence findings:</b> tax returns show $62,000, not $70,000 (the seller counted some personal spending as "add-backs" without receipts). The lease has 2 years left. One catering client is 25% of sales.</p>
+<p>At $62,000: income = $62,000 − $26,231.36 = $35,768.64, less than the cart earns with fewer hours. <b>Decision: no-go at $180,000.</b> Offer $150,000, tied to a 5-year lease and a 6-month seller transition.</p>
+<h3>Your turn: finish this one</h3>
+<p>Pine Coast Marketing could grow three ways: (a) add a $300-a-month review-management add-on for current clients; (b) open in New Hampshire with the same offer; (c) start selling websites to restaurants. Place each on the grid and rank them by risk.</p>
+<details><summary>Check your answer</summary><p>(a) Current customers, new product: <b>moderate risk, but lowest of the three</b>, since you know these buyers. (b) New market, current product: moderate. (c) New customers and new product: <b>highest risk</b>. Start with (a); test (b) with a few calls first.</p></details>`,
+ exercise:{prompt:"Write a go or no-go analysis for one way to grow your practice business, or for buying a real business listed for sale in Maine. Estimates are fine.<br>\n<i>Option and where it sits on the growth grid: ___. Cost: $___. Funding (lesson 4.3): ___. Extra yearly contribution or cash flow: $___. Payback: ___ months. For a purchase: price ÷ cash flow = ___ times; loan payment $___; my income after the loan: $___. Top 5 due-diligence checks: ___. Go, no-go, or go-if (with conditions): ___.</i><br>\n<b>A strong answer has:</b> the option placed on the grid, numbers that tie to your own model, payback or income after debt worked out, specific risks checked, and a decision with conditions."},
+ quiz:[
+  {q:"Which growth move is usually lowest risk?", o:["New product for new customers","Selling more of the current offer to current customers","Buying an unrelated business","Moving to a new state"], a:1, why:"You know both the customer and the offer."},
+  {q:"A business with $100,000 cash flow sells for $250,000. The multiple is:", o:["0.4","2.5","25","$150,000"], a:1, why:"$250,000 ÷ $100,000 = 2.5."},
+  {q:"One customer makes up 40% of a business you're buying. That's:", o:["A strength","A concentration risk to price in","Irrelevant","Required"], a:1, why:"If that customer leaves, cash flow falls 40%."}
+ ],
+ practice:[
+  {"t":"num","q":"Cash flow $90,000 a year; loan payments $30,000 a year; manager $0. Owner's income?","a":60000,"unit":"$","why":"$90,000 − $30,000 = $60,000."},
+  {"t":"num","q":"A business's cash flow is $120,000 and businesses like it sell at 2.6 times. Estimated price?","a":312000,"unit":"$","why":"$120,000 × 2.6 = $312,000."},
+  {"t":"spot","q":"Which due-diligence step is missing a check?","steps":["Matched 3 years of tax returns to bank statements","Confirmed the lease transfers, with 5 years left","Took the seller's word on add-backs without receipts","Checked no customer is over 20% of sales"],"a":2,"why":"Add-backs need proof. Unproven ones inflate cash flow and the price."},
+  {"t":"write","kind":"scenario","q":"A seller says, \"The business makes $80,000, it's just not all on the tax returns.\" How do you respond?","starter":"I'd say ...","look":["You'll pay for what can be proven (tax returns, bank deposits)","Unreported income is a legal and tax risk, not value","Price off verified cash flow","Ask for proof or walk away"]}
+ ],
+ sources:[["BizBuySell: 2025 year in review (median sale $350,000; 2.61 times cash flow)","https://www.bizbuysell.com/blog/2025-year-in-review/"],["SBA: buy an existing business or franchise","https://www.sba.gov/franchise"],["SBA: 7(a) loans","https://www.sba.gov/funding-programs/loans/7a-loans"]]},
+"4.7": {title:"Valuation and exit", mins:55, split:[3,10,40], exMins:40,
+ skill:"Value a small business two ways, and plan how you'll eventually leave it on your terms.",
+ core:`<p>Your business is probably your biggest asset. Knowing what it's worth guides decisions years before you sell: a business that runs without you, with clean books and steady customers, is worth far more.</p>
+<h3>Method 1: multiple of SDE</h3>
+<p><b>Seller's discretionary earnings (SDE)</b> is the cash flow one full-time owner gets: net profit plus the owner's own pay, plus interest, depreciation, and one-time or personal costs you can prove.</p>
+<p class="formula">Value ≈ SDE × multiple</p>
+<p>Small businesses sold through BizBuySell went for an average of 2.61 times cash flow in 2025. Multiples are higher for businesses with recurring revenue, many customers, documented systems, and a team; lower for ones that depend on the owner.</p>
+<h3>Method 2: discounted cash flow (DCF)</h3>
+<p>A dollar years from now is worth less than a dollar today, especially from a risky small business. DCF adds up future cash flows, each shrunk by a <b>discount rate</b> that reflects risk (small businesses often use 20% to 30%).</p>
+<p class="formula">Today's value of a future amount = amount ÷ (1 + discount rate)<sup>years</sup></p>
+<p>Use both methods. If they're far apart, an assumption is off.</p>
+<h3>Ways to exit</h3>
+<ul><li><b>Sell</b> to an outside buyer, often with SBA financing and a transition period.</li>
+<li><b>Sell to employees or a manager</b>, sometimes paid over time.</li>
+<li><b>Pass to family.</b></li>
+<li><b>Keep it and hire a manager</b>, taking profits as an owner.</li>
+<li><b>Close</b> and sell the equipment: the lowest value.</li></ul>
+<p>The personal side (taxes on a sale, retirement, estate) is in the Money course, lessons 4.1 and 4.4.</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing, year 4.</b> Revenue $240,000.</p>
+<div class="scroll"><table class="t"><tr><th>SDE build-up</th><th>$</th></tr>
+<tr><td>Schedule C net profit (owner's pay is included, as with any sole owner)</td><td>92,000</td></tr>
+<tr><td>+ Depreciation</td><td>3,000</td></tr><tr><td>+ Loan interest</td><td>1,000</td></tr><tr><td>+ One-time website rebuild (receipts)</td><td>4,000</td></tr><tr><td><b>SDE</b></td><td><b>100,000</b></td></tr></table></div>
+<p><b>Multiple method:</b> $100,000 × 2.61 = <b>$261,000</b>. Range at 2 to 3 times: $200,000 to $300,000.</p>
+<p><b>DCF method:</b> a buyer would hire a manager at $55,000, leaving $45,000 a year, growing 5% a year. Discount rate 25%. The next 5 years' cash flows ($47,250 to $57,433) are worth <b>$137,447</b> today. The years after that, valued at year 5 as $57,433 × 1.05 ÷ (25% − 5%) = $301,522, are worth $98,803 today. Total: <b>$236,250</b>.</p>
+<p>The two methods land close ($236,000 to $261,000). To raise the value: more clients on annual contracts, a trained manager, and SOPs, so a buyer isn't buying the owner's job.</p>
+<h3>Your turn: finish this one</h3>
+<p>Harbor Coffee Cart: net profit $14,000, depreciation $1,700, loan interest $700. Seasonal, owner-run businesses like it often sell for 1.5 to 2.5 times SDE.</p>
+<ol><li>SDE: ___</li><li>Value range: ___</li><li>One change that would raise the multiple: ___</li></ol>
+<details><summary>Check your answer</summary><p>SDE: $14,000 + $1,700 + $700 = <b>$16,400</b>. Range: <b>$24,600 to $41,000</b>. The cart, permit, and regulars are most of the value, so a multi-year permit or a lead barista who stays would raise it most.</p></details>`,
+ exercise:{prompt:"Value your practice business two ways, using your three-statement model's numbers or a year-3 estimate. Estimates are fine.<br>\n<i>SDE build-up, line by line: ___. Multiple I'll use and why: ___. Value by multiple: $___. DCF: yearly cash flow to a buyer after paying a manager $___, growth ___%, discount rate ___%, value $___. Why the two differ: ___. My preferred exit and rough timing: ___. Three things that would raise the value most: ___.</i><br>\n<b>A strong answer has:</b> SDE built from real lines with proof noted, a multiple justified by your business's traits, a DCF with a manager's pay taken out, both values compared, and value drivers tied to lessons you've done (SOPs, retention, team)."},
+ quiz:[
+  {q:"Net profit $50,000, depreciation $5,000, interest $2,000, one-time legal bill $3,000. SDE?", o:["$50,000","$55,000","$60,000","$45,000"], a:2, why:"$50,000 + $5,000 + $2,000 + $3,000 = $60,000."},
+  {q:"Which raises a small business's multiple most?", o:["The owner does everything personally","Recurring customers, a team, and written systems","A new logo","More debt"], a:1, why:"Buyers pay more when the business runs without the seller."},
+  {q:"$10,000 two years from now, at a 25% discount rate, is worth today about:", o:["$10,000","$8,000","$6,400","$5,000"], a:2, why:"$10,000 ÷ 1.25² = $6,400."}
+ ],
+ practice:[
+  {"t":"num","q":"SDE $80,000; multiple 2.5. Value?","a":200000,"unit":"$","why":"$80,000 × 2.5 = $200,000."},
+  {"t":"num","q":"$20,000 a year from now at a 25% discount rate is worth how much today?","a":16000,"unit":"$","why":"$20,000 ÷ 1.25 = $16,000."},
+  {"t":"spot","q":"Which SDE add-back is wrong?","steps":["Depreciation $4,000","Loan interest $1,500","Owner's family vacation \"for networking,\" no business purpose","One-time equipment repair with receipts $2,000"],"a":2,"why":"Add-backs must be real business costs a buyer won't have. A personal vacation run through the books isn't proof of earnings and is a tax problem."},
+  {"t":"write","kind":"explain","q":"Why is a business that depends on its owner worth less to a buyer?","starter":"Because ...","look":["Customers or skills may leave when the owner leaves","The buyer must replace the owner's work and pay for it","Risk is higher, so the multiple and DCF value fall","Fix: SOPs, team, recurring contracts"]}
+ ],
+ sources:[["BizBuySell: 2025 year in review (2.61 times cash flow)","https://www.bizbuysell.com/blog/2025-year-in-review/"],["SBA: close or sell your business","https://www.sba.gov/business-guide/manage-your-business/close-or-sell-your-business"],["SEC: Beginners' guide to financial statements","https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"]]},
+"AI4": {title:"AI governance: policies, audits, and return", mins:50, split:[3,10,35], exMins:35, ai:true,
+ skill:"Write an AI policy for your business, keep an inventory of every AI tool and agent, audit them, and prove each one earns its cost.",
+ core:`<p>By Level 4 you may have several AI tools and agents, some handing work to each other. Without rules, nobody knows what each one can see or do, and mistakes repeat quietly. <b>Governance</b> is the set of rules and checks that keeps AI useful and safe. (Building multi-agent systems is taught in the AI Automation course, lesson 4.8. This lesson is the owner's oversight.)</p>
+<h3>Four parts</h3>
+<ol><li><b>Policy (one page):</b> what AI may and may not do, what data it may see, who approves new tools, and how customers reach a human. Staff sign it.</li>
+<li><b>Inventory:</b> a list of every AI tool and agent: its job, rung on the autonomy ladder (lesson AI1), data it can reach, owner, and monthly cost.</li>
+<li><b>Audits:</b> monthly, sample its work (say 20 items), count errors, and read any complaints. Quarterly, check access: remove what it no longer needs.</li>
+<li><b>Return on investment:</b> hours saved × your hourly value, plus extra sales, minus tool cost and checking time. Cut tools that don't pay.</li></ol>
+<p>The US government's NIST AI Risk Management Framework organizes the same idea as <b>govern, map, measure, manage</b>. You don't need the whole framework, but its four verbs are a good checklist.</p>
+<p class="formula">Monthly ROI = (hours saved × hourly value + extra contribution) − (tool cost + checking time × hourly value)</p>`,
+ example:`<p><b>Worked example: Pine Coast Marketing's AI inventory and quarterly review.</b> Owner time is valued at $50 an hour.</p>
+<div class="scroll"><table class="t"><tr><th>Tool or agent</th><th>Rung</th><th>Hours saved a month</th><th>Cost + checking</th><th>Monthly ROI</th><th>Errors in audit</th></tr>
+<tr><td>Post drafting</td><td>2</td><td>24</td><td>$60 + 4 h ($200)</td><td>$1,200 − $260 = $940</td><td>1 of 20</td></tr>
+<tr><td>Missed-call text-back</td><td>4</td><td>8 + 1 extra client ($576)</td><td>$90 + 1 h ($50)</td><td>$400 + $576 − $140 = $836</td><td>0 of 20</td></tr>
+<tr><td>Transaction sorting</td><td>2</td><td>5</td><td>$30 + 1 h ($50)</td><td>$250 − $80 = $170</td><td>3 of 20</td></tr>
+<tr><td>Report-writing agent</td><td>2</td><td>2</td><td>$120 + 2 h ($100)</td><td>$100 − $220 = −$120</td><td>6 of 20</td></tr></table></div>
+<p><b>Decisions:</b> keep the first three. The report agent loses $120 a month and has a 30% error rate, so stop it and rewrite its instructions before trying again. Remove its access to client accounts today.</p>
+<h3>Your turn: finish this one</h3>
+<p>Balsam Box's customer-question agent saves 10 hours a month at $20 an hour, costs $40 a month, and takes 2 hours a month to check. Its audit found 2 wrong answers out of 20, both about shipping dates during the holidays.</p>
+<ol><li>Monthly ROI: ___</li><li>Error rate: ___</li><li>Keep, change, or stop? ___</li></ol>
+<details><summary>Check your answer</summary><p>ROI: 10 × $20 − ($40 + 2 × $20) = $200 − $80 = <b>$120</b>. Error rate: 2 ÷ 20 = <b>10%</b>. <b>Change:</b> keep it, but add the holiday shipping cutoffs to its instructions and send any shipping-date question to the owner in December.</p></details>`,
+ exercise:{prompt:"Write the AI governance pack for your practice business. Estimates are fine.<br>\n<i>One-page AI policy: may do ___; may never do ___; data it may and may not see ___; who approves new tools ___; how customers reach a human ___. Inventory of every AI tool or agent: job, rung, data, owner, cost: ___. Audit plan: sample size, how often, who checks: ___. ROI for each tool with the formula: ___. One tool to keep, change, or stop, and why: ___.</i><br>\n<b>A strong answer has:</b> a policy that keeps money, signing, hiring, and tax filings with a person; an inventory with data access listed; a sampling audit with a number; ROI that subtracts checking time; and a decision that follows from the numbers.", tool:"ai"},
+ quiz:[
+  {q:"An AI tool saves 6 hours a month at $40 an hour, costs $50, and takes 1 hour to check. Monthly ROI?", o:["$240","$190","$150","$200"], a:2, why:"$240 − ($50 + $40) = $150."},
+  {q:"Why audit a sample of an agent's work every month?", o:["To slow it down","To catch errors and drift before customers do","It's required by law for all businesses","To raise its rung automatically"], a:1, why:"Quiet repeated errors are the main risk."},
+  {q:"The NIST AI framework's four functions are:", o:["Plan, do, check, act","Govern, map, measure, manage","Build, test, ship, sell","Ask, draft, act, report"], a:1, why:"Govern, map, measure, manage."}
+ ],
+ practice:[
+  {"t":"num","q":"An agent saves 12 hours a month at $30 an hour, costs $100 a month, and takes 3 hours to check. Monthly ROI?","a":170,"unit":"$","why":"12 × $30 = $360. Minus $100 and 3 × $30 = $90. $360 − $190 = $170."},
+  {"t":"num","q":"An audit of 25 agent replies finds 4 errors. Error rate, in percent?","a":16,"unit":"%","why":"4 ÷ 25 = 16%."},
+  {"t":"spot","q":"Which line in this AI policy is a problem?","steps":["AI drafts; a person approves anything sent to customers","Customers can always reach a person by phone or email","Agents may approve refunds under $500 on their own","Staff may not paste customer payment data into AI tools"],"a":2,"why":"Refunds move money. Keep money decisions with a person."},
+  {"t":"write","kind":"explain","q":"Why should ROI subtract the time you spend checking an AI tool's work?","starter":"Because ...","look":["Checking time is a real cost","A tool can look profitable but lose money once checking is counted","Gives a number example","Better instructions can cut checking time and raise ROI"]}
+ ],
+ sources:[["NIST: AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],["FTC: keep your AI claims in check (2023)","https://www.ftc.gov/business-guidance/blog/2023/02/keep-your-ai-claims-check"],["Salesforce: State of Agentic AI takeaways for small business (Oct 2026)","https://www.salesforce.com/blog/small-business/takeaways-from-the-state-of-agentic-ai-report-for-smb/"]]}
 },
 
 // Levels 2-4: skills and assessments set; full lessons unlock after Level 1.
 outlines: {
-"4.1":["Strategy and moats","Build lasting advantage, through case studies.","Strategy memo vs 2 real cases"],
-"4.2":["Leading a team","Goals, delegation, weekly KPI meeting.","Org chart + 4 weekly meetings"],
-"4.3":["Financing growth","SBA loans, credit lines, equity, cap tables.","Financing case comparing 3 options"],
-"4.4":["Scaling operations","Find the bottleneck at 2x and 5x volume.","Capacity plan"],
-"4.5":["Legal risk","Insurance, contracts, IP.","Risk register"],
-"4.6":["Expansion and acquisitions","New products, places, or buying a business.","Go/no-go analysis"],
-"4.7":["Valuation and exit","Earnings multiples and DCF.","Valuation using 2 methods"],
-"AI4":["Multi-agent workflows and governance","Agents that hand work to each other; policies, audits, ROI tracking.","AI governance policy + ROI review"]
 },
 
 diagnostic: [

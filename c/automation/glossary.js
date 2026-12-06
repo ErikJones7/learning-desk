@@ -1364,6 +1364,44 @@ window.GLOSSARY = [
 }
 ],
 [
+"POS",
+"Point of sale: the system a shop uses to ring up sales and take payments, such as Square. It also keeps item and sales records.",
+{
+"alias": [
+"point-of-sale",
+"point of sale"
+]
+}
+],
+[
+"MFA",
+"Multi-factor authentication: signing in needs a second proof, such as a code from your phone, besides the password. Also called two-step sign-in.",
+{
+"alias": [
+"multi-factor authentication"
+]
+}
+],
+[
+"FAQ",
+"Frequently asked questions: a written list of common questions with the business's approved answers.",
+{
+"alias": [
+"FAQs"
+]
+}
+],
+[
+"M.R.S.",
+"Maine Revised Statutes: Maine's written state laws. \"10 M.R.S. §1348\" means Title 10, section 1348.",
+{
+"alias": [
+"M.R.S"
+],
+"cs": true
+}
+],
+[
 "EIN",
 "Employer Identification Number: a free federal tax ID for a business, issued by the IRS. Sole proprietors without employees often don't have one yet.",
 {
@@ -1834,6 +1872,286 @@ window.GLOSSARY = [
 [
 "FDA",
 "Food and Drug Administration: the federal agency whose Food Code sets the food-safety rules Maine uses.",
+{
+"cs": true
+}
+],
+[
+"real revenue",
+"Deposits minus money that only passes through you, like materials you resell or subcontractors who do the work. Profit First splits this number."
+],
+[
+"premium",
+"What you pay each month to keep an insurance plan, whether or not you use it.",
+{
+"alias": [
+"premiums"
+]
+}
+],
+[
+"deductible",
+"The amount you pay for covered care each year before an insurance plan starts sharing the cost.",
+{
+"alias": [
+"deductibles"
+]
+}
+],
+[
+"coinsurance",
+"Your share of a covered bill after the deductible, as a percent, like 20%."
+],
+[
+"out-of-pocket maximum",
+"The most you pay for covered care in a plan year. After that the plan pays 100%. Premiums don't count toward it.",
+{
+"alias": [
+"out-of-pocket max"
+]
+}
+],
+[
+"premium tax credit",
+"A federal credit that lowers Marketplace premiums based on expected income. If income changes, you settle up on your tax return.",
+{
+"alias": [
+"premium tax credits"
+]
+}
+],
+[
+"HSA",
+"Health savings account: money you put in is tax-deductible, grows untaxed, and comes out tax-free for medical costs. Needs an HSA-eligible plan.",
+{
+"cs": true,
+"alias": [
+"HSAs"
+]
+}
+],
+[
+"SEP-IRA",
+"A retirement account for self-employed people. Contributions lower income tax (not SE tax); the limit is a share of your profit.",
+{
+"cs": true,
+"alias": [
+"SEP"
+]
+}
+],
+[
+"term life insurance",
+"Life insurance that pays out only if you die within a set number of years, like 20 or 30. The plain, cheap kind.",
+{
+"alias": [
+"term life"
+]
+}
+],
+[
+"long-term disability insurance",
+"Insurance that replaces part of your income, often 60%, if illness or injury stops you working, after a waiting period."
+],
+[
+"furnisher",
+"The company that reports your account to the credit bureaus, like your card issuer or lender.",
+{
+"alias": [
+"furnishers"
+]
+}
+],
+[
+"hard inquiry",
+"A lender's credit check when you apply for credit. It can lower your score a little and counts in FICO scores for 12 months.",
+{
+"alias": [
+"hard inquiries"
+]
+}
+],
+[
+"soft inquiry",
+"A credit check that doesn't affect your score, such as checking your own report."
+],
+[
+"statement date",
+"The day your card's monthly statement closes. The balance that day is usually what's reported to the credit bureaus.",
+{
+"alias": [
+"statement closing date"
+]
+}
+],
+[
+"balance transfer",
+"Moving a card balance to a different card, often at 0% for a set time, usually for a fee of 3% to 5%.",
+{
+"alias": [
+"balance transfers"
+]
+}
+],
+[
+"origination fee",
+"A one-time loan fee, often taken out of the money you receive, so you get less than you borrow."
+],
+[
+"credit freeze",
+"A free lock on your credit file at a bureau, so new lenders can't see it and thieves can't open credit in your name. It doesn't affect your score.",
+{
+"alias": [
+"credit freezes",
+"freeze your credit"
+]
+}
+],
+[
+"fraud alert",
+"A note on your credit file telling lenders to verify your identity before opening credit. Lasts a year; one bureau tells the other two.",
+{
+"alias": [
+"fraud alerts"
+]
+}
+],
+[
+"IP PIN",
+"Identity Protection PIN: a 6-digit number from the IRS, new each year, that stops anyone else filing a tax return with your Social Security number.",
+{
+"cs": true,
+"alias": [
+"Identity Protection PIN",
+"PIN",
+"PINs"
+]
+}
+],
+[
+"two-factor login",
+"Signing in with your password plus a second proof, like a code from an app, so a stolen password alone isn't enough.",
+{
+"alias": [
+"two-factor"
+]
+}
+],
+[
+"1095-A",
+"The form CoverME.gov sends each January for Marketplace health coverage. You need it to file your taxes if you had that coverage.",
+{
+"cs": true
+}
+],
+[
+"BANT",
+"A lead-qualifying checklist: budget, authority (who decides), need, and timeline."
+],
+[
+"BATNA",
+"Best alternative to a negotiated agreement: what you'll do if this deal doesn't happen. The better it is, the less you need the deal."
+],
+[
+"walk-away point",
+"The worst deal you'll still accept. Below it, you say no."
+],
+[
+"tradeable",
+"Something you can give in a negotiation that costs you little but matters to the other side, like a start date or payment timing.",
+{
+"alias": [
+"tradeables"
+]
+}
+],
+[
+"calibrated question",
+"A 'how' or 'what' question that asks the other side to help solve the problem, like 'How am I supposed to do that for $400?'",
+{
+"alias": [
+"calibrated questions"
+]
+}
+],
+[
+"weighted forecast",
+"Expected sales from open deals: each deal's value times its chance of closing, added up."
+],
+[
+"line sheet",
+"A one-page product list a shop can order from: photos, item numbers, wholesale and retail prices, minimums, and terms."
+],
+[
+"keystone",
+"A pricing habit where a shop sells an item for about double what it paid."
+],
+[
+"net 30",
+"Payment terms: the buyer pays within 30 days after delivery or invoice."
+],
+[
+"consignment",
+"A shop displays your products and pays you only after they sell."
+],
+[
+"case pack",
+"The fixed number of items sold together in one wholesale unit, like 6 or 12."
+],
+[
+"onboarding",
+"The steps that get a new customer set up and to their first result."
+],
+[
+"upsell",
+"Offering an existing customer a bigger or added product or service."
+],
+[
+"win-back",
+"A message to past customers who stopped buying, inviting them to return.",
+{
+"alias": [
+"win-backs"
+]
+}
+],
+[
+"SDE",
+"Seller's discretionary earnings: the yearly cash flow one full-time owner gets from a small business. Net profit plus the owner's pay, interest, depreciation, and proven one-time costs.",
+{
+"cs": true,
+"alias": [
+"seller's discretionary earnings"
+]
+}
+],
+[
+"DCF",
+"Discounted cash flow: valuing a business by adding up its expected future cash, with each future year shrunk to account for time and risk.",
+{
+"cs": true,
+"alias": [
+"discounted cash flow"
+]
+}
+],
+[
+"NIST",
+"National Institute of Standards and Technology: a US agency that publishes standards, including a widely used AI risk management framework.",
+{
+"cs": true
+}
+],
+[
+"USPTO",
+"United States Patent and Trademark Office: the federal agency that registers trademarks and patents.",
+{
+"cs": true
+}
+],
+[
+"E&O",
+"Errors and omissions insurance, also called professional liability: covers claims that your advice or service caused a client a loss.",
 {
 "cs": true
 }
