@@ -94,7 +94,7 @@ function vHome() {
   const done = order.filter(o => S.done[o.id]).length;
   const qs = Object.values(S.quiz); const avg = qs.length ? qs.reduce((a, q) => a + q.score / q.total, 0) / qs.length : NaN;
   const miles = C.levels.filter(L => S.miles[L.id]?.done).length;
-  const best = S.calls.length ? Math.max(...S.calls.map(c => c.total)) : NaN;
+  const cTots = S.calls.map(c => window.__cs?.get("call:" + c.id)?.tot).filter(x => x != null), best = cTots.length ? Math.max(...cTots) : NaN;
   const lines = C.levels.map(L => {
     const n = L.lessons.length, d = L.lessons.filter(id => S.done[id]).length;
     const stns = L.lessons.map(id => `<a class="stn ${S.done[id]?"done":id===nx?"next":""}" href="#${slug(id)}" title="${esc(label(id))}" aria-label="${esc(info(id).title)}"></a>`).join("");
@@ -155,7 +155,7 @@ function vOutline() {
 function vCaps() {
   const crit = C.capRubric.map(r => r[0]);
   return `<h1>Capstones and real-world proof</h1>
-  <p class="lede">Each level ends with a capstone scored on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it with a result in the market.</p>
+  <p class="lede">Each level ends with a capstone that Claude scores on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it with a result in the market.</p>
   <div class="scroll"><table class="t"><tr><th>Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
   ${C.capRubric.map(r => `<tr><td><b>${r[0]}</b><br><span class="note">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("")}</table></div>
   ${C.levels.map(L => {
@@ -164,13 +164,12 @@ function vCaps() {
     const m = S.miles[L.id] || {};
     return `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2>
     <p><b>Capstone:</b> ${L.capstone}</p><p class="note">Level checks: ${L.checks.join(" · ")}</p>
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${crit.map(c => `<label style="display:grid;gap:4px;font-size:14px;font-weight:600">${c}<select data-rub="${L.id}|${c}"><option value="">Score</option>${[4,3,2,1].map(n=>`<option ${+r[c]===n?"selected":""}>${n}</option>`).join("")}</select></label>`).join("")}</div>
-    <p class="score">${all ? `${tot} / 20 · ${pass ? "Pass" : "Revise and resubmit"}` : "Self-score, or ask for a written grade"}</p>
+    ${window.__cs ? window.__cs.cap(L.id, crit) : ""}
     <div class="card lime"><p><b>Real-world proof:</b> ${L.proof}</p>
     <label class="row"><input type="checkbox" style="width:24px;height:24px" data-mile="${L.id}" ${m.done?"checked":""}> Reached ${m.date ? "on " + esc(m.date) : ""}</label>
     <textarea data-milenote="${L.id}" placeholder="What happened? Who was it, and what were the numbers?" style="min-height:80px;margin-top:8px">${esc(m.note||"")}</textarea></div></div>`;
   }).join("")}
-  <p class="note">For a written grade, paste your capstone into the course thread and ask Claude to grade it against this rubric.</p>`;
+  <p class="note">You don't score yourself. Write each capstone in Get feedback in your Learning Desk and submit it; Claude scores it against this rubric.</p>`;
 }
 
 function reviewQs(id) {
@@ -307,9 +306,9 @@ TEST IT
 [ ] A best-fit customer would say "that's me" in 5 seconds
 [ ] The category makes your strengths obvious, not hidden
 [ ] Mark each part: EVIDENCE or GUESS`},
- offer: {title:"Offer builder", lede:"Three tiers, risk reversal, and a value score from the value equation (lesson 1.4). Rate the four levers 1 to 5.",
-  f:[["who","Who it's for","owner-run HVAC and plumbing shops in southern Maine"],["outcome","Dream outcome","more booked jobs and 5-star reviews without spending your evenings on it"],["t1","Tier 1: name · outcome · includes · price","Starter · never lose a missed call · text-back, booking link, monthly call report · $400/mo"],["t2","Tier 2 (the one you want most to pick)","Growth · more calls and reviews · Starter + review requests + weekly Google posts · $800/mo"],["t3","Tier 3 (anchor)","Dominate · own local search · Growth + Google Ads management + quarterly strategy call · $1,500/mo"],["risk","Risk reversal","month to month; first 30 days half price; if fewer than 10 new Google reviews in 60 days, month 3 is free"],["proof","Proof you have (real only)","none yet: founding rate for the first 3 clients in exchange for a case study"],["dream","Lever: size of dream outcome (1 small to 5 huge)","4"],["likely","Lever: believability, proof (1 none to 5 strong)","2"],["time","Lever: time to result (1 fast to 5 slow)","2"],["effort","Lever: client effort (1 none to 5 heavy)","1"]],
-  g:v => { const n = k => Math.min(5, Math.max(1, +v[k] || 1)); const sc = n("dream") * n("likely") / (n("time") * n("effort"));
+ offer: {title:"Offer builder", lede:"Three tiers, risk reversal, and a value score from the value equation (lesson 1.4). Claude scores the four value levers 1 to 5 when you submit it, so the value score isn't your own guess.",
+  f:[["who","Who it's for","owner-run HVAC and plumbing shops in southern Maine"],["outcome","Dream outcome","more booked jobs and 5-star reviews without spending your evenings on it"],["t1","Tier 1: name · outcome · includes · price","Starter · never lose a missed call · text-back, booking link, monthly call report · $400/mo"],["t2","Tier 2 (the one you want most to pick)","Growth · more calls and reviews · Starter + review requests + weekly Google posts · $800/mo"],["t3","Tier 3 (anchor)","Dominate · own local search · Growth + Google Ads management + quarterly strategy call · $1,500/mo"],["risk","Risk reversal","month to month; first 30 days half price; if fewer than 10 new Google reviews in 60 days, month 3 is free"],["proof","Proof you have (real only)","none yet: founding rate for the first 3 clients in exchange for a case study"]],
+  g:v => { const cs = window.__cs?.get("tool:offer")?.scores || null; const n = k => Math.min(5, Math.max(1, +cs?.[k] || 1)); const sc = n("dream") * n("likely") / (n("time") * n("effort"));
    const weak = [["likely","Add proof: a pilot result, a case study, or a demo of the system working"],["time","Show a fast first win: e.g. text-back live in 48 hours"],["effort","Remove client work: you set it up, they approve once"],["dream","Make the outcome bigger or more concrete: jobs and dollars, not posts"]].filter(([k]) => k === "dream" ? n(k) <= 3 : k === "likely" ? n(k) <= 3 : n(k) >= 3);
    return `OFFER FOR ${v.who.toUpperCase()}
 Dream outcome: ${v.outcome}
@@ -325,9 +324,9 @@ ${v.risk}
 PROOF
 ${v.proof}
 
-VALUE SCORE (dream × likelihood ÷ time × effort)
-${n("dream")} × ${n("likely")} ÷ (${n("time")} × ${n("effort")}) = ${sc.toFixed(1)}  (max 25)
-${weak.length ? "Strengthen next:\n" + weak.map(w => "- " + w[1]).join("\n") : "All four levers are strong."}
+VALUE SCORE (dream × likelihood ÷ time × effort), scored by Claude
+${!cs ? "Not scored yet. Submit the offer below and Claude scores the four levers." : `${n("dream")} × ${n("likely")} ÷ (${n("time")} × ${n("effort")}) = ${sc.toFixed(1)}  (max 25)
+${weak.length ? "Strengthen next:\n" + weak.map(w => "- " + w[1]).join("\n") : "All four levers are strong."}`}
 
 CHECK
 [ ] Each tier differs by outcome, not just by more stuff
@@ -418,7 +417,7 @@ function vGen(id) {
   const T = GEN[id], v = genVals(id);
   return `<h1>${T.title}</h1><p class="lede">${T.lede}</p><div class="tool"><div class="fields">
   ${T.f.map(([k,l,,opts]) => `<label>${l}${opts?`<select data-gen="${id}" data-k="${k}">${opts.map(o=>`<option ${v[k]===o?"selected":""}>${o}</option>`).join("")}</select>`:String(v[k]).length>70?`<textarea data-gen="${id}" data-k="${k}" style="min-height:90px">${esc(v[k])}</textarea>`:`<input data-gen="${id}" data-k="${k}" value="${esc(v[k])}">`}</label>`).join("")}
-  <div class="row"><button class="reset" data-tool="${id}">Reset to example</button></div></div>
+  <div class="row"><button class="reset" data-tool="${id}">Reset to example</button></div>${id === "offer" && window.__cs ? window.__cs.btn("tool:offer", "Submit offer for Claude to score") : ""}</div>
   <div><pre class="out" id="gout"></pre><div class="row"><button class="pri" id="gcopy">Copy</button><span class="saved" id="gmsg"></span></div></div></div>`;
 }
 function drawGen(id) { $("#gout").textContent = GEN[id].g(genVals(id)); }
@@ -493,19 +492,22 @@ function vTable(id) {
 }
 
 /* call scorecard */
+// Claude scores each call from Erik's notes, 1 to 4 per part (no self-scoring). Scores come back as S.cg["call:<id>"].
 const SC = [["Agenda and permission","Set an agenda, asked permission, offered an honest 'not a fit'"],["Questions","11 to 14 questions, mostly problem and implication, few situation"],["Depth and cost","Went deep on 3 to 4 problems and the owner named a dollar or time cost"],["Listening","Talked less than half the time; summarized their words back"],["Objection and next step","Handled an objection with LAER; booked a dated next step"]];
 function vScore() {
-  const cur = S.tools.score || {}, tot = SC.reduce((a, [k]) => a + (+cur[k] || 0), 0), all = SC.every(([k]) => cur[k]);
-  return `<h1>Call scorecard</h1><p class="lede">Score each discovery call, real or role-play, right after it ends: 1 missing, 2 weak, 3 solid, 4 excellent. 14 of 20 passes Level 1; 16 passes Level 3.</p>
+  const cur = S.tools.score || {}, all = !!String(cur.who || "").trim() && SC.some(([k]) => String(cur[k] || "").trim().length > 5);
+  const cgc = c => window.__cs?.get("call:" + c.id), ctot = c => cgc(c)?.tot;
+  const scored = S.calls.filter(c => ctot(c) != null);
+  return `<h1>Call scorecard</h1><p class="lede">Right after each discovery call, real or role-play, write what happened in each part. Claude scores each part 1 to 4 (missing, weak, solid, excellent) from your notes, so you don't score yourself. 14 of 20 passes Level 1; 16 passes Level 3.</p>
   <div class="tool"><div class="fields">
    <label>Prospect or role-play<input data-sc="who" value="${esc(cur.who||"")}" placeholder="e.g. Scarborough plumber"></label>
-   ${SC.map(([k, d]) => `<label>${k}<span class="hint">${d}</span><select data-sc="${k}"><option value="">Score</option>${[4,3,2,1].map(n=>`<option ${+cur[k]===n?"selected":""}>${n}</option>`).join("")}</select></label>`).join("")}
+   ${SC.map(([k, d]) => `<label>${k}<span class="hint">What a 4 looks like: ${d}</span><textarea data-sc="${k}" style="min-height:70px" placeholder="What you actually said and did, and how they responded">${esc(String(cur[k] || "").replace(/^[1-4]$/, ""))}</textarea></label>`).join("")}
    <label>What you'll do differently next call<textarea data-sc="note" style="min-height:80px">${esc(cur.note||"")}</textarea></label>
-   <div class="row"><button class="pri" id="scSave" ${all?"":"disabled"}>Log this call</button></div></div>
-  <div class="result"><p class="kicker">This call</p><div class="big ${all&&tot<14?"bad":""}">${all?tot:"–"}<span style="font-size:20px"> / 20</span></div><p class="note">${all?(tot>=16?"Level 3 standard.":tot>=14?"Passes Level 1.":"Below 14. Re-read lesson 1.6 and practice objections."):"Score all five to log it."}</p></div></div>
+   <div class="row"><button class="pri" id="scSave" ${all?"":"disabled"}>Log and submit for scoring</button></div></div>
+  <div class="result"><p class="kicker">How scoring works</p><p class="note">Write the call up while it's fresh, then log it. Claude reads your notes and scores each part within about 2 hours (8 AM to midnight). Scores show in the call log below.</p></div></div>
   <h2>Call log</h2>${S.calls.length?`<div class="scroll"><table class="t"><tr><th>Date</th><th>Prospect</th>${SC.map(s=>`<th>${s[0].split(" ")[0]}</th>`).join("")}<th>Total</th><th>Note</th><th></th></tr>
-  ${S.calls.map((c, i) => `<tr><td>${esc(c.date)}</td><td>${esc(c.who)}</td>${SC.map(([k])=>`<td>${c[k]}</td>`).join("")}<td><b>${c.total}</b></td><td>${esc(c.note||"")}</td><td><button data-scdel="${i}" aria-label="Delete">✕</button></td></tr>`).join("")}</table></div>`:`<p class="note">No calls logged yet. The Level 1 proof is 5 real calls at 14 or better.</p>`}
-  <p class="note">Calls at 14+: ${S.calls.filter(c=>c.total>=14).length} of 5 needed for Level 1.</p>`;
+  ${S.calls.map((c, i) => `<tr><td>${esc(c.date)}</td><td>${esc(c.who)}</td>${SC.map(([k])=>`<td class="num">${cgc(c)?.scores?.[k] ?? (/^[1-4]$/.test(String(c[k])) ? '<span class="note">old self-score</span>' : "–")}</td>`).join("")}<td><b>${ctot(c) ?? (c.id && S.sub?.["call:" + c.id] ? '<span class="note">Scoring…</span>' : "–")}</b></td><td>${esc(c.note||"")}</td><td><button data-scdel="${i}" aria-label="Delete">✕</button></td></tr>`).join("")}</table></div>`:`<p class="note">No calls logged yet. The Level 1 proof is 5 real calls at 14 or better.</p>`}
+  <p class="note">Calls Claude scored 14+: ${scored.filter(c=>ctot(c)>=14).length} of 5 needed for Level 1.</p>`;
 }
 
 /* ---------- router ---------- */
@@ -554,13 +556,13 @@ document.addEventListener("input", e => {
   else if (d.milenote) { (S.miles[d.milenote] ||= {}).note = t.value; save(); }
   else if (d.tb) { const [id, i, j] = d.tb.split("|"); const rows = tbRows(id); rows[i][j] = t.value; (S.tools[id] ||= {}).rows = rows; save(); }
   else if (t.id === "pracAns") { S.tools.pracAns = t.value; save(); }
-  else if (d.sc === "who" || d.sc === "note") { (S.tools.score ||= {})[d.sc] = t.value; save(); }
+  else if (d.sc) { (S.tools.score ||= {})[d.sc] = t.value; save(); const ok = !!String(S.tools.score.who || "").trim() && SC.some(([k]) => String(S.tools.score[k] || "").trim().length > 5); const btn = document.getElementById("scSave"); if (btn) btn.disabled = !ok; }
 });
 document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
   if (d.tb) { const [id, i, j] = d.tb.split("|"); const rows = tbRows(id); rows[i][j] = TB[id].cols[j][1] === "num" ? (+t.value || 0) : t.value; (S.tools[id] ||= {}).rows = rows; save(); if (TB[id].cols[j][1] === "num") rerender(); }
   else if (d.chg) { (S.tools.channelsG ||= {})[d.chg] = t.value; save(); rerender(); }
-  else if (d.sc && d.sc !== "who" && d.sc !== "note") { (S.tools.score ||= {})[d.sc] = t.value; save(); rerender(); }
+  else if (d.sc && d.sc !== "who" && d.sc !== "note") { (S.tools.score ||= {})[d.sc] = t.value; save(); const ok = !!String(S.tools.score.who || "").trim() && SC.some(([k]) => String(S.tools.score[k] || "").trim().length > 5); const btn = document.getElementById("scSave"); if (btn) btn.disabled = !ok; }
   else if (d.rub) { const [L, c] = d.rub.split("|"); (S.rubric[L] ||= {})[c] = t.value; save(); rerender(); }
   else if (d.mile) { const m = S.miles[d.mile] ||= {}; m.done = t.checked; m.date = t.checked ? new Date().toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}) : ""; save(); rerender(); }
 });
@@ -597,7 +599,7 @@ document.addEventListener("click", e => {
   if (b.id === "pracNext") { const n = tbRows("objections").length; let r; do { r = Math.floor(Math.random() * n); } while (n > 1 && r === practice); practice = r; S.tools.pracAns = ""; save(); rerender(); return; }
   if (b.id === "pracShow") { $("#pracModel").hidden = false; return; }
   if (b.id === "pracTutor") { const p = tbRows("objections")[practice]; openTutor(`Grade my objection response using LAER (Listen, Acknowledge, Explore, Respond), 1 to 4 on each, then give one better version.\nObjection: "${p[0]}"\nMy response: ${$("#pracAns").value || "(blank)"}`); return; }
-  if (b.id === "scSave") { const c = Object.assign({}, S.tools.score); c.total = SC.reduce((a, [k]) => a + (+c[k] || 0), 0); c.date = new Date().toLocaleDateString("en-US", {month: "short", day: "numeric"}); S.calls.push(c); S.tools.score = {}; save(); rerender(); return; }
+  if (b.id === "scSave") { const c = Object.assign({}, S.tools.score); c.id = Date.now().toString(36); c.date = new Date().toLocaleDateString("en-US", {month: "short", day: "numeric"}); S.calls.push(c); S.tools.score = {}; (S.sub ||= {})["call:" + c.id] = {at: new Date().toISOString(), len: JSON.stringify(c).length}; save(); rerender(); return; }
   if (b.dataset.scdel) { S.calls.splice(+b.dataset.scdel, 1); save(); rerender(); return; }
   if (b.id === "gcopy") { navigator.clipboard?.writeText($("#gout").textContent).then(() => $("#gmsg").textContent = "Copied", () => $("#gmsg").textContent = "Select the text and copy it"); }
 });

@@ -137,20 +137,19 @@ function vOutline() {
 function vCaps() {
   const crit = ["Evidence","Numbers","Decisions","Application","Communication"];
   return `<h1>Capstones and real-world milestones</h1>
-  <p class="lede">Each level ends with a capstone scored on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it in the real world.</p>
+  <p class="lede">Each level ends with a capstone that Claude scores on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it in the real world.</p>
   ${C.levels.map(L => {
     const r = S.rubric[L.id] || {}, tot = crit.reduce((a, c) => a + (+r[c] || 0), 0), all = crit.every(c => r[c]);
     const pass = all && tot >= 15 && crit.every(c => +r[c] >= 2);
     const m = S.miles[L.id] || {};
     return `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2>
     <p><b>Capstone:</b> ${L.capstone}</p><p class="note">Level checks: ${L.checks.join(" · ")}</p>
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${crit.map(c => `<label class="fields" style="display:grid;gap:4px;font-size:14px;font-weight:600">${c}<select data-rub="${L.id}|${c}"><option value="">Score</option>${[4,3,2,1].map(n=>`<option ${+r[c]===n?"selected":""}>${n}</option>`).join("")}</select></label>`).join("")}</div>
-    <p class="score">${all ? `${tot} / 20 · ${pass ? "Pass" : "Revise and resubmit"}` : "Self-score, or ask for a written grade"}</p>
+    ${window.__cs ? window.__cs.cap(L.id, crit) : ""}
     <div class="card lime"><p><b>Real-world proof:</b> ${L.proof}</p>
     <label class="row"><input type="checkbox" style="width:24px;height:24px" data-mile="${L.id}" ${m.done?"checked":""}> Reached ${m.date ? "on " + esc(m.date) : ""}</label>
     <textarea data-milenote="${L.id}" placeholder="What happened? Who was the customer, what were the numbers?" style="min-height:80px;margin-top:8px">${esc(m.note||"")}</textarea></div></div>`;
   }).join("")}
-  <p class="note">For a written grade, paste your capstone into the course thread and ask Claude to grade it against this rubric.</p>`;
+  <p class="note">You don't score yourself. Write each capstone in Get feedback in your Learning Desk and submit it; Claude scores it against this rubric.</p>`;
 }
 
 function reviewQs(id) {
@@ -260,23 +259,27 @@ function drawForm(id) {
 const IDEA_DEF = [["AI follow-up for contractors",5,4,3,5,4],["Google reviews service",4,3,3,5,5],["Vacation rental turnovers",4,4,2,4,3],["Maine-made products online",2,3,3,2,3],["Retail arbitrage",1,3,2,3,5]];
 function vIdeas() {
   const rows = S.tools.ideas || IDEA_DEF;
-  const sorted = rows.map((r, i) => ({r, i, t: r.slice(1).reduce((a, b) => a + (+b || 0), 0)})).sort((a, b) => b.t - a.t);
-  return `<h1>Idea scorer</h1><p class="lede">Score each idea 1 to 5 on the five filters from lesson 1.3. Your top 3 go to interviews.</p>
+  // Claude scores each idea 1 to 5 on the five filters (no self-scoring); scores come back by idea name
+  const CSK = "tool:ideas", cg = window.__cs?.get(CSK)?.rows || {};
+  const sorted = rows.map((r, i) => { const c = cg[r[0]]; return {r, i, c, t: c ? c.reduce((a, b) => a + (+b || 0), 0) : -1}; }).sort((a, b) => b.t - a.t);
+  return `<h1>Idea scorer</h1><p class="lede">List your ideas and a line on each: who it's for and what they'd pay for. Claude scores each one 1 to 5 on the five filters from lesson 1.3 (pain, pay, edge, cost, speed), so the scores aren't your own guesses. Your top 3 go to interviews.</p>
   <div class="scroll"><table class="t grid13"><tr><th>Idea</th><th>Pain</th><th>Pay</th><th>Edge</th><th>Cost</th><th>Speed</th><th>Total</th><th></th></tr>
-  ${sorted.map(({r, i, t}, n) => `<tr><td><input style="width:240px;text-align:left" data-idea="${i}|0" value="${esc(r[0])}"></td>${[1,2,3,4,5].map(c=>`<td><input type="number" min="1" max="5" style="width:58px" data-idea="${i}|${c}" value="${esc(r[c])}"></td>`).join("")}<td class="num"><b>${t}</b>${n<3?' <span class="pill coral">top</span>':""}</td><td><button data-idel="${i}" aria-label="Delete idea">Delete</button></td></tr>`).join("")}
-  </table></div><div class="row"><button class="pri" id="iadd">Add idea</button><button id="ireset">Reset to example</button></div>`;
+  ${sorted.map(({r, i, t}, n) => `<tr><td><input style="width:240px;text-align:left" data-idea="${i}|0" value="${esc(r[0])}"></td>${[0,1,2,3,4].map(j=>`<td class="num">${window.__cs ? window.__cs.cell(CSK, r[0], j) : "–"}</td>`).join("")}<td class="num"><b>${t < 0 ? "–" : t}</b>${n<3?' <span class="pill coral">top</span>':""}</td><td><button data-idel="${i}" aria-label="Delete idea">Delete</button></td></tr>`).join("")}
+  </table></div><div class="row"><button class="pri" id="iadd">Add idea</button><button id="ireset">Reset to example</button></div>${window.__cs ? window.__cs.btn(CSK, "Submit ideas for Claude to score") : ""}`;
 }
 const AI_DEF = [["Draft weekly social posts for clients",6,5,4,2],["Text back missed calls with booking link",3,5,5,2],["Summarize customer interview notes",2,4,3,1],["Categorize business expenses",1,5,5,3],["Write monthly client results report",4,4,4,2],["Answer routine client questions",2,4,3,3],["Find and list new local leads",3,4,4,1],["Send invoices and payment reminders",1,5,5,4]];
 function aiRung(r) { const [, , rep, rules, risk] = r.map(Number); if (risk >= 4) return "Rung 2 only: draft, you approve"; if (rep >= 4 && rules >= 4) return "Start rung 2, aim for rung 4"; return "Rung 2: draft and approve"; }
 function vAI() {
   const rows = S.tools.ai || AI_DEF;
-  const sc = rows.map((r, i) => {const [, h, rep, rules, risk] = r.map(Number); const fit = (rep + rules + (6 - risk)) / 15; return {r, i, fit, pri: fit * h};}).sort((a, b) => b.pri - a.pri);
-  const saved = sc.slice(0, 2).reduce((a, x) => a + x.fit * (+x.r[1]) * .6, 0);
-  return `<h1>AI opportunity finder</h1><p class="lede">List recurring tasks with hours a week, then rate them 1 to 5. Repetitive and rule-based tasks with low risk are the best agent jobs.</p>
+  // hours are Erik's own count; repetitive, rule-based and risk are scored 1 to 5 by Claude (no self-scoring)
+  const CSK = "tool:ai", cg = window.__cs?.get(CSK)?.rows || {};
+  const sc = rows.map((r, i) => { const h = +r[1] || 0, c = cg[r[0]]; if (!c) return {r, i, fit: null, pri: -1}; const [rep, rules, risk] = c.map(Number); const fit = (rep + rules + (6 - risk)) / 15; return {r: [r[0], h, rep, rules, risk], i, fit, pri: fit * h}; }).sort((a, b) => b.pri - a.pri);
+  const saved = sc.filter(x => x.fit != null).slice(0, 2).reduce((a, x) => a + x.fit * (+x.r[1]) * .6, 0);
+  return `<h1>AI opportunity finder</h1><p class="lede">List recurring tasks with the hours a week each takes. Claude rates how repetitive, rule-based and risky each one is (1 to 5), so you don't have to guess. Repetitive and rule-based tasks with low risk are the best agent jobs.</p>
   <div class="tool" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="scroll"><table class="t grid13"><tr><th>Task</th><th>Hrs/wk</th><th>Repetitive</th><th>Rule-based</th><th>Risk if wrong</th><th>Fit</th><th>Start at</th><th></th></tr>
-  ${sc.map(({r, i, fit}, n) => `<tr><td><input style="width:220px;text-align:left" data-ai="${i}|0" value="${esc(r[0])}"></td>${[1,2,3,4].map(c=>`<td><input type="number" min="${c===1?0:1}" max="${c===1?80:5}" step="${c===1?0.5:1}" style="width:58px" data-ai="${i}|${c}" value="${esc(r[c])}"></td>`).join("")}<td class="num"><b>${pct(fit)}</b>${n<2?' <span class="pill coral">top</span>':""}</td><td>${aiRung(r)}</td><td><button data-adel="${i}">Delete</button></td></tr>`).join("")}
+  ${sc.map(({r, i, fit}, n) => `<tr><td><input style="width:220px;text-align:left" data-ai="${i}|0" value="${esc(r[0])}"></td><td><input type="number" min="0" max="80" step="0.5" style="width:58px" data-ai="${i}|1" value="${esc(r[1])}"></td>${[0,1,2].map(j=>`<td class="num">${window.__cs ? window.__cs.cell(CSK, r[0], j) : "–"}</td>`).join("")}<td class="num"><b>${fit == null ? "–" : pct(fit)}</b>${fit != null && n<2?' <span class="pill coral">top</span>':""}</td><td>${fit == null ? '<span class="note">After Claude scores it</span>' : aiRung(r)}</td><td><button data-adel="${i}">Delete</button></td></tr>`).join("")}
   </table></div><div class="result"><p class="kicker">Hours a week your top 2 could free</p><div class="big">${num(saved,1)}</div><p class="note">Assumes an agent handles about 60% of a well-suited task, with you approving its output. Never let an agent move money, sign, or file taxes on its own (lesson AI1).</p></div></div>
-  <div class="row"><button class="pri" id="aadd">Add task</button><button id="areset">Reset to example</button></div>`;
+  <div class="row"><button class="pri" id="aadd">Add task</button><button id="areset">Reset to example</button></div>${window.__cs ? window.__cs.btn("tool:ai", "Submit tasks for Claude to score") : ""}`;
 }
 
 const CASH_ROWS = [["in","Client payments",[0,1600,0,800,1600,0,2400,800,1600,0,2400,800,2400]],["in","Other income",[0,0,0,0,0,0,0,0,0,0,0,0,0]],["out","Contractors",[0,300,0,150,300,0,450,150,300,0,450,150,450]],["out","Software and tools",[120,0,0,0,120,0,0,0,120,0,0,0,120]],["out","Insurance",[100,0,0,0,100,0,0,0,100,0,0,0,100]],["out","Ads and marketing",[75,75,75,75,75,75,75,75,75,75,75,75,75]],["out","Owner pay",[0,0,375,0,375,0,375,0,375,0,375,0,375]],["out","Tax set-aside",[0,0,0,0,0,0,0,600,0,0,0,0,0]]];

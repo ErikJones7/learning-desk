@@ -158,7 +158,7 @@ function vOutline() {
 function vCaps() {
   const crit = C.capRubric.map(r => r[0]);
   return `<h1>Capstones and real-world proof</h1>
-  <p class="lede">Each level ends with a capstone scored on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it with a result in the market.</p>
+  <p class="lede">Each level ends with a capstone that Claude scores on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then prove it with a result in the market.</p>
   <div class="scroll"><table class="t"><tr><th>Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
   ${C.capRubric.map(r => `<tr><td><b>${r[0]}</b><br><span class="note">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("")}</table></div>
   ${C.levels.map(L => {
@@ -167,13 +167,12 @@ function vCaps() {
     const m = S.miles[L.id] || {};
     return `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2>
     <p><b>Capstone:</b> ${L.capstone}</p><p class="note">Level checks: ${L.checks.join(" · ")}</p>
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${crit.map(c => `<label style="display:grid;gap:4px;font-size:14px;font-weight:600">${c}<select data-rub="${L.id}|${c}"><option value="">Score</option>${[4,3,2,1].map(n=>`<option ${+r[c]===n?"selected":""}>${n}</option>`).join("")}</select></label>`).join("")}</div>
-    <p class="score">${all ? `${tot} / 20 · ${pass ? "Pass" : "Revise and resubmit"}` : "Self-score, or ask for a written grade"}</p>
+    ${window.__cs ? window.__cs.cap(L.id, crit) : ""}
     <div class="card lime"><p><b>Real-world proof:</b> ${L.proof}</p>
     <label class="row"><input type="checkbox" style="width:24px;height:24px" data-mile="${L.id}" ${m.done?"checked":""}> Reached ${m.date ? "on " + esc(m.date) : ""}</label>
     <textarea data-milenote="${L.id}" placeholder="What happened? Who was it, and what were the numbers?" style="min-height:80px;margin-top:8px">${esc(m.note||"")}</textarea></div></div>`;
   }).join("")}
-  <p class="note">For a written grade, paste your capstone into the course thread and ask Claude to grade it against this rubric.</p>`;
+  <p class="note">You don't score yourself. Write each capstone in Get feedback in your Learning Desk and submit it; Claude scores it against this rubric.</p>`;
 }
 
 function reviewQs(id) {

@@ -155,7 +155,7 @@ function vDiag() {
 function vCaps() {
   const crit = ["Evidence","Numbers","Decisions","Application","Communication"];
   return `<h1>Capstones and real-world proof</h1>
-  <p class="lede">Each level ends with a capstone scored on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then the proof comes from outside: your statements, credit reports, the IRS and Maine Revenue, and an accountant, not from you or the course.</p>
+  <p class="lede">Each level ends with a capstone that Claude scores on 5 criteria, 1 to 4 points each. Pass with 15 of 20 and nothing below 2. Then the proof comes from outside: your statements, credit reports, the IRS and Maine Revenue, and an accountant, not from you or the course.</p>
   <div class="card"><p class="note" style="margin:0"><b>Rubric.</b> Evidence: built from real statements and primary sources. Numbers: calculations correct and tie to statements. Decisions: clear choices with reasons and dates. Application: fits your actual life and business. Communication: someone else (a partner, an accountant) could follow it.</p></div>
   ${C.levels.map(L => {
     const r = S.rubric[L.id] || {}, tot = crit.reduce((a, c) => a + (+r[c] || 0), 0), all = crit.every(c => r[c]);
@@ -163,13 +163,12 @@ function vCaps() {
     const m = S.miles[L.id] || {};
     return `<div class="card"><h2 style="margin-top:0">Level ${L.n}: ${L.title}</h2>
     <p><b>Capstone:</b> ${L.capstone}</p><p class="note">Level checks: ${L.checks.join(" · ")}</p>
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${crit.map(c => `<label class="fields" style="display:grid;gap:4px;font-size:14px;font-weight:600">${c}<select data-rub="${L.id}|${c}"><option value="">Score</option>${[4,3,2,1].map(n=>`<option ${+r[c]===n?"selected":""}>${n}</option>`).join("")}</select></label>`).join("")}</div>
-    <p class="score">${all ? `${tot} / 20 · ${pass ? "Pass" : "Revise and resubmit"}` : "Self-score, or ask for a written grade"}</p>
+    ${window.__cs ? window.__cs.cap(L.id, crit) : ""}
     <div class="card lime"><p><b>Real-world proof:</b> ${L.proof}</p>
     <label class="row"><input type="checkbox" style="width:24px;height:24px" data-mile="${L.id}" ${m.done?"checked":""}> Reached ${m.date ? "on " + esc(m.date) : ""}</label>
     <textarea data-milenote="${L.id}" placeholder="What happened? Which statement or report shows it? (Totals only, no account numbers.)" style="min-height:80px;margin-top:8px">${esc(m.note||"")}</textarea></div></div>`;
   }).join("")}
-  <p class="note">For a written grade, paste your capstone (totals only) into the course thread and ask Claude to grade it against this rubric.</p>`;
+  <p class="note">You don't score yourself. Write each capstone in Get feedback in your Learning Desk and submit it; Claude scores it against this rubric.</p>`;
 }
 
 function reviewQs(id) {
@@ -221,7 +220,7 @@ const TBL = {
   def:[["Car excise tax and registration",420,12],["Repairs and snow tires",720,12],["Holidays and gifts",600,12],["Winter heating top-ups",480,12],["Medical deductible",348,12]]},
  debt: {cols:[["Debt","t",180],["Balance ($)","n",100],["APR (%)","n",80],["Minimum ($)","n",90],["Credit limit (cards)","n",110]],
   def:[["Card A",3200,24.99,96,5000],["Card B",900,19.99,35,2000],["Car loan",8500,7.49,265,0],["Student loan",12000,5.5,130,0]]},
- aimoney: {cols:[["Money task","t",240],["Min/month","n",80],["Repetitive 1-5","n",90],["Rule-based 1-5","n",90],["Risk if wrong 1-5","n",100]],
+ aimoney: {cols:[["Money task","t",240],["Min/month","n",80],["Repetitive (Claude)","c",90],["Rule-based (Claude)","c",90],["Risk if wrong (Claude)","c",100]],
   def:[["Categorize transactions",120,5,5,2],["Monthly budget vs actual review",60,5,4,2],["Bill and tax due-date reminders",20,5,5,1],["Spot unusual charges and fees",30,4,4,2],["Subscription audit",20,3,4,1],["Net worth snapshot from balances",15,5,5,1],["Save receipts and tag business costs",45,5,4,2],["Pay bills and move money",30,5,4,5]]}
 };
 const rows = id => S.tools["tb_" + id] || TBL[id].def.map(r => r.slice());
@@ -229,7 +228,7 @@ const setRows = (id, r) => { S.tools["tb_" + id] = r; save(); };
 function tblHTML(id, extraCol) {
   const T = TBL[id], R = rows(id);
   return `<div class="scroll"><table class="t grid13"><tr>${T.cols.map(c => `<th>${c[0]}</th>`).join("")}${extraCol?`<th>${extraCol[0]}</th>`:""}<th></th></tr>
-  ${R.map((r, i) => `<tr>${T.cols.map(([l, ty, w], c) => `<td>${ty === "t" ? `<input aria-label="${l}" style="width:${w}px;text-align:left" data-tb="${id}|${i}|${c}" value="${esc(r[c])}">` : ty.startsWith("s:") ? `<select aria-label="${l}" style="width:${w}px" data-tb="${id}|${i}|${c}">${ty.slice(2).split("|").map(o => `<option ${o===r[c]?"selected":""}>${o}</option>`).join("")}</select>` : `<input aria-label="${l}" type="number" step="any" style="width:${w}px" data-tb="${id}|${i}|${c}" value="${esc(r[c])}">`}</td>`).join("")}${extraCol?`<td class="num">${extraCol[1](r, i)}</td>`:""}<td><button data-tdel="${id}|${i}" aria-label="Delete row">Delete</button></td></tr>`).join("")}
+  ${R.map((r, i) => `<tr>${T.cols.map(([l, ty, w], c) => `<td${ty === "c" ? ' class="num"' : ""}>${ty === "c" ? (window.__cs ? window.__cs.cell("tool:" + id, r[0], T.cols.slice(0, c).filter(x => x[1] === "c").length) : "–") : ty === "t" ? `<input aria-label="${l}" style="width:${w}px;text-align:left" data-tb="${id}|${i}|${c}" value="${esc(r[c])}">` : ty.startsWith("s:") ? `<select aria-label="${l}" style="width:${w}px" data-tb="${id}|${i}|${c}">${ty.slice(2).split("|").map(o => `<option ${o===r[c]?"selected":""}>${o}</option>`).join("")}</select>` : `<input aria-label="${l}" type="number" step="any" style="width:${w}px" data-tb="${id}|${i}|${c}" value="${esc(r[c])}">`}</td>`).join("")}${extraCol?`<td class="num">${extraCol[1](r, i)}</td>`:""}<td><button data-tdel="${id}|${i}" aria-label="Delete row">Delete</button></td></tr>`).join("")}
   </table></div><div class="row"><button class="pri" data-tadd="${id}">Add row</button><button data-treset="${id}">Reset to example</button></div>`;
 }
 const fld = (tool, k, d) => +(S.tools[tool]?.[k] ?? d);
@@ -375,10 +374,12 @@ function drawForm(id) {
 function aiRung(r) { const [, , rep, rules, risk] = r.map(Number); if (risk >= 5) return "Never: you do this"; if (risk >= 4) return "Rung 2 only: draft, you approve"; if (rep >= 4 && rules >= 4) return "Rung 2, then rung 3 alerts"; return "Rung 1 to 2"; }
 function vAImoney() {
   const R = rows("aimoney");
-  const sc = R.map((r, i) => { const [, mins, rep, rules, risk] = r.map(Number); const fit = risk >= 5 ? 0 : (rep + rules + (6 - risk)) / 15; return {r, i, fit, pri: fit * mins}; }).sort((a, b) => b.pri - a.pri);
-  const saved = sc.slice(0, 2).reduce((a, x) => a + x.fit * (+x.r[1]) * .7, 0);
-  return `<h1>AI money planner</h1><p class="lede">Rate recurring money tasks. Repetitive, rule-based, low-risk tasks are agent jobs; anything that moves money stays with you (lesson AI1).</p>
-  <div class="tool" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>${tblHTML("aimoney", ["Fit · start at", (r, i) => { const x = sc.find(s => s.i === i); return `<b>${pct(x.fit)}</b> · ${aiRung(r)}${sc.indexOf(x)<2?' <span class="pill coral">top</span>':""}`; }])}</div>
+  // minutes are Erik's own count; the 1-5 ratings come from Claude (no self-scoring)
+  const cg = window.__cs?.get("tool:aimoney")?.rows || {};
+  const sc = R.map((r, i) => { const mins = +r[1] || 0, c = cg[r[0]]; if (!c) return {r, i, fit: null, pri: -1}; const [rep, rules, risk] = c.map(Number); const fit = risk >= 5 ? 0 : (rep + rules + (6 - risk)) / 15; return {r: [r[0], mins, rep, rules, risk], i, fit, pri: fit * mins}; }).sort((a, b) => b.pri - a.pri);
+  const saved = sc.filter(x => x.fit != null).slice(0, 2).reduce((a, x) => a + x.fit * (+x.r[1]) * .7, 0);
+  return `<h1>AI money planner</h1><p class="lede">List recurring money tasks and the minutes a month each takes. Claude rates how repetitive, rule-based and risky each one is, so you don't have to guess. Repetitive, rule-based, low-risk tasks are agent jobs; anything that moves money stays with you (lesson AI1).</p>
+  <div class="tool" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>${tblHTML("aimoney", ["Fit · start at", (r, i) => { const x = sc.find(s => s.i === i); return x.fit == null ? `<span class="note">After Claude scores it</span>` : `<b>${pct(x.fit)}</b> · ${aiRung(x.r)}${sc.indexOf(x)<2?' <span class="pill coral">top</span>':""}`; }])}${window.__cs ? window.__cs.btn("tool:aimoney", "Submit tasks for Claude to score") : ""}</div>
   <div class="result"><p class="kicker">Minutes a month your top 2 could free</p><div class="big">${num(saved,0)}</div><p class="note">Assumes an agent handles about 70% of a well-suited task, with you checking its totals against statements. Never give an AI your bank password; use official read-only data sharing or a CSV with account numbers removed.</p></div></div>`;
 }
 

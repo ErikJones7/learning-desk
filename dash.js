@@ -386,15 +386,15 @@ function vGrades() {
   const sc = k => Object.entries(S(k).quiz || {}).map(([id, q]) => ({id, ...q}));
   const all = KEYS.flatMap(k => sc(k)), avg = all.length ? all.reduce((a, q) => a + q.score / q.total, 0) / all.length : null;
   const capPass = KEYS.reduce((a, k) => a + (CT[k]?.levels || []).filter(L => capRes(k, L).pass).length, 0);
-  return `<h1>Gradebook</h1><p class="lede">Every checkpoint score, review result and capstone rubric score from all four courses. Checkpoints pass at 75%. Capstones pass at 15 of 20 with no criterion below 2.</p>
+  return `<h1>Gradebook</h1><p class="lede">Every checkpoint score, review result and Claude's capstone scores from all four courses. You never score yourself. Checkpoints pass at 75%. Capstones pass at 15 of 20 with no criterion below 2.</p>
   <div class="grid2"><div class="card"><p class="note" style="margin:0">Checkpoint average</p><div class="big">${avg == null ? "–" : Math.round(avg * 100) + "%"}</div><p class="note">${all.length} checkpoints taken</p></div>
   <div class="card"><p class="note" style="margin:0">Capstones passed</p><div class="big">${capPass}<span style="font-size:20px"> / ${KEYS.reduce((a, k) => a + (CT[k]?.levels.length || 0), 0)}</span></div><p class="note">${Object.keys(FBA()).length} pieces of work graded by Claude. <a href="#feedback">Get feedback</a></p></div></div>
   ${KEYS.map(k => { const rows = order(k).filter(o => full(k, o.id)), L = CT[k]?.levels || [];
     return `<h2><span class="chip" ${col(k)} style="font-size:inherit;color:inherit">${esc(CM[k].name)}</span></h2><div class="scroll"><table><tr><th>Lesson</th><th class="num">Checkpoint</th><th class="num">Exercise (Claude)</th><th class="num">Reviews right</th><th class="num">Finished</th></tr>
     ${rows.map(o => { const q = S(k).quiz?.[o.id], lg = D.revLog.filter(r => r.k === k + ":" + o.id), ok = lg.filter(r => r.ok).length;
       return `<tr><td>${esc(o.id)} ${esc(ltitle(k, o.id))}</td><td class="num">${q ? `${q.score}/${q.total}${q.score / q.total >= .75 ? "" : ` <span class="pill red">Retake</span>`}` : "–"}</td><td class="num">${fbCell(k, o.id, S(k).notes?.[o.id])}</td><td class="num">${lg.length ? ok + "/" + lg.length : "–"}</td><td class="num">${D.doneAt[k + ":" + o.id] ? fmt(D.doneAt[k + ":" + o.id]) : "–"}</td></tr>`; }).join("")}</table></div>
-    <div class="scroll"><table style="margin-top:10px"><tr><th>Capstone</th>${crit(k).map(c => `<th class="num">${esc(c)}</th>`).join("")}<th class="num">Self total</th><th class="num">Claude</th><th>Result</th><th>Real-world proof</th></tr>
-    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(S(k).rubric?.[Lv.id]?.[c] || "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td class="num">${fbCell(k, Lv.id, 1)}</td><td>${FBA()[k + ":" + Lv.id] ? (FBA()[k + ":" + Lv.id].pass ? `<span class="pill ok">Pass (Claude)</span>` : `<span class="pill red">Revise (Claude)</span>`) : r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
+    <div class="scroll"><table style="margin-top:10px"><tr><th>Capstone</th>${crit(k).map(c => `<th class="num">${esc(c)}</th>`).join("")}<th class="num">Claude's total</th><th>Result</th><th>Real-world proof</th></tr>
+    ${L.map(Lv => { const r = capRes(k, Lv), m = S(k).miles?.[Lv.id]; return `<tr><td>Level ${Lv.n}: ${esc(Lv.title)}</td>${crit(k).map(c => `<td class="num">${esc(r.sc[c] ?? "–")}</td>`).join("")}<td class="num">${r.all ? r.tot + "/20" : "–"}</td><td>${pending(k, Lv.id) ? `<span class="note">Grading…</span>` : r.all ? (r.pass ? `<span class="pill ok">Pass</span>` : `<span class="pill red">Revise</span>`) : `<button class="sm" data-go="${k}|capstones">Score</button>`}</td><td>${m?.done ? "✓ " + esc(m.date || "") : "–"}</td></tr>`; }).join("")}</table></div>`; }).join("")}${vizCheck()}`;
 }
 /* Do the visuals help? Compare finished lessons with visuals against those without. */
 function vizCheck() {
@@ -409,7 +409,7 @@ function vizCheck() {
   <div class="scroll"><table><tr><th>Lessons</th><th class="num">Finished</th><th class="num">First-try checkpoint</th><th class="num">Tutor questions per lesson</th></tr>${row("With visuals", g.y)}${row("Without visuals", g.n)}</table></div>
   <p class="note">${enough ? "Read it as a hint, not proof: the lessons differ in difficulty too." : "Needs at least 5 finished checkpoints in each group before the comparison means much."}</p>`;
 }
-function capRes(k, L) { const r = S(k).rubric?.[L.id] || {}, cr = crit(k), tot = cr.reduce((a, c) => a + (+r[c] || 0), 0), all = cr.length && cr.every(c => r[c]); return {tot, all, pass: all && tot >= 15 && cr.every(c => +r[c] >= 2)}; }
+function capRes(k, L) { const g = FBA()[k + ":" + L.id]; return {tot: g?.tot || 0, all: !!g, pass: !!g?.pass, sc: g?.scores || {}}; }
 
 const STEPS = ["Learned", "Practiced", "Retained", "Proven"];
 function mastery(k, id) {
@@ -605,8 +605,7 @@ function vCheckin() {
    <label class="fields">What got in the way, and what will you change?<textarea id="ckB" rows="3">${esc(cur?.block || dr?.block || "")}</textarea></label>
    <p class="note" style="margin-bottom:4px">Three commitments for next week. Make each one specific: what, when, and how many.</p>
    ${[0, 1, 2].map(i => `<label class="fields"><span class="sr">Commitment ${i + 1}</span><input id="ckC${i}" maxlength="200" value="${esc(cur?.c?.[i] || dr?.c?.[i] || "")}" placeholder="${["Send 15 outreach messages, 5 each Mon, Wed, Fri at 8 AM", "Finish lesson 1.4 on Tuesday evening", "Book 1 discovery call by Friday"][i]}"></label>`).join("")}
-   <label class="fields">How sure are you that you'll keep them? (1 to 10)<input id="ckConf" type="number" min="1" max="10" value="${esc(cur?.conf || dr?.conf || 7)}" style="width:90px"></label>
-   <p class="note">Below 7? Make the commitments smaller until you're sure. Small and kept beats big and missed.</p>
+   <p class="note">Small and kept beats big and missed. Your mentor tells you if they look too big or too small.</p>
    <div class="row"><button class="pri">Save check-in</button>${cur ? `<button type="button" class="sm" id="ckCancel">Cancel</button>` : ""}</div></form>`
   : `<div class="card"><p style="margin-top:0"><b>Saved.</b> Your mentor reads it Sunday evening.</p><div class="row"><button class="sm" id="ckEdit">Edit</button><button class="sm" id="ckClaude">Talk it through with Claude now</button></div></div>`}
   <h2>Past check-ins</h2><div class="list">${past.map(([w, c]) => { const mn = notes.filter(n => n.week === w); return `<div class="card"><b>Week of ${fmt(w)}</b><p class="note" style="margin:4px 0">${esc(c.sum ? statsText(c.sum) : "")}</p>${c.c?.length ? `<p style="margin:4px 0">Commitments: ${c.c.map(esc).join(" · ")}</p>` : ""}${mn.map(n => `<p style="white-space:pre-wrap;margin:8px 0 0;border-left:4px solid var(--ink);padding-left:10px"><b>Mentor:</b> ${esc(n.text)}</p>`).join("")}</div>`; }).join("") || `<div class="empty">Your first check-in shows up here.</div>`}</div>`;
@@ -662,6 +661,7 @@ function fbSave(it, text) {
   D.fb[it.k + ":" + it.id] = {d: today(), ...p, text: text.replace(/\n?SCORES?:[^\n]*\s*$/i, "").trim().slice(0, 4000), len: it.work.length};
   saveD(); return true;
 }
+const gradesFor = k => Object.fromEntries(Object.entries(FBA()).filter(([key]) => key.startsWith(k + ":")).map(([key, v]) => [key.slice(k.length + 1), v]));
 function FBA() { const a = {...(GRADES.items || {})}; for (const [k, v] of Object.entries(D.fb || {})) if (!a[k] || (v.d || "") >= (a[k].d || "")) a[k] = v; return a; }
 const autoOn = () => !!window.DESK_APP && !sample;
 // submissions waiting for Claude: exercises are submitted inside the lesson (courses/<k>.sub), capstones here (dash/main sub)
@@ -806,7 +806,7 @@ document.addEventListener("click", e => {
     return; }
   if (b.id === "ckEdit") { ckOpen = true; rerender(); return; }
   if (b.id === "ckCancel") { ckOpen = false; rerender(); return; }
-  if (b.id === "ckClaude") { const c = D.wk[wkKey()] || {}; const p = `Act as my business mentor. I'm Erik, a beginner in Maine building an AI-assisted marketing service for local small businesses, while studying business, sales, money management and AI automation about ${(weekTarget() / 60).toFixed(1)} hours a week. Here is my weekly check-in. Be direct and specific: say what's working, the one thing most likely to stall me, and whether my commitments are the right ones (suggest better ones if not). Under 250 words.\n\nNumbers: ${statsText(weekStats(wkKey()))}\nWent well: ${c.wins || "-"}\nGot in the way: ${c.block || "-"}\nCommitments: ${(c.c || []).join("; ") || "-"}\nConfidence: ${c.conf || "-"}/10`;
+  if (b.id === "ckClaude") { const c = D.wk[wkKey()] || {}; const p = `Act as my business mentor. I'm Erik, a beginner in Maine building an AI-assisted marketing service for local small businesses, while studying business, sales, money management and AI automation about ${(weekTarget() / 60).toFixed(1)} hours a week. Here is my weekly check-in. Be direct and specific: say what's working, the one thing most likely to stall me, and whether my commitments are the right ones (suggest better ones if not). Under 250 words.\n\nNumbers: ${statsText(weekStats(wkKey()))}\nWent well: ${c.wins || "-"}\nGot in the way: ${c.block || "-"}\nCommitments: ${(c.c || []).join("; ") || "-"}`;
     window.open("https://claude.ai/new?q=" + encodeURIComponent(p), "_blank", "noopener"); return; }
   if (d.ahead) { window.__ahead = true; rerender(); return; }
   if (d.ddone) { if (D.ddone[d.ddone]) delete D.ddone[d.ddone]; else D.ddone[d.ddone] = today(); saveD(); rerender(); return; }
@@ -832,7 +832,7 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   if (e.target.id === "bizForm") { const n = +$("#bN").value; if (n > 0) { blog($("#bT").value, n, $("#bNote").value.trim()); rerender(); } return; }
   if (e.target.id === "ckForm") { const k = wkKey(), c = [0, 1, 2].map(i => $("#ckC" + i).value.trim()).filter(Boolean);
-    D.wk[k] = {d: today(), wins: $("#ckW").value.trim().slice(0, 2000), block: $("#ckB").value.trim().slice(0, 2000), c, conf: Math.max(1, Math.min(10, +$("#ckConf").value || 0)), kept: D.wkKept?.[k] || {}, sum: weekStats(k)};
+    D.wk[k] = {d: today(), wins: $("#ckW").value.trim().slice(0, 2000), block: $("#ckB").value.trim().slice(0, 2000), c, kept: D.wkKept?.[k] || {}, sum: weekStats(k)};
     if (D.ckDraft) delete D.ckDraft[k]; ckOpen = false; saveD(); rerender(); scrollTo(0, 0); return; }
   if (e.target.id === "evForm") { const t = $("#evT").value.trim(); if (!t) return; D.events.push({id: Date.now().toString(36), date: calSel, t}); saveD(); rerender(); }
   if (e.target.id === "noteForm") {
@@ -845,7 +845,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
-  if (/^ck(W|B|C[0-2]|Conf)$/.test(t.id) && !D.wk?.[wkKey()]) { const v = id => $("#" + id)?.value || ""; (D.ckDraft ||= {})[wkKey()] = {wins: v("ckW"), block: v("ckB"), c: [0, 1, 2].map(i => v("ckC" + i)), conf: +v("ckConf") || 7}; saveD(); return; }
+  if (/^ck(W|B|C[0-2]|Conf)$/.test(t.id) && !D.wk?.[wkKey()]) { const v = id => $("#" + id)?.value || ""; (D.ckDraft ||= {})[wkKey()] = {wins: v("ckW"), block: v("ckB"), c: [0, 1, 2].map(i => v("ckC" + i))}; saveD(); return; }
   if (t.dataset.capw) { D.capWork[t.dataset.capw] = t.value.slice(0, 30000); saveD(); return; }
   if (t.id === "noteQ") { noteQ = t.value; rerender(); }
   else if (t.id === "toolQ") { toolQ = t.value; rerender(); }
@@ -881,10 +881,11 @@ addEventListener("message", async e => {
   const m = e.data; if (!m || m.dash !== 1) return;
   const k = Object.keys(frames).find(k => frames[k].contentWindow === e.source); if (!k || k !== m.course) return;
   const reply = (val, err) => { if (m.id) e.source.postMessage({dash: 1, re: m.id, val, err}, "*"); };
-  if (m.op === "get") { await ready; reply(P[k] ?? null); }
+  if (m.op === "get") { await ready; reply(P[k] ? {...P[k], cg: gradesFor(k)} : null); }
+  else if (m.op === "desk") { const [to, id] = String(m.args?.to || "").split("|"); if (to === "feedback") { fbSel = id ? k + "|" + id : fbSel; fbMsg = ""; } if (views.some(v => v[0] === to)) location.hash = to; }
   else if (m.op === "set") {
     const d = m.args?.d; if (!d || typeof d !== "object") return reply(null, "bad");
-    P[k] = d; cacheP(); sync(); rail();
+    delete d.cg; P[k] = d; cacheP(); sync(); rail();
     // kept on this device and marked pending, so the course always counts it as saved; syncing happens here
     write("courses/" + k).then(() => { reply(true); showNet(); }, () => { reply(true); showNet(); });
   }

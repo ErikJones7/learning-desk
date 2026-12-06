@@ -242,7 +242,7 @@ ${VIZ.forces({title:"The four forces on every switch", sub:"A switch happens onl
 <p>Notice: no pitch yet. The owner calculated the cost ($4,000 a month) and said it out loud. An $800 service now looks small. Then: "Would it make sense for me to show you how the text-back works on Thursday at 4?"</p>`,
  drill:`<ol><li>Generate your call script. Read it aloud 3 times, timing yourself. Cut anything that takes more than 20 minutes.</li>
 <li>Objection reps: open the Objection bank, press "Practice," and answer 5 random objections out loud using LAER. Then type your best one and ask the tutor to grade it.</li>
-<li>Role-play a full call with the tutor (ask it to play a skeptical owner). Score yourself with the Call scorecard.</li></ol>`,
+<li>Role-play a full call with the tutor (ask it to play a skeptical owner). Write it up in the Call scorecard; Claude scores it.</li></ol>`,
  exercise:{prompt:"Book and hold one real discovery call with a Maine business owner (it can be a practice call; tell them you're learning). Score it on the Call scorecard. Write here: the 3 problems you found, the cost they named, the objection, and the next step.", tool:"callscript"},
  quiz:[
   {q:"In SPIN, which questions make the cost of a problem real?", o:["Situation","Problem","Implication","Need-payoff"], a:2, why:"Implication questions explore consequences and cost."},

@@ -167,6 +167,35 @@ $("#lnT").addEventListener("input", e => { const s = st(); if (!s || !lnId) retu
   $("#lnS").textContent = "Saving…"; clearTimeout(lnTimer); lnTimer = setTimeout(() => { persist(); $("#lnS").textContent = "Saved."; }, 500); });
 const lnShow = () => { const id = curLesson(); lnBtn.hidden = !id; if (!id && !lnPanel.hidden) lnPanel.hidden = true; if (id && lnId && id !== lnId && !lnPanel.hidden) lnOpen(true); };
 
+/* Claude scoring (Erik, 2026-12-06: no self-scoring anywhere). Anything that used to be rated by Erik is submitted and
+   scored by Claude's background grader. The Learning Desk hands this course its grades as S.cg (read-only, keyed without
+   the course prefix: "L1", "tool:ideas", "call:<id>", lesson ids). Submissions go in S.sub[key] = {at, len}. */
+const today_ = () => new Date().toISOString();
+const csState = key => { const s = st() || {}, g = s.cg?.[key], sb = s.sub?.[key];
+  if (sb && (!g || !g.sub || g.sub < sb.at)) return {pending: true, g};
+  return {g}; };
+const csMsg = key => { const {pending, g} = csState(key);
+  return pending ? "Submitted. Claude scores it within about 2 hours (8 AM to midnight)." : g ? `Scored by Claude on ${g.d}. Change it and submit again for a new score.` : "Claude scores this after you submit it."; };
+window.__cs = {
+  get: key => st()?.cg?.[key] || null,
+  state: csState,
+  btn: (key, label = "Submit for Claude to score") => `<div class="row cs" style="align-items:center;gap:10px;margin:10px 0"><button type="button" data-cssub="${esc(key)}">${st()?.sub?.[key] ? "Resubmit for scoring" : esc(label)}</button><span class="note" data-csmsg="${esc(key)}" role="status">${esc(csMsg(key))}</span></div>`,
+  cell: (key, rowKey, j) => { const v = st()?.cg?.[key]?.rows?.[rowKey]?.[j]; return v == null ? `<span class="note" title="Claude scores this after you submit">–</span>` : `<b>${esc(v)}</b>`; },
+  cap: (Lid, crit) => { const g = st()?.cg?.[Lid];
+    const body = g ? `<p class="score">Claude's score: ${g.tot} / 20 · ${g.pass ? "Pass" : "Revise and resubmit"}</p><p class="note">${crit.map(c => `${esc(c)} ${g.scores?.[c] ?? "–"}`).join(" · ")}</p>` : `<p class="score">Not scored yet</p>`;
+    return body + `<div class="row" style="gap:10px;align-items:center"><button type="button" data-desk="feedback|${esc(Lid)}">${g ? "See feedback or resubmit" : "Write and submit it"}</button><span class="note">Claude scores it against the rubric. You don't score yourself.</span></div>`; },
+  submit: (key, work) => { const s = st(); if (!s) return; (s.sub ||= {})[key] = {at: today_(), len: JSON.stringify(work ?? "").length}; persist(); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cssub],[data-desk]"); if (!b) return;
+  if (b.dataset.desk) { e.preventDefault(); e.stopPropagation(); try { window.parent.postMessage({dash: 1, course: document.querySelector("script[data-course]")?.dataset.course || "", op: "desk", args: {to: b.dataset.desk}}, "*"); } catch (er) {} return; }
+  e.preventDefault(); e.stopPropagation();
+  const key = b.dataset.cssub, s = st(); if (!s) return;
+  const work = key.startsWith("tool:") ? s.tools?.[key.slice(5)] : key.startsWith("call:") ? (s.calls || []).find(c => "call:" + c.id === key) : null;
+  window.__cs.submit(key, work); b.textContent = "Resubmit for scoring";
+  document.querySelectorAll(`[data-csmsg="${CSS.escape(key)}"]`).forEach(m => m.textContent = csMsg(key));
+}, true);
+
 let rT = null;
 const scan = () => { lnShow(); document.querySelectorAll("#practice:not([data-done='1'])").forEach(fill); document.querySelectorAll("[data-lt]:empty").forEach(showTime); clearTimeout(rT); rT = setTimeout(restoreDrafts, 60); };
 new MutationObserver(scan).observe(document.body, {childList: true, subtree: true});

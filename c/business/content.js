@@ -142,9 +142,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <ul><li>"Selling AI to businesses" becomes "I help Maine roofers stop losing jobs from missed calls by texting back every missed call within 2 minutes."</li>
 <li>"Affiliate marketing" becomes "I help new kayak buyers in Maine pick gear by reviewing local rental-shop kayaks, paid by affiliate links."</li>
 <li>"TikTok Shop" becomes "I help Maine craft makers sell online by running their TikTok Shop for a share of sales."</li></ul>
-<p>Write 20 ideas fast (10 is enough to start), then score each 1 to 5 on five filters.</p>
+<p>Write 20 ideas fast (10 is enough to start), then put them in the Idea scorer, where Claude scores each 1 to 5 on five filters.</p>
 <h3>Why the scores aren't arbitrary</h3>
-<p>You're not measuring anything precisely. You're <b>ranking</b> ideas against each other, and each score is a guess you write a reason for, so you can check it later in interviews. Use these anchors so a 4 means the same thing every time:</p>
+<p>You're not measuring anything precisely. You're <b>ranking</b> ideas against each other. In the Idea scorer, Claude scores your ideas against these anchors, so a 4 means the same thing every time and the scores aren't your own guesses. Your job is to check its reasons in interviews:</p>
 <table class="t"><tr><th>Filter</th><th>5</th><th>3</th><th>1</th></tr>
 <tr><td>Pain</td><td>They already spend money or hours on it every month, and complain about it</td><td>Annoying, but they live with it</td><td>Nice to have; nobody's asked for it</td></tr>
 <tr><td>Ability to pay</td><td>Businesses that already pay for similar help</td><td>Could pay, but tight budgets</td><td>No money or no budget for it</td></tr>
@@ -166,9 +166,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
 <li><b>Cost 5:</b> a texting service and software run under $100 a month.</li>
 <li><b>Speed 4:</b> a first pilot could start within a month of the first conversations.</li></ul>
 <p>Each reason is a claim you can check. If interviews show contractors rarely miss calls, Pain drops and the ranking changes. That's the scorer doing its job.</p>`,
- exercise:{prompt:`List at least 10 ideas (20 is the goal), each written as <i>"I help [who] with [problem] by [offer]."</i> Open the Idea scorer tool, replace the 5 sample ideas with yours, and score each one using the anchors table. Then paste your top 3 here, using this line for each:<br>
-<i>Idea: ___. Total: ___. Highest score: ___ because ___. Lowest score: ___ because ___. Question to ask in interviews: ___.</i><br>
-<b>A strong answer has:</b> 10+ ideas that each name a customer and a problem, scores that follow the anchors, a reason for the highest and lowest score on each top idea, and one interview question per idea.`, tool:"ideas"},
+ exercise:{prompt:`List at least 10 ideas (20 is the goal), each written as <i>"I help [who] with [problem] by [offer]."</i> Open the Idea scorer tool, replace the 5 sample ideas with yours, and tap Submit so Claude scores each one using the anchors table. When the scores are back, paste your top 3 here, using this line for each:<br>
+<i>Idea: ___. Total: ___. Highest score: ___ and do you agree? ___. Lowest score: ___ and do you agree? ___. Question to ask in interviews: ___.</i><br>
+<b>A strong answer has:</b> 10+ ideas that each name a customer and a problem, Claude's scores for each, a reason you agree or disagree with the highest and lowest score on each top idea, and one interview question per idea.`, tool:"ideas"},
  quiz:[
   {q:"Which idea source is usually strongest?", o:["A totally new invention","A problem real customers already spend time or money on","Whatever is trending online","An idea with no competitors"], a:1, why:"Existing spending proves the need."},
   {q:"No competitors at all usually means:", o:["A guaranteed win","There may be no market, so check carefully","You should raise money","You can charge anything"], a:1, why:"Competition often proves demand exists."},
@@ -178,9 +178,9 @@ What surprised me: ___. The number I'm least sure of is ___, and I'll check it b
  ],
  practice:[
   {"t":"num","q":"An idea scores Pain 4, Ability to pay 3, Edge 2, Startup cost 5, Speed 4. What is its total?","a":18,"unit":"points","why":"4 + 3 + 2 + 5 + 4 = 18 out of 25."},
-  {"t":"order","q":"Put the idea-choosing steps in order.","items":["Write each idea as \"I help [who] with [problem] by [offer]\"","Score each on the five filters using the anchors","Write a reason for each idea's highest and lowest score","Pick your top 3","Turn any doubtful score into an interview question"],"why":"Sharpen, score, justify, narrow, then take the doubts into interviews."},
+  {"t":"order","q":"Put the idea-choosing steps in order.","items":["Write each idea as \"I help [who] with [problem] by [offer]\"","Get each scored on the five filters using the anchors","Write a reason for each idea's highest and lowest score","Pick your top 3","Turn any doubtful score into an interview question"],"why":"Sharpen, score, justify, narrow, then take the doubts into interviews."},
   {"t":"spot","q":"Idea: \"I help Maine dentists fill cancelled appointments with an automatic waitlist text.\" Which score breaks the anchors?","steps":["Pain 4: each cancellation is lost money, every week","Ability to pay 4: dental offices already pay for software","Startup cost 1: texting software costs about $50 a month","Speed 3: a first pilot in 1 to 3 months"],"a":2,"why":"Startup cost under $500 scores a 5, not a 1. A 1 is for ideas that cost over $20,000 to start."},
-  {"t":"write","kind":"teach","q":"Turn \"Amazon FBA\" (or any model from your own list) into a real idea sentence. Then score it on one filter and give your reason.","starter":"I help ... with ... by ...","look":["Names a specific customer","Names a problem they have","Names the offer","Gives a 1 to 5 score that matches the anchors, with a reason"]},
+  {"t":"write","kind":"teach","q":"Turn \"Amazon FBA\" (or any model from your own list) into a real idea sentence. Then name the filter it's weakest on and why.","starter":"I help ... with ... by ...","look":["Names a specific customer","Names a problem they have","Names the offer","Names the weakest filter with a concrete reason"]},
   {"t":"write","kind":"explain","q":"Why does an idea with no competitors at all worry experienced owners?","look":["Competitors are evidence that people already pay for this","No competitors can mean no market","Says to check carefully before assuming a win"]}
  ],
  sources:[["SBA Office of Advocacy: Maine 2025 small business profile","https://advocacy.sba.gov/wp-content/uploads/2025/06/Maine_2025-State-Profile.pdf"]]},
