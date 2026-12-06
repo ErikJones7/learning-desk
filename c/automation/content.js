@@ -79,7 +79,7 @@ ${VIZ.funnel({title:"From missed calls to recovered jobs, per month", sub:"The f
  ],
  sources:[["Twilio: US voice pricing","https://www.twilio.com/en-us/voice/pricing/us"],["Twilio: US SMS pricing","https://www.twilio.com/en-us/sms/pricing/us"],["Anthropic: Building effective agents (start with the simplest solution)","https://www.anthropic.com/research/building-effective-agents"]]},
 
-"1.2": {title:"How automation platforms work", mins:45, split:[5,12,30], exMins:30,
+"1.2": {title:"How automation platforms work", mins:50, split:[7,12,30], exMins:30,
  skill:"Explain triggers, actions, filters, and data mapping, pick the right platform for a job, and predict its monthly platform cost.",
  core:`<p>Every automation platform, from Zapier to a custom agent, has the same anatomy:</p>
 <table class="t"><tr><th>Part</th><th>What it is</th><th>Example</th></tr>
@@ -97,7 +97,20 @@ ${VIZ.funnel({title:"From missed calls to recovered jobs, per month", sub:"The f
 <tr><td>n8n</td><td>Complex logic, AI agents, self-hosting</td><td>Executions: one full run, however many steps it has</td><td>Cloud Starter: 2,500 executions for €20 a month billed yearly. Self-hosted community edition is free software, but you run and secure the server</td></tr>
 <tr><td>Twilio Studio</td><td>Phone and text flows inside Twilio</td><td>Usage inside your Twilio account</td><td>Check Twilio's current Studio pricing</td></tr></table>
 <p><b>Why the pricing model matters.</b> A 5-step workflow that runs 400 times a month is about 1,600 to 2,000 Zapier tasks (the trigger is free, filters are free), roughly 2,000 Make credits, and exactly 400 n8n executions. Long workflows get expensive on per-step pricing.</p>
-<p><b>Recommendation for you:</b> learn on n8n Cloud, because its per-run pricing suits multi-step builds and its AI nodes are strong, and know Zapier well enough to work in a client's existing account. For clients, choose the platform the client can keep paying for and that you (or the next person) can maintain.</p>`,
+<p><b>Recommendation for you:</b> learn on n8n Cloud, because its per-run pricing suits multi-step builds and its AI nodes are strong, and know Zapier well enough to work in a client's existing account. For clients, choose the platform the client can keep paying for and that you (or the next person) can maintain.</p>
+<div class="card lime"><h3 style="margin-top:0">How to: open the two accounts you'll build with</h3>
+<p>Do this before lesson 1.5. It takes about 30 minutes, plus a few days of waiting for text approval, so start early.</p>
+<p><b>Twilio (phone calls and texts)</b></p>
+<ol><li><b>Sign up</b> at twilio.com with your email and your cell number. No credit card is needed for the free trial.</li>
+<li><b>Know the trial limits.</b> The trial lasts 30 days and includes small free amounts (100 texts and 75 voice minutes). You can only call or text up to 5 <i>verified</i> numbers (numbers you've confirmed with a code; yours is verified at signup), and trial texts must use Twilio's sample wording. That's enough to see a call forwarded, but not to send your own text-back message.</li>
+<li><b>Upgrade when you're ready to build.</b> Click Upgrade in the Console and add a small prepaid balance. Upgrading removes the 5-number and sample-wording limits.</li>
+<li><b>Buy a number:</b> Phone Numbers → Buy a number. Search area code 207 for Maine, and pick one that lists both Voice and SMS. It costs $1.15 a month.</li>
+<li><b>Register for texting (10DLC):</b> Messaging → Regulatory compliance. With no business tax ID (EIN) yet, choose <b>Sole Proprietor</b>: Twilio texts a code to your own cell, and you reply within 24 hours. Then register one campaign: what you'll text, 2 sample messages, how people agree to get texts, and links to a privacy policy and terms page (a simple page on your website works). Brand approval usually takes minutes; campaign review takes up to 5 business days. A Sole Proprietor campaign can use only 1 phone number. Until it's approved, US carriers block your texts, so build and test with email alerts in the meantime.</li></ol>
+<p><b>n8n Cloud (workflows)</b></p>
+<ol><li><b>Sign up</b> at n8n.io for the free trial: 14 days of the Pro plan, limited to 1,000 executions.</li>
+<li><b>Plan around the end date.</b> If you don't upgrade, the trial ends with no charge and n8n deletes your workspace; you have 90 days to download your workflows. So start the trial the week you build, not before, and download each workflow (the menu's Download option saves a file) when it works.</li>
+<li><b>Connect Twilio</b> once under Credentials, using the Account SID and Auth Token from your Twilio Console's home page. Never paste them anywhere else (lesson 1.3).</li></ol>
+<p class="note">Menus move. If a name above doesn't match, search the Twilio or n8n docs for the step. Limits and prices are from the vendors' pages in December 2026.</p></div>`,
  example:`<p><b>Worked example: what platform fees does a missed-call text-back add?</b> The workflow: webhook trigger → filter (no-answer, busy, or failed) → send text to caller → text the owner → add a row to Google Sheets. That's 3 actions per run.</p>
 <ul><li>The shop gets about 304 calls a month (140 every two weeks), and every one ends at the webhook. 82 are missed and pass the filter.</li>
 <li>On Zapier, only the 82 that pass the filter use tasks: 82 × 3 = <b>246 tasks</b>. Fits in Pro's 750.</li>
@@ -229,7 +242,7 @@ ${VIZ.tree({title:"Is this automated text allowed?", sub:"A summary of the rules
  ],
  sources:[["FCC 2015 TCPA Declaratory Ruling and Order, Federal Register (one-time on-demand texts, revocation by reasonable means)","https://www.federalregister.gov/documents/2015/10/09/2015-25682/rules-and-regulations-implementing-the-telephone-consumer-protection-act-of-1991-et-al"],["47 CFR 64.1200, delivery restrictions (consent, time of day, opt-outs)","https://law.cornell.edu/cfr/text/47/part-64/subpart-L"],["Troutman Pepper: FCC revises TCPA revocation of consent rules (September 2026)","https://www.troutman.com/insights/fcc-revises-tcpa-revocation-of-consent-rules-that-were-set-to-go-into-effect-in-january/"],["Twilio: A2P 10DLC fees","https://support.twilio.com/hc/en-us/articles/1260803965530"],["Twilio: A2P 10DLC overview","https://www.twilio.com/docs/messaging/compliance/a2p-10dlc"],["Twilio: SMS character limits and segments","https://twilio.com/docs/glossary/what-sms-character-limit"],["Twilio: US SMS pricing and carrier fees","https://www.twilio.com/en-us/sms/pricing/us"]]},
 
-"1.5": {title:"Build: missed-call text-back", mins:75, split:[5,10,60], exMins:60, rw:true,
+"1.5": {title:"Build: missed-call text-back", mins:75, split:[6,10,60], exMins:60, rw:true,
  skill:"Build, test, and launch a missed-call text-back on a real phone line, with logging and an owner alert.",
  core:`<p>This is the automation most local service businesses feel immediately, and it's your first product. Build it on your own business number before you ever build one for a client.</p>
 <h3>How it works</h3>
@@ -254,7 +267,10 @@ ${VIZ.flow({title:"The call path (Path B)", sub:"Filter on DialCallStatus, the o
 <li><b>The owner's own numbers and known spam.</b> Keep a skip list.</li>
 <li><b>After hours.</b> Use a different text: "We're closed now and will call you back after 7 AM."</li>
 <li><b>Opt-outs.</b> Twilio handles STOP, UNSUBSCRIBE, and similar keywords on your number by default (Advanced Opt-Out). Also treat "don't text me" replies as an opt-out (lesson 1.4).</li>
-<li><b>Duplicate webhooks.</b> If your workflow responds slowly, the sender may try again. Use <code>CallSid</code> as the row ID and skip any you've already logged.</li></ul>`,
+<li><b>Duplicate webhooks.</b> If your workflow responds slowly, the sender may try again. Use <code>CallSid</code> as the row ID and skip any you've already logged.</li></ul>
+<div class="card lime"><h3 style="margin-top:0">Before you start</h3>
+<p>You need a Twilio account with a number and texting registration, and an n8n Cloud account. If you don't have them yet, follow the how-to in <a href="#l-1-2">lesson 1.2</a> first. Texting approval can take up to 5 business days.</p>
+<p><b>No running business yet? Use the practice path.</b> This build assumes a business phone line that customers call. If you don't have one, your new Twilio number <i>is</i> the business line: forward it to your cell, then call it from a second phone (a friend's, with permission, or a family member's) and let it ring out. Everything in this lesson works the same way. Add the people who help you test to the skip list once you're done, and never text anyone who hasn't agreed to test. When you start a real business, you keep the same build and point the business's calls at it.</p></div>`,
  example:`<p><b>Worked example: the build spec for Path B</b> (what you'd write before building).</p>
 <pre class="out">NAME      Missed-call text-back v1 · client: my own business
 TRIGGER   Twilio &lt;Dial action&gt; webhook → n8n
@@ -273,7 +289,7 @@ TESTS     10 cases in the Test log before go-live</pre>
  drill:`<ol><li>Draw the flow on paper with every branch: answered, no-answer, busy, failed, landline, repeat caller, after hours.</li>
 <li>Which field do you filter on, and which value would wrongly let an answered call through if you used CallStatus instead? (DialCallStatus. CallStatus is "completed" either way.)</li>
 <li>Write the after-hours text in under 160 plain characters.</li></ol>`,
- exercise:{prompt:"Build the missed-call text-back on your own business number using Path A or B. Before going live, run the 10 cases in the Test log. Paste your build spec here, and note which path you chose and why.", tool:"spec"},
+ exercise:{prompt:"Build the missed-call text-back on your own business number using Path A or B (no business line yet? use the practice path above). Before going live, run the 10 cases in the Test log. Paste your build spec here, and note which path you chose and why.", tool:"spec"},
  quiz:[
   {q:"A customer calls and the owner answers. What should DialCallStatus show?", o:["no-answer","completed","failed","busy"], a:1, why:"An answered, finished forwarded call is completed; only no-answer, busy, or failed should trigger a text."},
   {q:"The same number calls 3 times in 10 minutes. The automation should send:", o:["3 texts","1 text","No texts","A marketing text"], a:1, why:"Dedupe by number over a window so customers aren't spammed."},
@@ -288,7 +304,7 @@ TESTS     10 cases in the Test log before go-live</pre>
  ],
  sources:[["Twilio: TwiML &lt;Dial&gt; (timeout, action URL, DialCallStatus)","https://www.twilio.com/docs/voice/twiml/dial"],["Twilio: How to handle no-answer and busy status when forwarding calls","https://support.twilio.com/hc/en-us/articles/15274106349723-How-to-Handle-No-Answer-and-Busy-Status-With-a-Python-Flask-Server-When-Call-Forwarding"],["Twilio: Handle no-answer scenarios with voicemail and callback (tutorial)","https://www.twilio.com/en-us/blog/developers/tutorials/no-answer-pickup-scenarios-with-voicemail-and-callack-using-twilio-voice"],["Twilio: US voice pricing","https://www.twilio.com/en-us/voice/pricing/us"]]},
 
-"1.6": {title:"Build: review requests", mins:60, split:[4,10,45], exMins:45, rw:true,
+"1.6": {title:"Build: review requests", mins:60, split:[5,10,45], exMins:45, rw:true,
  skill:"Automate a review request after every completed job, within Google's review policy and the FTC's rule on reviews, and measure the result.",
  core:`<p>Reviews drive local search rankings and win the next customer. Most owners mean to ask and forget. An automation asks every time, which is exactly what the rules want: ask everyone, the same way.</p>
 <h3>The build</h3>
@@ -304,7 +320,13 @@ ${VIZ.timeline({title:"One customer's path through the review build", items:[{w:
 <li><b>No incentives for reviews</b> on Google, and under the FTC's rule (16 CFR Part 465) no incentives conditioned on the review being positive. No fake reviews, including AI-written ones, and no suppressing negative ones.</li>
 <li><b>Texting consent.</b> The customer gave their number for the job. A single request about that job is lower risk than marketing, but it's not clearly informational. The conservative path: add a line at booking ("We'll text appointment updates and a link to review us; reply STOP any time") and include opt-out wording in the request.</li></ul>
 <h3>What to measure</h3>
-<p>Requests sent, link clicks (if you use a tracked short link), and new Google reviews per month, which you can read in the Business Profile. Compare the 60 days before launch with the 60 days after. That before-and-after is your case study (and the Level 2 proof).</p>`,
+<p>Requests sent, link clicks (if you use a tracked short link), and new Google reviews per month, which you can read in the Business Profile. Compare the 60 days before launch with the 60 days after. That before-and-after is your case study (and the Level 2 proof).</p>
+<div class="card lime"><h3 style="margin-top:0">No completed jobs yet? Use the practice path</h3>
+<p>This build assumes real jobs and a Google Business Profile. To practice without them:</p>
+<ol><li>Make a sheet called "Completed jobs" and add test rows by hand. Use only your own number or numbers of people who agreed to help test.</li>
+<li>In the text, use a placeholder link (a page on your own website, or example.com) instead of a Google review link.</li>
+<li>Never ask anyone to post a real review for work that didn't happen. That's a fake review, banned by the FTC rule and Google's policy.</li></ol>
+<p>When you have real customers, swap the placeholder for the real "Ask for reviews" link and switch the trigger to the real job list. The before-and-after measurement starts then.</p></div>`,
  example:`<p><b>Worked example: the HVAC shop from lesson 1.1.</b> 120 completed jobs a month, 4 new Google reviews a month before automation (from the Business Profile).</p>
 <ul><li>Requests: 120 minus about 10% repeat customers inside 90 days = <b>108 texts a month</b>. Cost: 108 × about $0.012 = $1.30, plus platform runs.</li>
 <li>${guess("10% to 15% of people asked leave a review")}: <b>11 to 16 reviews a month</b>, 3 to 4 times the baseline. You'll replace that guess with the client's real rate after 60 days.</li>
@@ -312,7 +334,7 @@ ${VIZ.timeline({title:"One customer's path through the review build", items:[{w:
  drill:`<ol><li>Which is allowed? (a) Send all customers the review link. (b) Ask "How did we do, 1 to 5?" and send only 4s and 5s to Google. (c) Offer $10 off for a 5-star review. (Only a.)</li>
 <li>Find the "Ask for reviews" link for any Business Profile you manage, or read Google's help page on creating one.</li>
 <li>Write the filter rules for this build in plain English, then as conditions in your platform.</li></ol>`,
- exercise:{prompt:"Build the review request automation for your own business (trigger: a new row in a 'Completed jobs' sheet). Run 5 test rows with your own phone. Record your before-launch review count and set a reminder to compare at 60 days.", tool:"spec"},
+ exercise:{prompt:"Build the review request automation for your own business (trigger: a new row in a 'Completed jobs' sheet). Run 5 test rows with your own phone. If you have real customers, record your before-launch review count and set a reminder to compare at 60 days; if you're on the practice path, use a placeholder link and write down the date you'll switch to real jobs.", tool:"spec"},
  quiz:[
   {q:"A 'Were you happy?' step that sends only happy customers to Google is:", o:["Smart marketing","Review gating, against Google's policy","Required by the FTC","Fine if you disclose it"], a:1, why:"Google prohibits selectively soliciting positive reviews."},
   {q:"Under the FTC's 2024 rule, which is prohibited?", o:["Asking every customer for a review","Offering a discount only for positive reviews","Responding to reviews","Showing reviews on your site"], a:1, why:"Incentives conditioned on sentiment are banned."},

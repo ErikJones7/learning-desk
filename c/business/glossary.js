@@ -1579,6 +1579,43 @@ window.GLOSSARY = [
 [
 "marketplace credit",
 "A federal tax credit that lowers the monthly cost of health insurance bought on HealthCare.gov (the Health Insurance Marketplace)."
+],
+[
+"data stream",
+"In GA4, the connection between your Analytics property and one website or app. It gives you the Measurement ID.",
+{
+"alias": [
+"web data stream"
+]
+}
+],
+[
+"Measurement ID",
+"The code starting with G- that tells Google Analytics which property your website's visits belong to.",
+{
+"cs": true
+}
+],
+[
+"enhanced measurement",
+"A GA4 setting that records page views, scrolls, outbound clicks, and form use automatically, without extra code."
+],
+[
+"repeat rate",
+"The share of customers who come back and buy again within a set time, such as 90 days."
+],
+[
+"average order",
+"Total sales divided by the number of orders: how much a typical purchase is worth.",
+{
+"alias": [
+"average order value"
+]
+}
+],
+[
+"domain name",
+"Your website's address, like mainebikes.com. You rent it yearly from a registrar."
 ]
 ];
 /* Tap glossary UI (appended to glossary.js by build_gloss.py; do not load on its own).
