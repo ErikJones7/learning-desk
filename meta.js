@@ -158,6 +158,42 @@ window.DASH_META = [
    [
     "scorecard",
     "Call scorecard"
+   ],
+   [
+    "outreach",
+    "Outreach sequence builder"
+   ],
+   [
+    "gbp",
+    "Google profile and reviews audit"
+   ],
+   [
+    "keywords",
+    "Keyword map"
+   ],
+   [
+    "emailseq",
+    "Email welcome sequence planner"
+   ],
+   [
+    "pipeline",
+    "Pipeline tracker"
+   ],
+   [
+    "proposal",
+    "Proposal builder"
+   ],
+   [
+    "negotiation",
+    "Negotiation planner"
+   ],
+   [
+    "adsbudget",
+    "Google Ads budget planner"
+   ],
+   [
+    "mktplan",
+    "Marketing plan and budget"
    ]
   ],
   "crit": null,
@@ -380,7 +416,21 @@ window.DASH_META = [
    "1.4",
    "1.5",
    "1.6",
-   "1.8"
+   "1.8",
+   "2.1",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.7",
+   "2.8",
+   "3.1",
+   "3.2",
+   "3.5",
+   "3.6",
+   "3.8",
+   "4.2",
+   "4.3"
   ]
  }
 ];

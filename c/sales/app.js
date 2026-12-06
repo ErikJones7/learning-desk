@@ -62,7 +62,10 @@ const skimSet = () => { // lessons where every diagnostic question was right
 const TOOLS = [
  ["funnel","Funnel calculator"],["channels","CAC and LTV by channel"],["abtest","A/B test checker"],["tracker","Campaign tracker"],
  ["utm","UTM link builder"],["jtbd","Switch interview script"],["positioning","Positioning canvas"],["offer","Offer builder"],
- ["copy","Copy drafter"],["swipe","Swipe file"],["callscript","Discovery call script"],["objections","Objection bank"],["scorecard","Call scorecard"]];
+ ["copy","Copy drafter"],["swipe","Swipe file"],["callscript","Discovery call script"],["objections","Objection bank"],["scorecard","Call scorecard"],
+ ["outreach","Outreach sequence builder"],["gbp","Google profile and reviews audit"],["keywords","Keyword map"],["emailseq","Email welcome sequence planner"],
+ ["pipeline","Pipeline tracker"],["proposal","Proposal builder"],["negotiation","Negotiation planner"],
+ ["adsbudget","Google Ads budget planner"],["mktplan","Marketing plan and budget"]];
 const toolName = k => (TOOLS.find(t => t[0] === k) || [, k])[1];
 
 function rail(active) {
@@ -213,6 +216,26 @@ function vLesson(id) {
 /* ---------- form tools ---------- */
 const ncdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2); const p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const FT = {
+ adsbudget: {title:"Google Ads budget planner", lede:"Set the target cost per lead from what a lead is worth, then see what a budget buys (lesson 4.1). Google can spend up to 2 × the daily budget on one day, but no more than 30.4 × it in a month. Starts with the Kettle Cove Plumbing sample.",
+  f:[["budget","Monthly budget ($)",900],["cpc","Cost per click ($)",5.26,"WordStream 2025 median, all industries. Use Keyword Planner for your searches."],["conv","Visitors who become leads (%)",7.52,"WordStream 2025 median. Your landing page changes this most."],["close","Leads who become customers or jobs (%)",40,"Guess until you have 10 or more leads"],["value","Gross profit or contribution per sale ($)",200,"For a retainer client, use lifetime contribution"],["target","Your target cost per lead ($)",50,"Set below break-even to leave room for error"]],
+  c:v => {const daily=v.budget/30.4, clicks=v.budget/v.cpc, perDay=daily/v.cpc, leads=clicks*v.conv/100, cpl=v.budget/leads, sales=leads*v.close/100, be=v.value*v.close/100, need=v.budget/v.target, convNeed=need/clicks*100;
+   return {label:"Expected cost per lead", big:money(cpl), bad:cpl>v.target,
+   rows:[["Average daily budget",money(daily)],["Most it can spend in a month",money(daily*30.4)],["Clicks a month",num(clicks,0)],["Clicks a day",num(perDay,1)],["Leads a month",num(leads,1)],["Customers or jobs a month",num(sales,1)],["Break-even cost per lead",money(be)],["Conversion rate needed to hit target",pct(convNeed/100,1)],["Gross profit from those sales",money(sales*v.value)]],
+   note:(v.target>be?"Your target is above break-even: lower it. ":"")+(perDay<5?"Fewer than about 5 clicks a day: cut to your best few keywords or raise the budget, or the campaign learns too slowly. ":"")+(cpl>v.target?`Over target. To hit ${money(v.target)} you'd need about ${pct(convNeed/100,1)} of visitors to become leads, or a lower cost per click. Fix the landing page (lesson 1.5) before raising the budget.`:"On target on paper. Set a stop rule: judge again after 10 or more real leads.")};}},
+ mktplan: {title:"Marketing plan and budget", lede:"Build a yearly budget from your customer goal and what a customer is worth, split it between brand and activation, and weight it toward your season, a month ahead (lesson 4.5). Starts with Pine Coast Marketing.",
+  f:[["goal","New customers wanted this year",10],["life","Lifetime contribution per customer ($)",6912,"Pine Coast: $576 × 12 months"],["cac","Planned cost per customer ($)",1165,"From the Funnel calculator or your tracker"],["tools","Yearly tools and memberships ($)",600],["act","Share for activation (%)",70,"A starting guess. Small budgets usually put most paid dollars here."],["peakm","Peak months a year",0,"0 if no strong season. Harbor: 4. Balsam: 2."],["peaksh","Share of budget in the peak plus the month before (%)",0,"Harbor: 70"],["cash","Cash you can put into marketing before it pays back ($)",3000]],
+  c:v => {const afford=v.life/3, budget=v.goal*v.cac+v.tools, monthly=budget/12, hot=v.peakm>0?v.peakm+1:0, hotM=hot?budget*v.peaksh/100/hot:monthly, coldM=hot&&hot<12?budget*(1-v.peaksh/100)/(12-hot):monthly, payback=v.life&&v.cac?v.cac/(v.life/12):NaN;
+   return {label:"Yearly marketing budget", big:money(budget), bad:v.cac>afford||budget/12*Math.min(3,Math.max(1,payback))>v.cash,
+   rows:[["Affordable cost per customer (lifetime ÷ 3)",money(afford)],["Planned cost per customer",money(v.cac)],["Activation",money(budget*v.act/100)],["Brand",money(budget*(1-v.act/100))],["Average per month",money(monthly)],[hot?"Per month in peak + month before":"Even monthly",money(hotM)],[hot?"Per month the rest of the year":"",hot?money(coldM):""],["Months for one customer to pay back",num(payback,1)]].filter(r=>r[0]),
+   note:(v.cac>afford?"Your planned cost per customer is above what a customer is worth ÷ 3. Lower it (better offer, page, or channel) or lower the goal. ":"")+(budget/12*Math.min(3,Math.max(1,payback))>v.cash?"Cash check: you'd spend more before payback than the cash you set aside. Start smaller and raise the budget only after cost per customer holds for 2 months. ":"Cash check passes. ")+"Write a rule for raising and cutting spend, and review monthly against your pipeline."};}},
+ gbp: {title:"Google profile and reviews audit", lede:"Compare a Google Business Profile with the top competitor in the map pack, using Google's own ranking factors: relevance, distance, prominence (lesson 2.2). Starts with the Kettle Cove Plumbing sample.",
+  f:[["cat","Primary category matches the main service? (1 yes, 0 no)",0],["svc","Services or products listed",0],["photos","Photos on the profile",3],["rev","Your total reviews",23],["rating","Your average rating",4.6],["rev90","Your reviews in the last 90 days",1],["reply","Share of reviews you've replied to (%)",0],["crev","Competitor's total reviews",187],["crev90","Competitor's reviews in the last 90 days",14],["askrate","Share of asked customers who leave a review (%)",25,"Guess. Measure your own after 20 asks."],["custs","Customers you serve per week",6]],
+  c:v => {const gapQ=Math.max(0,v.crev90-v.rev90), asksQ=gapQ/(v.askrate/100), perWk=asksQ/13, cover=v.custs*13*(v.askrate/100);
+   const fixes=[]; if(!v.cat) fixes.push("Fix the primary category (free, fastest relevance gain)"); if(v.svc<5) fixes.push("List every service or product"); if(v.reply<80) fixes.push("Reply to every review, starting with the oldest unanswered"); if(v.rev90<v.crev90) fixes.push(`Ask every customer for a review: about ${num(Math.ceil(perWk),0)} asks a week`); if(v.photos<20) fixes.push("Add 2 real job or product photos a week");
+   const yearsBehind=v.crev90>v.rev90?(v.crev-v.rev)/((v.rev90+gapQ)*4):NaN;
+   return {label:"Extra review asks needed each week to keep pace", big:num(Math.ceil(perWk),0), bad:perWk>v.custs,
+   rows:[["Review gap per quarter",num(gapQ,0)],["Extra asks per quarter",num(Math.ceil(asksQ),0)],["Reviews you'd get asking every customer, per quarter",num(cover,0)],["Total review gap now",num(Math.max(0,v.crev-v.rev),0)],["Rating gap",num(v.rating?4.8-v.rating:NaN,1)]],
+   note:(fixes.length?"Fix in this order: "+fixes.map((f,i)=>(i+1)+") "+f).join(" "):"The basics are covered. Keep asking every customer and replying to every review.")+(perWk>v.custs?" You don't serve enough customers to close the gap with asks alone, so keep asking everyone and focus on relevance fixes.":"")+" Never reward reviews or ask only happy customers; both break Google's policy."};}},
  funnel: {title:"Funnel calculator", lede:"Work backwards from a client goal to the calls, leads, clicks, and budget it takes, and what you can afford to pay for a lead (lesson 1.1).",
   f:[["goal","New clients wanted per month",2],["close","Close rate on calls held (%)",25,"Guess for a new seller. Replace with your data."],["show","Show rate for booked calls (%)",80,"Guess"],["book","Leads who book a call (%)",30,"Guess"],["conv","Visitors who become leads (%)",7.52,"WordStream 2025 median, Google search ads"],["cpc","Cost per click ($)",5.26,"WordStream 2025 median, all industries"],["contrib","Monthly contribution per client ($)",576,"Price minus cost to serve and fees"],["life","Average client lifetime (months)",12]],
   c:v => {const held=v.goal/(v.close/100), booked=held/(v.show/100), leads=booked/(v.book/100), clicks=leads/(v.conv/100), budget=clicks*v.cpc, cac=budget/v.goal, ltv=v.contrib*v.life, maxCPL=ltv/3/(leads/v.goal);
@@ -251,6 +274,147 @@ function drawForm(id) {
 
 /* ---------- generator tools ---------- */
 const GEN = {
+ outreach: {title:"Outreach sequence builder", lede:"A 4-touch sequence over 2 weeks, with the four-part message and a CAN-SPAM footer (lesson 2.1). Starts with the Pine Coast Marketing example.",
+  f:[["who","Prospect's first name","Mike"],["biz","Their business","Kettle Cove Plumbing"],["subj","Subject line (honest, specific)","missed calls at Kettle Cove Plumbing"],["trigger","Reason: one true, specific line about them","I read your Google reviews. Two people last month said they \"couldn't get through\" before calling someone else."],["problem","Problem, in their words","missed calls going to the next shop"],["proof","Proof or idea (real only)","I set up a system for trades shops that texts every missed caller back within 2 minutes with a link to book."],["idea","A new useful idea for touch 3","Adding your booking link to your Google profile's \"Book\" button takes 5 minutes and catches people searching at night."],["ask","Easy ask","Worth a 15-minute look next week?"],["me","Your name and business","Sam Lee, Pine Coast Marketing"],["addr","Your postal address","12 Main St, Scarborough ME 04074"]],
+  g:v => { const foot = `${v.me}\n${v.addr}\nThis is a marketing email. Reply "stop" and I won't email again.`;
+   const words = (v.trigger + " " + v.proof + " " + v.ask).split(/\s+/).filter(Boolean).length + 3;
+   return `TOUCH 1 · Day 1 · Email
+Subject: ${v.subj}
+
+Hi ${v.who},
+${v.trigger}
+
+${v.proof}
+
+${v.ask} If not, no worries.
+
+${foot}
+
+TOUCH 2 · Day 4 · Phone call (about 30 seconds)
+"Hi ${v.who}, it's ${v.me.split(",")[0]}. I emailed Monday about ${v.problem}. I'll be quick: ${v.ask.replace(/\?$/, "")}? ... No problem either way."
+(Calls to businesses are mostly exempt from Do Not Call. Calls to consumers: check the registry first.)
+
+TOUCH 3 · Day 8 · Email, new value
+Subject: one quick idea for ${v.biz}
+
+Hi ${v.who}, one idea whether or not we ever work together:
+${v.idea}
+
+${v.ask}
+
+${foot}
+
+TOUCH 4 · Day 14 · Email, last note
+Subject: close your file?
+
+Hi ${v.who}, I haven't heard back, so I'll assume now isn't the time. If ${v.problem} ever becomes a priority, just reply to this email.
+
+${foot}
+
+---
+CHECK BEFORE SENDING
+[ ] Touch 1 is about ${words} words (aim for under 100)
+[ ] The reason line is true and specific to ${v.biz}
+[ ] Subject lines match the content (no fake "Re:")
+[ ] Postal address and opt-out on every email; honor opt-outs within 10 business days
+[ ] Stop the sequence the moment they say no
+[ ] Log every touch and reply in your sales log`; }},
+ proposal: {title:"Proposal builder", lede:"A one- to two-page proposal built from the client's words and numbers, with three options and clear terms (lesson 3.2). Starts with the Pine Coast Marketing example. Mark any guessed number.",
+  f:[["client","Client business","Kettle Cove Plumbing"],["quote","Their problem, in their exact words","Calls go to voicemail when I'm on a job. Most hang up."],["cost","Cost of the problem (their numbers)","About 5 missed calls a week. At about $400 a job, if half were real jobs, that's around $4,000 a month."],["goal","Goal","Every missed call gets a text in 2 minutes. 20 more Google reviews by April."],["o1","Option 1: name · price · outcome","Starter · $400/mo · Never lose a missed call: text-back, booking link, monthly call report"],["o2","Option 2: name · price · outcome","Growth · $800/mo · More calls and reviews: Starter + review requests + weekly Google posts"],["o3","Option 3: name · price · outcome","Dominate · $1,500/mo · Own local search: Growth + Google Ads management (ad spend separate)"],["notinc","Not included","Ad spend, website rebuild, answering calls for you"],["win","First win and when","Text-back live within 48 hours of signing"],["proof","Proof (real only; leave blank if none yet)",""],["terms","Terms","Month to month, billed in advance, 30 days' notice to cancel"],["exp","Next step and expiration date","Pick an option and sign by Dec 20 to start before the January slow season"]],
+  g:v => { const opts=[v.o1,v.o2,v.o3].filter(x=>String(x||"").trim()), prices=opts.map(o=>(String(o).match(/\$[\d,]+/)||[""])[0]);
+   const checks=[];
+   if(!/\d/.test(v.cost)) checks.push("Add a number to the cost of the problem.");
+   if(opts.length<3) checks.push("Add three options.");
+   if(prices.some(p=>!p)) checks.push("Every option needs a price.");
+   if(!/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d|\d{1,2}\/\d{1,2}/i.test(v.exp)) checks.push("Give the proposal an expiration date.");
+   if(/guarantee/i.test(Object.values(v).join(" "))) checks.push("You mention a guarantee: make sure it's one you control (lesson 1.4).");
+   if(/%\s*off|discount/i.test(Object.values(v).join(" "))) checks.push("A discount appears: trade it for something (lesson 3.3).");
+   return `PROPOSAL FOR ${String(v.client).toUpperCase()}
+
+YOUR SITUATION
+"${v.quote}"
+${v.cost}
+
+GOAL
+${v.goal}
+
+OPTIONS
+${opts.map((o,i)=>`${i+1}. ${o}`).join("\n")}
+
+NOT INCLUDED: ${v.notinc}
+FIRST WIN: ${v.win}
+${String(v.proof||"").trim()?"PROOF: "+v.proof+"\n":""}TERMS: ${v.terms}
+NEXT STEP: ${v.exp}
+
+---
+WHEN YOU PRESENT IT
+1. Recap: "You told me ${String(v.quote).replace(/\.$/,"")}."
+2. Walk the options, then ask: "Which of these fits best?"
+3. Say the price plainly, then stop talking.
+
+CHECKS
+${checks.length?checks.map(c=>"• "+c).join("\n"):"• Looks complete. Read it once as the client would."}`; }},
+ negotiation: {title:"Negotiation planner", lede:"Know your limits and alternatives before you talk, and turn every concession into an if-then trade (lesson 3.3). Starts with the Balsam Box wholesale example.",
+  f:[["deal","Deal","Gift shop chain: balsam pillows"],["target","Target","$16 a pillow, minimum 24"],["walk","Walk-away point","$14.50 a pillow, minimum 48"],["batna","Your BATNA (best alternative if no deal)","6 independent shops already reordering"],["theirs","Their BATNA (guess)","$12 pillows from other makers that don't sell well"],["trade","Tradeables, one per line (cheap for you, valuable to them)","Free display basket\nDelivery by a set date\nLarger order for a better price\nPayment on delivery vs net 30"],["want","What you want in return, one per line (same order)","48 pillows instead of 24\nOrder placed by Oct 15\n$15 instead of $14.50\nPaid on delivery"],["obj","The hardest thing they might say","We pay $12 for pillows from other makers."]],
+  g:v => { const tr=String(v.trade).split("\n").map(s=>s.trim()).filter(Boolean), w=String(v.want).split("\n").map(s=>s.trim()).filter(Boolean);
+   const pairs=tr.map((t,i)=>`• If you can do ${w[i]?w[i].replace(/^./,c=>c.toLowerCase()):"[what you want back]"}, I can offer ${t.replace(/^./,c=>c.toLowerCase())}.`);
+   return `NEGOTIATION PLAN · ${v.deal}
+
+Target: ${v.target}
+Walk-away point: ${v.walk}
+My BATNA: ${v.batna}
+Their BATNA: ${v.theirs}
+
+IF-THEN CONCESSIONS (never give one without getting one)
+${pairs.join("\n")}
+
+IF THEY SAY: "${v.obj}"
+Label: "It sounds like price is the main thing you'll be judged on."  (then stay quiet)
+Calibrated questions:
+• "How did those worked out for you last season?"
+• "What would need to be true for this to make sense for you?"
+• "How am I supposed to do that at that price?"
+
+WALK AWAY IF
+• The deal falls below: ${v.walk}
+• They want guarantees you can't control
+• It already feels like a fight
+${w.length<tr.length?"\nCHECK: some tradeables have nothing asked in return. Add a line under 'What you want'.":""}
+Practice: open the tutor and say "Play a tough buyer for this plan."`; }},
+ emailseq: {title:"Email welcome sequence planner", lede:"Five emails that deliver, build trust, answer the biggest worry, make the offer, and remind (lesson 2.5). Starts with the Balsam Box example.",
+  f:[["biz","Business","Balsam Box"],["signup","Signup offer","10% off your first pillow, and a heads-up before holiday shipping deadlines"],["freq","How often you'll email after","about 2 emails a month"],["story","Your story or how you work, with one proof","our balsam comes from one family farm, and every pillow is sewn in Maine"],["worry","Biggest worry from your research","Will the scent fade?"],["answer","Honest answer to the worry","It softens over a year or two. Squeeze it to wake the scent, and we sell refill sachets."],["offer","The offer and one action","Shop the 3 pillows people gift most"],["deadline","Reminder hook","Your code ends Sunday"],["addr","Your postal address","PO Box 12, Machias ME 04654"]],
+  g:v => `WELCOME SEQUENCE · ${v.biz}
+Signup line: "${v.signup}. Unsubscribe any time."
+
+EMAIL 1 · Right away
+Subject: Here's what you signed up for
+Job: deliver ${v.signup}; say you'll send ${v.freq}.
+
+EMAIL 2 · Day 2
+Subject: Why ${v.story.split(" ").slice(0, 5).join(" ")}...
+Job: tell the story: ${v.story}.
+
+EMAIL 3 · Day 4
+Subject: "${v.worry}" (honest answer)
+Job: answer the worry: ${v.answer}
+
+EMAIL 4 · Day 7
+Subject: ${v.offer}
+Job: one offer, one button.
+
+EMAIL 5 · Day 10
+Subject: ${v.deadline}
+Job: remind anyone who didn't act, then move them to the regular newsletter.
+
+FOOTER ON EVERY EMAIL
+${v.biz} · ${v.addr}
+You're getting this because you signed up at our site. Unsubscribe: [one-click link from your email platform]
+
+CHECK
+[ ] Sent from an email platform, not BCC from your inbox
+[ ] SPF or DKIM set up (your platform walks you through it)
+[ ] Judge by clicks, replies, and sales; opens are inflated by Apple Mail Privacy Protection
+[ ] Keep spam complaints under 0.3% (Gmail's rule), ideally under 0.1%`},
  jtbd: {title:"Switch interview script", lede:"Reconstruct how someone decided to buy, and capture the four forces in their own words (lesson 1.2).",
   f:[["who","Who you're interviewing","owner of a plumbing shop in Cumberland County"],["bought","What they switched to (recently bought)","an outside marketing or website company"],["mins","Length (minutes)","30"]],
   g:v => `SWITCH INTERVIEW SCRIPT
@@ -424,6 +588,14 @@ function drawGen(id) { $("#gout").textContent = GEN[id].g(genVals(id)); }
 
 /* ---------- table tools ---------- */
 const TB = {
+ pipeline: {title:"Pipeline tracker", lede:"Every open deal has a stage, a value, a chance to close, and a next step with a date (lesson 3.1). Weighted value = value × chance. Starts with Pine Coast Marketing.",
+  cols:[["Deal","text"],["Stage","text",["Lead","Qualified","Discovery held","Proposal sent","Won","Lost"]],["Value $ (monthly)","num"],["Chance %","num"],["Next step","area"],["Next step date","text"]],
+  def:[["Kettle Cove Plumbing","Proposal sent",800,40,"Call to hear the partner's answer","Tue 12/9"],["Seaside Dental","Proposal sent",800,40,"Walk through proposal on Zoom","Thu 12/11"],["Rock Harbor HVAC","Proposal sent",800,40,"follow up",""],["Saco Heating","Discovery held",800,20,"Send proposal","Fri 12/12"],["Dunstan Electric","Discovery held",800,20,"Send proposal","Mon 12/15"],["Gorham Roofing","Discovery held",800,20,"Book proposal walk-through","Mon 12/15"],["Pine Point Painting","Discovery held",800,20,"Send proposal","Wed 12/17"],["Bay Electric","Lost",800,0,"Reason: chose a relative",""]],
+  blank:["","Lead",800,5,"",""]},
+ keywords: {title:"Keyword map", lede:"One main search per page. List what buyers type, judge the intent, and draft a title that starts with the keyword (lesson 2.3). Starts with Harbor Coffee Cart.",
+  cols:[["Search (keyword)","area"],["Intent","text",["Buying","Comparing","Learning","Local buying"]],["Est. monthly searches","num"],["Page","text"],["Title draft","area"]],
+  def:[["coffee cart catering portland maine","Local buying",50,"/catering","Coffee Cart Catering in Portland, ME | Harbor"],["mobile espresso bar wedding maine","Buying",30,"/weddings","Mobile Espresso Bar for Maine Weddings | Harbor"],["coffee truck near me","Local buying",90,"/","Coffee Cart in Portland, ME: Where We Are Today | Harbor"],["how much does a coffee cart cost for an event","Comparing",20,"/catering/pricing","Coffee Cart Prices for Events in Maine | Harbor"],["how to make cold brew at home","Learning",900,"","(skip: learning intent, not your buyers)"]],
+  blank:["","Buying",0,"",""]},
  swipe: {title:"Swipe file", lede:"Collect copy that works and the exact words customers use. Tag each entry, and note why it works. The starter entries are patterns written for this course, not copied ads.",
   cols:[["Type","text",["Headline","VOC","Ad","Email","Hook","CTA","Prompt"]],["Text","area"],["Why it works or where it came from","area"]],
   def:[["Headline","Stop losing jobs to voicemail.","Names a felt pain in the reader's words; problem-aware"],["Headline","Every missed call, texted back in 2 minutes.","Specific number makes it believable"],["Headline","[Number] [trade] shops in [town] already [result]. Here's how.","Social proof pattern. Use only real numbers"],["Hook","When was the last time a customer called you back?","Question that flips the reader's view"],["CTA","Book a 20-minute call. If it's not a fit, I'll tell you.","Low commitment plus honesty reduces anxiety"],["VOC","finally someone who answers the phone","Anxiety: past providers ghosted. Paraphrased from agency reviews"],["VOC","monthly report was just vanity numbers","Anxiety: reports without results"],["Email","Subject: quick question about your Google reviews","Short, specific, sounds like a person"],["Prompt","You are a research assistant. Here are [N] reviews. Return a table: exact phrase, force (push, pull, anxiety, habit), star rating. Quote only text that appears in the reviews.","Review-mining prompt from lesson AI1"]],
@@ -456,12 +628,20 @@ const tbRows = id => S.tools[id]?.rows || TB[id].def.map(r => r.slice());
 function tableHTML(id) {
   const T = TB[id], rows = tbRows(id);
   const cell = (c, v, i, j) => c[1] === "area" ? `<textarea data-tb="${id}|${i}|${j}" style="min-height:70px">${esc(v)}</textarea>` : c[2] ? `<select data-tb="${id}|${i}|${j}">${c[2].map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>` : `<input data-tb="${id}|${i}|${j}" ${c[1]==="num"?'type="number" step="any" inputmode="decimal" style="width:90px"':""} value="${esc(v)}">`;
-  return `<div class="scroll"><table class="t"><tr>${T.cols.map(c=>`<th>${c[0]}</th>`).join("")}${id==="tracker"?"<th>CPL</th><th>CAC</th><th>ROAS</th><th>Status</th>":id==="channels"?"<th>CAC</th><th>LTV : CAC</th>":""}<th></th></tr>
+  return `<div class="scroll"><table class="t"${id==="keywords"?' style="min-width:1100px"':""}><tr>${T.cols.map(c=>`<th>${c[0]}</th>`).join("")}${id==="tracker"?"<th>CPL</th><th>CAC</th><th>ROAS</th><th>Status</th>":id==="channels"?"<th>CAC</th><th>LTV : CAC</th>":id==="keywords"?"<th>Check</th>":id==="pipeline"?"<th>Weighted $</th><th>Check</th>":""}<th></th></tr>
   ${rows.map((r, i) => `<tr>${T.cols.map((c, j) => `<td>${cell(c, r[j], i, j)}</td>`).join("")}${extra(id, r)}<td><button data-tbdel="${id}|${i}" aria-label="Delete row">✕</button></td></tr>`).join("")}
   ${id==="tracker"?totalsRow(rows):""}</table></div>
   <div class="row"><button data-tbadd="${id}">Add row</button><button class="reset" data-tool="${id}">Reset to example</button></div>`;
 }
 function extra(id, r) {
+  if (id === "keywords") { const kw = String(r[0] || "").toLowerCase().trim(), t = String(r[4] || ""), pg = String(r[3] || "").trim(), rows = tbRows("keywords");
+    const dup = pg && rows.filter(x => String(x[3] || "").trim() === pg).length > 1, issues = [];
+    if (!pg) issues.push("No page"); if (dup) issues.push("Page used twice"); if (t.length > 60) issues.push(t.length + " chars"); if (kw && t && !t.toLowerCase().startsWith(kw.split(" ").slice(0, 2).join(" "))) issues.push("Title doesn't start with the keyword");
+    return `<td>${issues.length ? `<span class="pill coral">${issues.join("; ")}</span>` : '<span class="pill">OK</span>'}</td>`; }
+  if (id === "pipeline") { const st = r[1], open = st !== "Won" && st !== "Lost", wv = open ? (+r[2]||0) * (+r[3]||0) / 100 : st === "Won" ? +r[2]||0 : 0, iss = [];
+    if (open && String(r[4]||"").trim().split(/\s+/).length < 3) iss.push("Next step too vague"); if (open && !String(r[5]||"").trim()) iss.push("No date");
+    if (st === "Lost" && !/reason/i.test(r[4]||"")) iss.push("Add the reason lost"); if (open && (+r[3] < 0 || +r[3] > 100)) iss.push("Chance must be 0 to 100");
+    return `<td class="num">${open ? money(wv) : st === "Won" ? "won" : "–"}</td><td>${iss.length ? `<span class="pill coral">${iss.join("; ")}</span>` : '<span class="pill">OK</span>'}</td>`; }
   if (id === "tracker") { const [, , sp, , ld, , cl, rev, tg] = r.map(Number); const cpl = ld ? sp / ld : NaN;
     const st = !ld ? "No leads yet" : !tg ? "Set a target" : ld < 10 ? "Too few leads to judge" : cpl <= tg ? "On target" : "Over target";
     return `<td class="num">${money(cpl)}</td><td class="num">${cl?money(sp/cl):"–"}</td><td class="num">${sp?num(rev/sp,1)+"x":"–"}</td><td><span class="pill ${st==="Over target"?"coral":""}">${st}</span></td>`; }
@@ -487,6 +667,9 @@ function vTable(id) {
     : `<p>Get a random objection, answer it out loud with LAER, then compare to the model or have the tutor grade it.</p><button class="pri" id="pracNext">Start practice</button>`}</div>`; }
   if (id === "channels") { const g = chGlobals(), ltv = (g.price - g.serve) * (100 / g.churn), cr = tbRows(id).map(r => [r[0], +r[3] ? ((+r[1]||0) + (+r[2]||0) * g.rate) / +r[3] : NaN]).filter(r => Number.isFinite(r[1]));
     if (cr.length) post = VIZ.bars({title:"Cost to win one client, by channel", sub:`Under ${money(ltv / 3)} (LTV ÷ 3) is healthy. Channels with no clients yet aren't shown.`, fmt:"$", rows:cr.map(r => [r[0], r[1], r[1] > ltv / 3 ? {c:"var(--v2)"} : undefined]), legend:[["Under LTV ÷ 3","var(--g2)"],["Over LTV ÷ 3","var(--v2)"]]}); }
+  if (id === "pipeline") { const rows = tbRows(id), open = rows.filter(r => r[1] !== "Won" && r[1] !== "Lost"), fc = open.reduce((a, r) => a + (+r[2]||0) * (+r[3]||0) / 100, 0), stages = TB.pipeline.cols[1][2];
+    const cnt = stages.map(s => [s, rows.filter(r => r[1] === s).length]);
+    post = `<div class="card"><p class="kicker">Weighted forecast of new monthly revenue</p><p class="score">${money(fc)}</p><p class="note">${open.length} open deals. Deals by stage: ${cnt.map(([s,n]) => s + " " + n).join(" · ")}. Use your own stage-to-win rates once you have 10 or more closed deals; until then, label chances as guesses.</p></div>`; }
   if (id === "tracker") post = `<p class="note">Status needs 10 or more leads before judging a campaign. Use the A/B test checker to compare two versions.</p>`;
   return `<h1>${T.title}</h1><p class="lede">${T.lede}</p>${pre}${tableHTML(id)}${post}<p class="saved" id="saveNote">${saveNote}</p>`;
 }
