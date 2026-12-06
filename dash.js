@@ -540,7 +540,7 @@ function incList() {
       const qd = Object.keys(s.qd?.["quiz-" + id] || {}).length, nq = CT[k].lessons[id].quiz?.length || 0, q = s.quiz?.[id];
       const pr = Object.values(s.prac?.[id] || {}).filter(r => r && r.v !== undefined).length, wr = Object.values(s.wr?.[id] || {}).filter(v => String(v).trim()).length;
       const ex = (s.notes?.[id] || "").trim().length > 0, mins = Math.round((s.time?.[id] || 0) / 60), seen = s.seen?.[id];
-      if (!(isDone(k, id) || seen || mins || qd || q || pr || wr || ex || Object.keys(s.pd?.[id] || {}).length)) continue;
+      if (!(isDone(k, id) || qd || q || pr || wr || ex || Object.keys(s.pd?.[id] || {}).length)) continue; // Erik: only opened or timed doesn't count, something must be answered
       // unanswered: practice items not checked or written, an empty exercise, or a checkpoint not taken (Erik: a passed lesson still counts as incomplete)
       const items = CT[k].lessons[id].practice || [], prTot = items.length, wrTot = items.filter(it => it.t === "write").length, auto = prTot - wrTot;
       const prDone = items.filter((it, i) => it.t !== "write" && s.prac?.[id]?.[i]?.v !== undefined).length;
@@ -558,8 +558,8 @@ function incList() {
 }
 function vIncomplete() {
   const L = incList();
-  return `<h1>Incomplete</h1><p class="lede">Lessons you've started with any question still unanswered, newest first: practice items, written answers, the exercise, or the checkpoint. A lesson stays here until every question has an answer, even after you pass it. Everything you typed or picked is saved.</p>
-  <div class="list">${L.map(x => `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(x.id)} ${esc(ltitle(x.k, x.id))}</b><div class="note">${esc(CM[x.k].short)}${x.bits.length ? " · " + esc(x.bits.join(", ")) : " · opened"}${x.last ? " · started " + fmt(x.last) : ""}</div></div><button class="sm pri" data-go="${x.k}|${lslug(x.id)}">Continue</button></div>`).join("") || `<div class="empty">Nothing half-done. Lessons you open but don't finish show up here.</div>`}</div>`;
+  return `<h1>Incomplete</h1><p class="lede">Lessons where you've answered at least one thing but still have a question unanswered, newest first: practice items, written answers, the exercise, or the checkpoint. A lesson stays here until every question has an answer, even after you pass it. Everything you typed or picked is saved.</p>
+  <div class="list">${L.map(x => `<div class="li" ${col(x.k)}><span class="tab"></span><div><b>${esc(x.id)} ${esc(ltitle(x.k, x.id))}</b><div class="note">${esc(CM[x.k].short)}${x.bits.length ? " · " + esc(x.bits.join(", ")) : " · opened"}${x.last ? " · started " + fmt(x.last) : ""}</div></div><button class="sm pri" data-go="${x.k}|${lslug(x.id)}">Continue</button></div>`).join("") || `<div class="empty">Nothing half-done. A lesson shows up here once you've answered something in it but not everything.</div>`}</div>`;
 }
 
 /* focus mode: one main course gets all new lessons until it has none left */
